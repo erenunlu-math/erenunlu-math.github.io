@@ -383,30 +383,17 @@
     const KULLANICI = "erenunlu-math";
     const DEPO = "erenunlu-math.github.io";
 
-    async function klasorYukle(klasorAdaylari, listeId, rozetSinifi) {
+    async function klasorYukle(klasorAdi, listeId, rozetSinifi) {
         const konteyner = document.getElementById(listeId);
-        const adayListesi = Array.isArray(klasorAdaylari) ? klasorAdaylari : [klasorAdaylari];
-
         try {
-            let dosyalar = null;
-            let secilenKlasor = adayListesi[0];
-
-            for (const aday of adayListesi) {
-                const yanit = await fetch(
-                    `https://api.github.com/repos/${KULLANICI}/${DEPO}/contents/${encodeURIComponent(aday)}?t=${Date.now()}`
-                );
-                if (yanit.ok) {
-                    dosyalar = await yanit.json();
-                    secilenKlasor = aday;
-                    break;
-                }
-            }
-
-            if (!Array.isArray(dosyalar)) {
-                konteyner.innerHTML = `<div class="durum-mesaji">Henüz dosya eklenmemiş (<code>${secilenKlasor}/</code> klasörü bekleniyor).</div>`;
+            const yanit = await fetch(
+                `https://api.github.com/repos/${KULLANICI}/${DEPO}/contents/${encodeURIComponent(klasorAdi)}?t=${Date.now()}`
+            );
+            if (!yanit.ok) {
+                konteyner.innerHTML = `<div class="durum-mesaji">Henüz dosya eklenmemiş (<code>${klasorAdi}/</code> klasörü bekleniyor).</div>`;
                 return;
             }
-
+            const dosyalar = await yanit.json();
             const pdfler = dosyalar
                 .filter(d => d.type === "file" && d.name.toLowerCase().endsWith(".pdf"))
                 .sort((a, b) => a.name.localeCompare(b.name, 'tr', { numeric: true }));
@@ -419,7 +406,7 @@
             konteyner.innerHTML = pdfler.map((dosya, indeks) => {
                 const temizBaslik = dosya.name.replace(/\.pdf$/i, "");
                 const numara = String(indeks + 1).padStart(2, "0");
-                const dosyaYolu = `${secilenKlasor}/${encodeURIComponent(dosya.name)}`;
+                const dosyaYolu = `${klasorAdi}/${encodeURIComponent(dosya.name)}`;
                 return `
                     <a href="${dosyaYolu}" target="_blank" class="dokuman-karti">
                         <div class="dokuman-bilgi">
@@ -446,8 +433,8 @@
         });
     }
 
-    klasorYukle(["ErenUnluMatematikSeckileri", "seckiler"], "liste-seckiler", "");
-    klasorYukle(["YKSDersNotlarim", "ders notlari"], "liste-ders", "yesil");
+    klasorYukle("ErenUnluMatematikSeckileri", "liste-seckiler", "");
+    klasorYukle("YKSDersNotlarim", "liste-ders", "yesil");
 </script>
 
 </body>
