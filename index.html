@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eren Ünlü — Matematik Seçkileri & Eğitim Materyalleri</title>
+    <title>Eren Ünlü — Matematik Seçkileri & Ders Notları</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +13,8 @@
             --lacivert-koyu: #00337A;
             --mavi: #38BDF8;
             --acik-mavi: #E0F2FE;
+            --yesil: #059669;
+            --acik-yesil: #D1FAE5;
             --arka-plan: #F8FAFC;
             --kart-bg: #FFFFFF;
             --metin: #1E293B;
@@ -20,11 +22,7 @@
             --sinir: #E2E8F0;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -33,64 +31,30 @@
             line-height: 1.6;
         }
 
-        /* Üst Tanıtım Alanı */
         header {
             background: linear-gradient(135deg, var(--lacivert) 0%, var(--lacivert-koyu) 100%);
             color: white;
-            padding: 3.5rem 1.5rem 3rem;
+            padding: 3.2rem 1.5rem 2.8rem;
             text-align: center;
             border-bottom: 4px solid var(--mavi);
         }
 
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.4rem;
-        }
+        header h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+        header .unvan { font-size: 1.05rem; color: #E0F2FE; font-weight: 500; margin-bottom: 0.8rem; }
+        header .ilgi-alanlari { font-size: 0.9rem; color: #BAE6FD; max-width: 650px; margin: 0 auto 1.4rem; }
 
-        header .unvan {
-            font-size: 1.05rem;
-            color: #E0F2FE;
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-
-        header .ilgi-alanlari {
-            font-size: 0.9rem;
-            color: #BAE6FD;
-            max-width: 650px;
-            margin: 0 auto 1.5rem;
-        }
-
-        .sosyal-linkler {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
+        .sosyal-linkler { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
         .sosyal-linkler a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 0.45rem 1rem;
-            border-radius: 9999px;
+            color: white; text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            padding: 0.45rem 1rem; border-radius: 9999px;
             background-color: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.25);
             transition: all 0.2s ease;
         }
+        .sosyal-linkler a:hover { background-color: var(--mavi); color: var(--lacivert-koyu); border-color: var(--mavi); }
 
-        .sosyal-linkler a:hover {
-            background-color: var(--mavi);
-            color: var(--lacivert-koyu);
-            border-color: var(--mavi);
-        }
-
-        /* Ana İki Sütunlu Yerleşim */
         main {
-            max-width: 1140px;
+            max-width: 1160px;
             margin: 2.5rem auto;
             padding: 0 1.5rem;
             display: grid;
@@ -99,13 +63,8 @@
             align-items: start;
         }
 
-        @media (max-width: 820px) {
-            main {
-                grid-template-columns: 1fr;
-            }
-        }
+        @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
 
-        /* Sütun Kartları */
         .sutun {
             background: var(--kart-bg);
             border: 1px solid var(--sinir);
@@ -114,123 +73,65 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         }
 
-        .sutun-baslik {
-            border-bottom: 2px solid var(--acik-mavi);
-            padding-bottom: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
+        .sutun-baslik { border-bottom: 2px solid var(--acik-mavi); padding-bottom: 1rem; margin-bottom: 1.25rem; }
         .sutun-etiket {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--lacivert);
-            background-color: var(--acik-mavi);
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            margin-bottom: 0.5rem;
+            display: inline-block; font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--lacivert); background-color: var(--acik-mavi);
+            padding: 0.25rem 0.65rem; border-radius: 6px; margin-bottom: 0.5rem;
         }
+        .sutun-etiket.yesil { color: var(--yesil); background-color: var(--acik-yesil); }
+        .sutun-baslik h2 { font-size: 1.4rem; color: var(--lacivert); font-weight: 700; }
+        .sutun-baslik p { font-size: 0.9rem; color: var(--metin-ikincil); margin-top: 0.3rem; }
 
-        .sutun-baslik h2 {
-            font-size: 1.4rem;
-            color: var(--lacivert);
-            font-weight: 700;
-        }
-
-        .sutun-baslik p {
+        .arama-kutusu {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--sinir);
+            border-radius: 8px;
+            font-family: inherit;
             font-size: 0.9rem;
-            color: var(--metin-ikincil);
-            margin-top: 0.3rem;
+            outline: none;
+            transition: border-color 0.2s;
         }
+        .arama-kutusu:focus { border-color: var(--lacivert); }
 
-        /* PDF Liste Öğeleri */
-        .dokuman-listesi {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
+        .dokuman-listesi { display: flex; flex-direction: column; gap: 0.75rem; }
 
         .dokuman-karti {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 1rem 1.1rem;
-            border: 1px solid var(--sinir);
-            border-radius: 10px;
-            text-decoration: none;
-            color: inherit;
-            background-color: #FFFFFF;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            padding: 0.9rem 1.05rem; border: 1px solid var(--sinir); border-radius: 10px;
+            text-decoration: none; color: inherit; background-color: #FFFFFF;
             transition: all 0.2s ease;
         }
-
         .dokuman-karti:hover {
-            border-color: var(--mavi);
-            background-color: #F0F9FF;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 74, 173, 0.08);
+            border-color: var(--mavi); background-color: #F0F9FF;
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 74, 173, 0.08);
         }
 
-        .dokuman-bilgi {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.85rem;
+        .dokuman-bilgi { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+        .sira-no {
+            background-color: var(--lacivert); color: white; font-size: 0.78rem; font-weight: 700;
+            padding: 0.28rem 0.55rem; border-radius: 6px; flex-shrink: 0;
         }
-
-        .no-rozet {
-            background-color: var(--lacivert);
-            color: white;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 0.3rem 0.55rem;
-            border-radius: 6px;
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
-
-        .no-rozet.sinav {
-            background-color: #059669;
-        }
+        .sira-no.yesil { background-color: var(--yesil); }
 
         .dokuman-metin h3 {
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: var(--metin);
-            line-height: 1.35;
-        }
-
-        .dokuman-metin span {
-            display: block;
-            font-size: 0.82rem;
-            color: var(--metin-ikincil);
-            margin-top: 0.25rem;
+            font-size: 0.96rem; font-weight: 600; color: var(--metin);
+            line-height: 1.35; word-break: break-word;
         }
 
         .pdf-buton {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--lacivert);
-            background-color: var(--acik-mavi);
-            padding: 0.4rem 0.75rem;
-            border-radius: 6px;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: background-color 0.2s;
+            font-size: 0.78rem; font-weight: 600; color: var(--lacivert);
+            background-color: var(--acik-mavi); padding: 0.38rem 0.75rem;
+            border-radius: 6px; white-space: nowrap; flex-shrink: 0; transition: all 0.2s;
         }
+        .dokuman-karti:hover .pdf-buton { background-color: var(--lacivert); color: white; }
 
-        .dokuman-karti:hover .pdf-buton {
-            background-color: var(--lacivert);
-            color: white;
-        }
+        .durum-mesaji { font-size: 0.9rem; color: var(--metin-ikincil); text-align: center; padding: 1.5rem 0; }
 
-        footer {
-            text-align: center;
-            padding: 2rem 1rem 3rem;
-            font-size: 0.85rem;
-            color: var(--metin-ikincil);
-        }
+        footer { text-align: center; padding: 2rem 1rem 3rem; font-size: 0.85rem; color: var(--metin-ikincil); }
     </style>
 </head>
 <body>
@@ -247,135 +148,29 @@
 </header>
 
 <main>
-    <!-- SOL SÜTUN: MERAKLILAR İÇİN MATEMATİK SEÇKİLERİ -->
+    <!-- SOL SÜTUN: MATEMATİK SEÇKİLERİ -->
     <section class="sutun">
         <div class="sutun-baslik">
             <span class="sutun-etiket">Lisans &amp; Meraklılar İçin</span>
             <h2>Matematik Seçkileri</h2>
-            <p>Aksiyomatik temellerden ispatlara uzanan kendi içinde bütünlüklü fasiküller.</p>
+            <p>Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
         </div>
-
-        <div class="dokuman-listesi">
-            <a href="pdfs/secki-01.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet">NO: 01</span>
-                    <div class="dokuman-metin">
-                        <h3>Matematiksel Tümevarım Prensibi ve İyi Sıralama İlkesi</h3>
-                        <span>Zayıf/güçlü tümevarım, mantıksal denklik ispatı ve Bernoulli Eşitsizliği</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/secki-02.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet">NO: 02</span>
-                    <div class="dokuman-metin">
-                        <h3>Supremum, İnfimum ve Reel Sayıların Tamlığı</h3>
-                        <span>Sınırlı kümeler, Tamlık Aksiyomu, ε-karakterizasyonu ve Arşimet Özelliği</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/secki-03.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet">NO: 03</span>
-                    <div class="dokuman-metin">
-                        <h3>Reel Sayı Dizileri, Limit Cebiri ve Sıkıştırma Teoremi</h3>
-                        <span>ε-N yakınsaklık tanımı, limitin tekliği, cebirsel kurallar ve özel limitler</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/secki-04.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet">NO: 04</span>
-                    <div class="dokuman-metin">
-                        <h3>Monoton Diziler, Monoton Yakınsaklık Teoremi ve e Sayısı</h3>
-                        <span>Artan/azalan diziler, tamlık uygulamaları ve Euler sayısının inşası</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/secki-05.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet">NO: 05</span>
-                    <div class="dokuman-metin">
-                        <h3>Alt Diziler, Bolzano-Weierstrass Teoremi ve Cauchy Dizileri</h3>
-                        <span>Iraksaklık kriteri, tepe noktası ispatı ve Cauchy tamlık ölçütü</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/secki-06.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet">NO: 06</span>
-                    <div class="dokuman-metin">
-                        <h3>Sonlu Toplam ve Çarpım Sembolleri</h3>
-                        <span>Teleskopik yapılar, Binom Teoremi, çift toplamlar ve Abel formülü</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
+        <input type="text" class="arama-kutusu" placeholder="Seçkilerde ara..." oninput="filtrele('liste-seckiler', this.value)">
+        <div id="liste-seckiler" class="dokuman-listesi">
+            <div class="durum-mesaji">Dosyalar yükleniyor...</div>
         </div>
     </section>
 
-    <!-- SAĞ SÜTUN: ÖĞRENCİLER İÇİN TYT / AYT / LGS NOTLARI -->
+    <!-- SAĞ SÜTUN: DERS NOTLARI -->
     <section class="sutun">
         <div class="sutun-baslik">
-            <span class="sutun-etiket">Öğrencilerim İçin</span>
+            <span class="sutun-etiket yesil">Öğrencilerim İçin</span>
             <h2>TYT &bull; AYT &bull; LGS Ders Notları</h2>
-            <p>Konu anlatım föyleri, ispat temelli yaklaşım modülleri ve soru çözüm notları.</p>
+            <p>Konu anlatım föyleri ve soru çözüm modülleri.</p>
         </div>
-
-        <div class="dokuman-listesi">
-            <a href="pdfs/tyt-temel-kavramlar.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet sinav">TYT</span>
-                    <div class="dokuman-metin">
-                        <h3>Temel Kavramlar ve Sayı Kümeleri</h3>
-                        <span>Konu anlatımı, mantıksal çıkarımlar ve seçilmiş örnek sorular</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/ayt-fonksiyonlar-polinomlar.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet sinav">AYT</span>
-                    <div class="dokuman-metin">
-                        <h3>Fonksiyonlar ve Polinomlar Modülü</h3>
-                        <span>Grafik yorumlama, polinom bölmesi ve ileri düzey uygulamalar</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/ayt-trigonometri-limit.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet sinav">AYT</span>
-                    <div class="dokuman-metin">
-                        <h3>Trigonometri ve Limit-Süreklilik Föyü</h3>
-                        <span>Birim çember, toplam-fark formülleri ve grafik üzerinde limit</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
-
-            <a href="pdfs/lgs-matematik-modulu.pdf" target="_blank" class="dokuman-karti">
-                <div class="dokuman-bilgi">
-                    <span class="no-rozet sinav">LGS</span>
-                    <div class="dokuman-metin">
-                        <h3>Yeni Nesil Soru Çözüm ve Akıl Yürütme Notları</h3>
-                        <span>Çarpanlar-katlar, üslü-köklü ifadeler ve veri analizi</span>
-                    </div>
-                </div>
-                <span class="pdf-buton">PDF Aç &rarr;</span>
-            </a>
+        <input type="text" class="arama-kutusu" placeholder="Ders notlarında ara..." oninput="filtrele('liste-ders', this.value)">
+        <div id="liste-ders" class="dokuman-listesi">
+            <div class="durum-mesaji">Dosyalar yükleniyor...</div>
         </div>
     </section>
 </main>
@@ -383,6 +178,61 @@
 <footer>
     Eren Ünlü &bull; Marmara Üniversitesi Matematik Bölümü &bull; İstanbul
 </footer>
+
+<script>
+    const KULLANICI = "erenunlu-math";
+    const DEPO = "erenunlu-math.github.io";
+
+    async function klasorYukle(klasorAdi, listeId, rozetSinifi) {
+        const konteyner = document.getElementById(listeId);
+        try {
+            const yanit = await fetch(`https://api.github.com/repos/${KULLANICI}/${DEPO}/contents/${klasorAdi}`);
+            if (!yanit.ok) {
+                konteyner.innerHTML = `<div class="durum-mesaji">Henüz dosya eklenmemiş (<code>${klasorAdi}/</code> klasörü bekleniyor).</div>`;
+                return;
+            }
+            const dosyalar = await yanit.json();
+            const pdfler = dosyalar
+                .filter(d => d.type === "file" && d.name.toLowerCase().endsWith(".pdf"))
+                .sort((a, b) => a.name.localeCompare(b.name, 'tr', { numeric: true }));
+
+            if (pdfler.length === 0) {
+                konteyner.innerHTML = `<div class="durum-mesaji">Bu klasörde henüz PDF dosyası yok.</div>`;
+                return;
+            }
+
+            konteyner.innerHTML = pdfler.map((dosya, indeks) => {
+                const temizBaslik = dosya.name.replace(/\.pdf$/i, "");
+                const numara = String(indeks + 1).padStart(2, "0");
+                return `
+                    <a href="${encodeURI(dosya.path)}" target="_blank" class="dokuman-karti">
+                        <div class="dokuman-bilgi">
+                            <span class="sira-no ${rozetSinifi}">${numara}</span>
+                            <div class="dokuman-metin">
+                                <h3>${temizBaslik}</h3>
+                            </div>
+                        </div>
+                        <span class="pdf-buton">PDF Aç &rarr;</span>
+                    </a>
+                `;
+            }).join("");
+        } catch (hata) {
+            konteyner.innerHTML = `<div class="durum-mesaji">Liste yüklenirken bir hata oluştu.</div>`;
+        }
+    }
+
+    function filtrele(listeId, aranan) {
+        const terim = aranan.toLocaleLowerCase('tr');
+        const kartlar = document.querySelectorAll(`#${listeId} .dokuman-karti`);
+        kartlar.forEach(kart => {
+            const baslik = kart.querySelector("h3").textContent.toLocaleLowerCase('tr');
+            kart.style.display = baslik.includes(terim) ? "flex" : "none";
+        });
+    }
+
+    klasorYukle("seckiler", "liste-seckiler", "");
+    klasorYukle("ders-notlari", "liste-ders", "yesil");
+</script>
 
 </body>
 </html>
