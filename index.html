@@ -31,7 +31,6 @@
             line-height: 1.6;
         }
 
-        /* Canlı Üst Bant */
         header {
             background: linear-gradient(125deg, #002B6B 0%, #004AAD 52%, #0284C7 100%);
             color: white;
@@ -71,9 +70,7 @@
             display: block;
         }
 
-        .kimlik-blok {
-            text-align: center;
-        }
+        .kimlik-blok { text-align: center; }
 
         .kimlik-blok h1 {
             font-size: 2.25rem;
@@ -96,14 +93,13 @@
             margin: 0 auto 0.85rem;
         }
 
-        /* İnce El Yazısı Alıntı */
         .ozlu-soz {
             font-family: 'Caveat', cursive;
             font-weight: 400;
             font-style: italic;
             font-size: 1.18rem;
             line-height: 1.38;
-            color: rgba(240, 249, 255, 0.84);
+            color: rgba(240, 249, 255, 0.85);
             max-width: 680px;
             margin: 0 auto 1.15rem;
             letter-spacing: 0.01em;
@@ -160,8 +156,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 42%;
-            transform: scale(1.25);
+            object-position: center 35%;
+            transform: scale(1.18);
             display: block;
         }
 
@@ -171,16 +167,12 @@
                 justify-items: center;
                 gap: 1.25rem;
             }
-            .kimlik-blok {
-                grid-column: 1 / -1;
-                order: 2;
-            }
+            .kimlik-blok { grid-column: 1 / -1; order: 2; }
             .logo-kutu { order: 1; width: 112px; height: 112px; }
             .foto-kutu { order: 1; width: 120px; height: 120px; }
             .ozlu-soz { font-size: 1.08rem; }
         }
 
-        /* Ana İki Sütunlu Yerleşim */
         main {
             max-width: 1160px;
             margin: 2.5rem auto;
@@ -212,9 +204,7 @@
             margin-bottom: 1.25rem;
         }
 
-        .sutun.yesil-vurgu .sutun-baslik {
-            border-bottom-color: var(--acik-yesil);
-        }
+        .sutun.yesil-vurgu .sutun-baslik { border-bottom-color: var(--acik-yesil); }
 
         .sutun-etiket {
             display: inline-block;
@@ -229,26 +219,11 @@
             margin-bottom: 0.5rem;
         }
 
-        .sutun-etiket.yesil {
-            color: var(--yesil);
-            background-color: var(--acik-yesil);
-        }
+        .sutun-etiket.yesil { color: var(--yesil); background-color: var(--acik-yesil); }
 
-        .sutun-baslik h2 {
-            font-size: 1.42rem;
-            color: var(--lacivert);
-            font-weight: 700;
-        }
-
-        .sutun.yesil-vurgu .sutun-baslik h2 {
-            color: #047857;
-        }
-
-        .sutun-baslik p {
-            font-size: 0.9rem;
-            color: var(--metin-ikincil);
-            margin-top: 0.3rem;
-        }
+        .sutun-baslik h2 { font-size: 1.42rem; color: var(--lacivert); font-weight: 700; }
+        .sutun.yesil-vurgu .sutun-baslik h2 { color: #047857; }
+        .sutun-baslik p { font-size: 0.9rem; color: var(--metin-ikincil); margin-top: 0.3rem; }
 
         .arama-kutusu {
             width: 100%;
@@ -304,9 +279,7 @@
             flex-shrink: 0;
         }
 
-        .sira-no.yesil {
-            background: linear-gradient(135deg, var(--yesil), #10B981);
-        }
+        .sira-no.yesil { background: linear-gradient(135deg, var(--yesil), #10B981); }
 
         .dokuman-metin h3 {
             font-size: 0.96rem;
@@ -328,10 +301,7 @@
             transition: all 0.2s;
         }
 
-        .dokuman-karti:hover .pdf-buton {
-            background-color: var(--lacivert);
-            color: white;
-        }
+        .dokuman-karti:hover .pdf-buton { background-color: var(--lacivert); color: white; }
 
         .durum-mesaji {
             font-size: 0.9rem;
@@ -380,7 +350,6 @@
 </header>
 
 <main>
-    <!-- SOL SÜTUN: MATEMATİK SEÇKİLERİ -->
     <section class="sutun mavi-vurgu">
         <div class="sutun-baslik">
             <span class="sutun-etiket">Lisans &amp; Meraklılar İçin</span>
@@ -393,7 +362,6 @@
         </div>
     </section>
 
-    <!-- SAĞ SÜTUN: DERS NOTLARI -->
     <section class="sutun yesil-vurgu">
         <div class="sutun-baslik">
             <span class="sutun-etiket yesil">Öğrencilerim İçin</span>
@@ -415,15 +383,30 @@
     const KULLANICI = "erenunlu-math";
     const DEPO = "erenunlu-math.github.io";
 
-    async function klasorYukle(klasorAdi, listeId, rozetSinifi) {
+    async function klasorYukle(klasorAdaylari, listeId, rozetSinifi) {
         const konteyner = document.getElementById(listeId);
+        const adayListesi = Array.isArray(klasorAdaylari) ? klasorAdaylari : [klasorAdaylari];
+
         try {
-            const yanit = await fetch(`https://api.github.com/repos/${KULLANICI}/${DEPO}/contents/${klasorAdi}`);
-            if (!yanit.ok) {
-                konteyner.innerHTML = `<div class="durum-mesaji">Henüz dosya eklenmemiş (<code>${klasorAdi}/</code> klasörü bekleniyor).</div>`;
+            let dosyalar = null;
+            let secilenKlasor = adayListesi[0];
+
+            for (const aday of adayListesi) {
+                const yanit = await fetch(
+                    `https://api.github.com/repos/${KULLANICI}/${DEPO}/contents/${encodeURIComponent(aday)}?t=${Date.now()}`
+                );
+                if (yanit.ok) {
+                    dosyalar = await yanit.json();
+                    secilenKlasor = aday;
+                    break;
+                }
+            }
+
+            if (!Array.isArray(dosyalar)) {
+                konteyner.innerHTML = `<div class="durum-mesaji">Henüz dosya eklenmemiş (<code>${secilenKlasor}/</code> klasörü bekleniyor).</div>`;
                 return;
             }
-            const dosyalar = await yanit.json();
+
             const pdfler = dosyalar
                 .filter(d => d.type === "file" && d.name.toLowerCase().endsWith(".pdf"))
                 .sort((a, b) => a.name.localeCompare(b.name, 'tr', { numeric: true }));
@@ -436,8 +419,9 @@
             konteyner.innerHTML = pdfler.map((dosya, indeks) => {
                 const temizBaslik = dosya.name.replace(/\.pdf$/i, "");
                 const numara = String(indeks + 1).padStart(2, "0");
+                const dosyaYolu = `${secilenKlasor}/${encodeURIComponent(dosya.name)}`;
                 return `
-                    <a href="${encodeURI(dosya.path)}" target="_blank" class="dokuman-karti">
+                    <a href="${dosyaYolu}" target="_blank" class="dokuman-karti">
                         <div class="dokuman-bilgi">
                             <span class="sira-no ${rozetSinifi}">${numara}</span>
                             <div class="dokuman-metin">
@@ -462,8 +446,8 @@
         });
     }
 
-    klasorYukle("ErenUnluMatematikSeckileri", "liste-seckiler", "");
-    klasorYukle("YKSDersNotlarim", "liste-ders", "yesil");
+    klasorYukle(["ErenUnluMatematikSeckileri", "seckiler"], "liste-seckiler", "");
+    klasorYukle(["YKSDersNotlarim", "ders notlari"], "liste-ders", "yesil");
 </script>
 
 </body>
