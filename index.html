@@ -53,20 +53,23 @@
             width: 116px;
             height: 116px;
             border-radius: 50%;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.96);
+            padding: 3px;
+            background: #FFFFFF;
             border: 3px solid var(--mavi);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
             flex-shrink: 0;
         }
 
         .logo-kutu img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            transform: scale(1.12);
             display: block;
         }
 
@@ -121,7 +124,7 @@
         .sosyal-linkler {
             display: flex;
             justify-content: center;
-            gap: 0.7rem;
+            gap: 0.65rem;
             flex-wrap: wrap;
         }
 
@@ -363,6 +366,8 @@
             </blockquote>
             <div class="sosyal-linkler">
                 <a href="https://www.linkedin.com/in/eren-ünlü" target="_blank">LinkedIn</a>
+                <a href="https://www.instagram.com/erenunlu.matgeo/" target="_blank">Instagram</a>
+                <a href="https://www.youtube.com/@Eren%C3%9CNL%C3%9C-MatematikGeometri" target="_blank">YouTube</a>
                 <a href="mailto:erenunlumatgeo@gmail.com">E-posta</a>
                 <a href="https://github.com/erenunlu-math" target="_blank">GitHub</a>
             </div>
@@ -458,7 +463,7 @@
     }
 
     klasorYukle("ErenUnluMatematikSeckileri", "liste-seckiler", "");
-    klasorYukle("YKSDersNotlarim", "liste-ders", "yesil");
+    klasorYukle("ders-notlari", "liste-ders", "yesil");
 </script>
 
 </body>
