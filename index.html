@@ -49,21 +49,24 @@
             gap: 2rem;
         }
 
-        .foto-kutu {
+        .logo-kutu {
             width: 116px;
             height: 116px;
             border-radius: 50%;
-            overflow: hidden;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.96);
             border: 3px solid var(--mavi);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
 
-        .foto-kutu img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .logo-kutu img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
             display: block;
         }
 
@@ -141,24 +144,21 @@
             transform: translateY(-1px);
         }
 
-        .logo-kutu {
+        .foto-kutu {
             width: 116px;
             height: 116px;
             border-radius: 18px;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.96);
-            border: 2px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.12);
             flex-shrink: 0;
         }
 
-        .logo-kutu img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+        .foto-kutu img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
         }
 
@@ -172,8 +172,8 @@
                 grid-column: 1 / -1;
                 order: 2;
             }
-            .foto-kutu { order: 1; }
             .logo-kutu { order: 1; }
+            .foto-kutu { order: 1; }
             .ozlu-soz { font-size: 1.08rem; }
         }
 
@@ -349,8 +349,8 @@
 
 <header>
     <div class="header-ic">
-        <div class="foto-kutu">
-            <img src="foto.jpeg" alt="Eren Ünlü" onerror="this.parentElement.style.display='none'">
+        <div class="logo-kutu">
+            <img src="logo.png" alt="Matematik Seçkileri Logosu" onerror="this.parentElement.style.display='none'">
         </div>
 
         <div class="kimlik-blok">
@@ -368,8 +368,8 @@
             </div>
         </div>
 
-        <div class="logo-kutu">
-            <img src="logo.png" alt="Matematik Seçkileri Logosu" onerror="this.parentElement.style.display='none'">
+        <div class="foto-kutu">
+            <img src="foto.jpeg" alt="Eren Ünlü" onerror="this.parentElement.style.display='none'">
         </div>
     </div>
 </header>
