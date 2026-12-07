@@ -53,7 +53,7 @@
             width: 132px;
             height: 132px;
             border-radius: 50%;
-            padding: 0;
+            padding: 6px;
             background: #FFFFFF;
             border: 3px solid var(--mavi);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
@@ -67,9 +67,7 @@
         .logo-kutu img {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            transform: scale(1.52);
+            object-fit: contain;
             display: block;
         }
 
@@ -162,7 +160,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 20%;
+            object-position: center 42%;
+            transform: scale(1.25);
             display: block;
         }
 
@@ -464,7 +463,7 @@
     }
 
     klasorYukle("ErenUnluMatematikSeckileri", "liste-seckiler", "");
-    klasorYukle("YKSDersNotlarim", "liste-ders", "yesil");
+    klasorYukle("ders-notlari", "liste-ders", "yesil");
 </script>
 
 </body>
