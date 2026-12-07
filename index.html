@@ -50,10 +50,10 @@
         }
 
         .logo-kutu {
-            width: 116px;
-            height: 116px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
-            padding: 3px;
+            padding: 0;
             background: #FFFFFF;
             border: 3px solid var(--mavi);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
@@ -69,7 +69,7 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            transform: scale(1.12);
+            transform: scale(1.52);
             display: block;
         }
 
@@ -148,12 +148,12 @@
         }
 
         .foto-kutu {
-            width: 116px;
-            height: 116px;
-            border-radius: 18px;
+            width: 144px;
+            height: 144px;
+            border-radius: 20px;
             overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.75);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
             background: rgba(255, 255, 255, 0.12);
             flex-shrink: 0;
         }
@@ -162,6 +162,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 20%;
             display: block;
         }
 
@@ -175,8 +176,8 @@
                 grid-column: 1 / -1;
                 order: 2;
             }
-            .logo-kutu { order: 1; }
-            .foto-kutu { order: 1; }
+            .logo-kutu { order: 1; width: 112px; height: 112px; }
+            .foto-kutu { order: 1; width: 120px; height: 120px; }
             .ozlu-soz { font-size: 1.08rem; }
         }
 
