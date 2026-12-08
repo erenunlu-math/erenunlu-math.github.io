@@ -13,6 +13,7 @@
       --border: #e2e8f0;
 
       --mavi: #004aad;
+      --mavi-koyu: #003380;
       --mavi-acik: #e0f2fe;
       --mavi-vurgu: #38bdf8;
 
@@ -33,13 +34,78 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 32px 20px;
       line-height: 1.45;
+    }
+
+    /* Üst Mavi Şerit ve Header */
+    .top-banner {
+      background: linear-gradient(135deg, var(--mavi-koyu) 0%, var(--mavi) 60%, #0284c7 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--mavi-vurgu);
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 24px rgba(0, 74, 173, 0.18);
+    }
+
+    .banner-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 4px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 13.5px;
+      color: #e0f2fe;
+      margin-top: 2px;
+    }
+
+    .banner-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-photo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--mavi-vurgu);
+      background: #ffffff;
+      flex: 0 0 auto;
     }
 
     .grid {
       max-width: 1480px;
       margin: 0 auto;
+      padding: 0 20px 40px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
@@ -203,6 +269,21 @@
   </style>
 </head>
 <body>
+  <header class="top-banner">
+    <div class="banner-inner">
+      <div class="brand-left">
+        <img class="logo-img" src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">Eren Ünlü — Matematik Arşivi</div>
+          <div class="brand-sub">Yüksek Matematik, YKS ve LGS Ders Notları &amp; Çalışma Fasikülleri</div>
+        </div>
+      </div>
+      <div class="banner-right">
+        <img class="profile-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </header>
+
   <main class="grid">
     <!-- 1. Sütun -->
     <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
