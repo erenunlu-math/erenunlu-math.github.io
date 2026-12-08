@@ -1,441 +1,299 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eren Ünlü — Matematik Seçkileri & Ders Notları</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --lacivert: #004AAD;
-            --lacivert-koyu: #002B6B;
-            --mavi: #38BDF8;
-            --acik-mavi: #E0F2FE;
-            --yesil: #059669;
-            --acik-yesil: #D1FAE5;
-            --arka-plan: #F1F5F9;
-            --kart-bg: #FFFFFF;
-            --metin: #0F172A;
-            --metin-ikincil: #64748B;
-            --sinir: #E2E8F0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eren Ünlü — Matematik Notları</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+      --mavi: #004aad;
+      --mavi-acik: #e0f2fe;
+      --mavi-vurgu: #38bdf8;
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--arka-plan);
-            color: var(--metin);
-            line-height: 1.6;
-        }
+      --yesil: #059669;
+      --yesil-acik: #d1fae5;
 
-        header {
-            background: linear-gradient(125deg, #002B6B 0%, #004AAD 52%, #0284C7 100%);
-            color: white;
-            padding: 2.5rem 1.5rem;
-            border-bottom: 4px solid var(--mavi);
-            box-shadow: 0 8px 25px rgba(0, 74, 173, 0.18);
-        }
+      --mor: #7c3aed;
+      --mor-acik: #ede9fe;
+    }
 
-        .header-ic {
-            max-width: 1160px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 2rem;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .logo-kutu {
-            width: 132px;
-            height: 132px;
-            border-radius: 50%;
-            padding: 6px;
-            background: #FFFFFF;
-            border: 3px solid var(--mavi);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 32px 20px;
+      line-height: 1.45;
+    }
 
-        .logo-kutu img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
+    .grid {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
 
-        .kimlik-blok { text-align: center; }
+    @media (max-width: 1150px) {
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 720px;
+      }
+    }
 
-        .kimlik-blok h1 {
-            font-size: 2.25rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.25rem;
-        }
+    .column {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 26px 24px 28px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      border-top: 4px solid var(--accent);
+    }
 
-        .kimlik-blok .unvan {
-            font-size: 1.02rem;
-            color: #E0F2FE;
-            font-weight: 500;
-            margin-bottom: 0.45rem;
-        }
+    .col-yuksek {
+      --accent: var(--mavi);
+      --badge-bg: var(--mavi-acik);
+      --badge-fg: var(--mavi);
+      --num-bg: var(--mavi);
+    }
 
-        .kimlik-blok .ilgi-alanlari {
-            font-size: 0.88rem;
-            color: #BAE6FD;
-            max-width: 640px;
-            margin: 0 auto 0.85rem;
-        }
+    .col-yks {
+      --accent: var(--yesil);
+      --badge-bg: var(--yesil-acik);
+      --badge-fg: var(--yesil);
+      --num-bg: var(--yesil);
+    }
 
-        .ozlu-soz {
-            font-family: 'Caveat', cursive;
-            font-weight: 400;
-            font-style: italic;
-            font-size: 1.18rem;
-            line-height: 1.38;
-            color: rgba(240, 249, 255, 0.85);
-            max-width: 680px;
-            margin: 0 auto 1.15rem;
-            letter-spacing: 0.01em;
-        }
+    .col-lgs {
+      --accent: var(--mor);
+      --badge-bg: var(--mor-acik);
+      --badge-fg: var(--mor);
+      --num-bg: var(--mor);
+    }
 
-        .ozlu-soz .imza {
-            font-family: 'Inter', sans-serif;
-            font-style: normal;
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: rgba(186, 230, 253, 0.75);
-            margin-left: 0.35rem;
-            white-space: nowrap;
-        }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      margin-bottom: 12px;
+    }
 
-        .sosyal-linkler {
-            display: flex;
-            justify-content: center;
-            gap: 0.65rem;
-            flex-wrap: wrap;
-        }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
 
-        .sosyal-linkler a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.45rem 1.05rem;
-            border-radius: 9999px;
-            background-color: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.2s ease;
-        }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
 
-        .sosyal-linkler a:hover {
-            background-color: var(--mavi);
-            color: #002B6B;
-            border-color: var(--mavi);
-            transform: translateY(-1px);
-        }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      color: var(--text);
+      background: #f8fafc;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
 
-        .foto-kutu {
-            width: 144px;
-            height: 144px;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-            background: rgba(255, 255, 255, 0.12);
-            flex-shrink: 0;
-        }
+    .search-box:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
 
-        .foto-kutu img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 35%;
-            transform: scale(1.18);
-            display: block;
-        }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        @media (max-width: 860px) {
-            .header-ic {
-                grid-template-columns: 1fr 1fr;
-                justify-items: center;
-                gap: 1.25rem;
-            }
-            .kimlik-blok { grid-column: 1 / -1; order: 2; }
-            .logo-kutu { order: 1; width: 112px; height: 112px; }
-            .foto-kutu { order: 1; width: 120px; height: 120px; }
-            .ozlu-soz { font-size: 1.08rem; }
-        }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
 
-        main {
-            max-width: 1160px;
-            margin: 2.5rem auto;
-            padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: start;
-        }
+    .item:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
 
-        @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
 
-        .sutun {
-            background: var(--kart-bg);
-            border: 1px solid var(--sinir);
-            border-radius: 16px;
-            padding: 1.75rem;
-            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
-            position: relative;
-            overflow: hidden;
-        }
+    .num {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--num-bg);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
 
-        .sutun.mavi-vurgu { border-top: 4px solid var(--lacivert); }
-        .sutun.yesil-vurgu { border-top: 4px solid var(--yesil); }
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
 
-        .sutun-baslik {
-            border-bottom: 2px solid var(--acik-mavi);
-            padding-bottom: 1rem;
-            margin-bottom: 1.25rem;
-        }
+    .pdf-btn {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mavi);
+      background: var(--mavi-acik);
+      padding: 6px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
 
-        .sutun.yesil-vurgu .sutun-baslik { border-bottom-color: var(--acik-yesil); }
+    .pdf-btn:hover {
+      background: #bae6fd;
+    }
 
-        .sutun-etiket {
-            display: inline-block;
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--lacivert);
-            background-color: var(--acik-mavi);
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            margin-bottom: 0.5rem;
-        }
-
-        .sutun-etiket.yesil { color: var(--yesil); background-color: var(--acik-yesil); }
-
-        .sutun-baslik h2 { font-size: 1.42rem; color: var(--lacivert); font-weight: 700; }
-        .sutun.yesil-vurgu .sutun-baslik h2 { color: #047857; }
-        .sutun-baslik p { font-size: 0.9rem; color: var(--metin-ikincil); margin-top: 0.3rem; }
-
-        .arama-kutusu {
-            width: 100%;
-            padding: 0.65rem 0.95rem;
-            margin-bottom: 1rem;
-            border: 1px solid var(--sinir);
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            background-color: #F8FAFC;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        .arama-kutusu:focus {
-            background-color: #FFFFFF;
-            border-color: var(--lacivert);
-            box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.1);
-        }
-
-        .dokuman-listesi { display: flex; flex-direction: column; gap: 0.75rem; }
-
-        .dokuman-karti {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.9rem 1.05rem;
-            border: 1px solid var(--sinir);
-            border-radius: 11px;
-            text-decoration: none;
-            color: inherit;
-            background-color: #FFFFFF;
-            transition: all 0.2s ease;
-        }
-
-        .dokuman-karti:hover {
-            border-color: var(--mavi);
-            background-color: #F0F9FF;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 14px rgba(0, 74, 173, 0.09);
-        }
-
-        .dokuman-bilgi { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
-
-        .sira-no {
-            background: linear-gradient(135deg, var(--lacivert), #0284C7);
-            color: white;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 0.28rem 0.58rem;
-            border-radius: 7px;
-            flex-shrink: 0;
-        }
-
-        .sira-no.yesil { background: linear-gradient(135deg, var(--yesil), #10B981); }
-
-        .dokuman-metin h3 {
-            font-size: 0.96rem;
-            font-weight: 600;
-            color: var(--metin);
-            line-height: 1.35;
-            word-break: break-word;
-        }
-
-        .pdf-buton {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--lacivert);
-            background-color: var(--acik-mavi);
-            padding: 0.4rem 0.78rem;
-            border-radius: 7px;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: all 0.2s;
-        }
-
-        .dokuman-karti:hover .pdf-buton { background-color: var(--lacivert); color: white; }
-
-        .durum-mesaji {
-            font-size: 0.9rem;
-            color: var(--metin-ikincil);
-            text-align: center;
-            padding: 1.5rem 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem 1rem 3rem;
-            font-size: 0.85rem;
-            color: var(--metin-ikincil);
-        }
-    </style>
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 4px;
+    }
+  </style>
 </head>
 <body>
-
-<header>
-    <div class="header-ic">
-        <div class="logo-kutu">
-            <img src="logo.png" alt="Matematik Seçkileri Logosu" onerror="this.parentElement.style.display='none'">
-        </div>
-
-        <div class="kimlik-blok">
-            <h1>Eren ÜNLÜ</h1>
-            <div class="unvan">Marmara Üniversitesi Matematik Bölümü &bull; Matematik Eğitmeni</div>
-            <div class="ilgi-alanlari">Soyut Cebir, Sayılar Teorisi, Kuaterniyon Cebiri ve Hesaplamalı Matematik</div>
-            <blockquote class="ozlu-soz">
-                “Bilim ve fen nerede ise oradan alacağız ve her ulus kişisinin kafasına koyacağız. Bilim ve fen için kayıt ve şart yoktur.”
-                <span class="imza">— Mustafa Kemal Atatürk</span>
-            </blockquote>
-            <div class="sosyal-linkler">
-                <a href="https://www.linkedin.com/in/eren-ünlü" target="_blank">LinkedIn</a>
-                <a href="https://www.instagram.com/erenunlu.matgeo/" target="_blank">Instagram</a>
-                <a href="https://www.youtube.com/@Eren%C3%9CNL%C3%9C-MatematikGeometri" target="_blank">YouTube</a>
-                <a href="mailto:erenunlumatgeo@gmail.com">E-posta</a>
-                <a href="https://github.com/erenunlu-math" target="_blank">GitHub</a>
-            </div>
-        </div>
-
-        <div class="foto-kutu">
-            <img src="foto.jpeg" alt="Eren Ünlü" onerror="this.parentElement.style.display='none'">
-        </div>
-    </div>
-</header>
-
-<main>
-    <section class="sutun mavi-vurgu">
-        <div class="sutun-baslik">
-            <span class="sutun-etiket">Lisans &amp; Meraklılar İçin</span>
-            <h2>Matematik Seçkileri</h2>
-            <p>Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
-        </div>
-        <input type="text" class="arama-kutusu" placeholder="Seçkilerde ara..." oninput="filtrele('liste-seckiler', this.value)">
-        <div id="liste-seckiler" class="dokuman-listesi">
-            <div class="durum-mesaji">Dosyalar yükleniyor...</div>
-        </div>
+  <main class="grid">
+    <!-- 1. Sütun -->
+    <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
+      <span class="badge">Lisans &amp; Meraklılar İçin</span>
+      <h2>Eren ÜNLÜ • Yüksek Matematik Derlemeleri</h2>
+      <p class="subtitle">Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
+      <input type="text" class="search-box" placeholder="Seçkilerde ara..." oninput="filterList(this)" />
+      <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
     </section>
 
-    <section class="sutun yesil-vurgu">
-        <div class="sutun-baslik">
-            <span class="sutun-etiket yesil">Öğrencilerim İçin</span>
-            <h2>TYT &bull; AYT &bull; LGS Ders Notları</h2>
-            <p>Konu anlatım föyleri ve soru çözüm modülleri.</p>
-        </div>
-        <input type="text" class="arama-kutusu" placeholder="Ders notlarında ara..." oninput="filtrele('liste-ders', this.value)">
-        <div id="liste-ders" class="dokuman-listesi">
-            <div class="durum-mesaji">Dosyalar yükleniyor...</div>
-        </div>
+    <!-- 2. Sütun -->
+    <section class="column col-yks" data-folder="YKSDersNotlarim">
+      <span class="badge">Öğrencilerim İçin</span>
+      <h2>YKS Ders Notları</h2>
+      <p class="subtitle">Konu anlatım föyleri ve soru çözüm modülleri.</p>
+      <input type="text" class="search-box" placeholder="Ders notlarında ara..." oninput="filterList(this)" />
+      <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
     </section>
-</main>
 
-<footer>
-    Eren Ünlü &bull; Marmara Üniversitesi Matematik Bölümü &bull; İstanbul
-</footer>
+    <!-- 3. Sütun -->
+    <section class="column col-lgs" data-folder="LGSDersNotlarim">
+      <span class="badge">LGS Hazırlık</span>
+      <h2>LGS Ders Notları</h2>
+      <p class="subtitle">Konu anlatım fasikülleri ve LGS çıkmış soru çalışma kağıtları.</p>
+      <input type="text" class="search-box" placeholder="LGS notlarında ara..." oninput="filterList(this)" />
+      <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+    </section>
+  </main>
 
-<script>
-    const KULLANICI = "erenunlu-math";
-    const DEPO = "erenunlu-math.github.io";
+  <script>
+    const OWNER = "erenunlu-math";
+    const REPO = "erenunlu-math.github.io";
+    const BRANCH = "main";
 
-    async function klasorYukle(klasorAdi, listeId, rozetSinifi) {
-        const konteyner = document.getElementById(listeId);
-        try {
-            const yanit = await fetch(
-                `https://api.github.com/repos/${KULLANICI}/${DEPO}/contents/${encodeURIComponent(klasorAdi)}?t=${Date.now()}`
-            );
-            if (!yanit.ok) {
-                konteyner.innerHTML = `<div class="durum-mesaji">Henüz dosya eklenmemiş (<code>${klasorAdi}/</code> klasörü bekleniyor).</div>`;
-                return;
-            }
-            const dosyalar = await yanit.json();
-            const pdfler = dosyalar
-                .filter(d => d.type === "file" && d.name.toLowerCase().endsWith(".pdf"))
-                .sort((a, b) => a.name.localeCompare(b.name, 'tr', { numeric: true }));
+    function formatTitle(filename, index) {
+      const base = decodeURIComponent(filename.replace(/\.pdf$/i, ""));
+      const cleaned = base.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+      const match = cleaned.match(/^(\d{1,3})\s*(.*)$/);
+      const num = match ? match[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
+      return { num, title: cleaned };
+    }
 
-            if (pdfler.length === 0) {
-                konteyner.innerHTML = `<div class="durum-mesaji">Bu klasörde henüz PDF dosyası yok.</div>`;
-                return;
-            }
+    async function loadFolder(column) {
+      const folder = column.dataset.folder.replace(/^\/+|\/+$/g, "");
+      const listEl = column.querySelector(".item-list");
+      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(folder)}?ref=${BRANCH}`;
 
-            konteyner.innerHTML = pdfler.map((dosya, indeks) => {
-                const temizBaslik = dosya.name.replace(/\.pdf$/i, "");
-                const numara = String(indeks + 1).padStart(2, "0");
-                const dosyaYolu = `${klasorAdi}/${encodeURIComponent(dosya.name)}`;
-                return `
-                    <a href="${dosyaYolu}" target="_blank" class="dokuman-karti">
-                        <div class="dokuman-bilgi">
-                            <span class="sira-no ${rozetSinifi}">${numara}</span>
-                            <div class="dokuman-metin">
-                                <h3>${temizBaslik}</h3>
-                            </div>
-                        </div>
-                        <span class="pdf-buton">PDF Aç &rarr;</span>
-                    </a>
-                `;
-            }).join("");
-        } catch (hata) {
-            konteyner.innerHTML = `<div class="durum-mesaji">Liste yüklenirken bir hata oluştu.</div>`;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const files = await res.json();
+
+        const pdfs = (Array.isArray(files) ? files : [])
+          .filter((item) => item.type === "file" && /\.pdf$/i.test(item.name))
+          .sort((a, b) => a.name.localeCompare(b.name, "tr", { numeric: true }));
+
+        if (!pdfs.length) {
+          listEl.innerHTML = `<p class="status">Bu klasörde henüz PDF bulunmuyor.</p>`;
+          return;
         }
+
+        listEl.innerHTML = pdfs
+          .map((file, idx) => {
+            const { num, title } = formatTitle(file.name, idx);
+            const href = `${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
+            return `
+              <div class="item">
+                <div class="item-left">
+                  <span class="num">${num}</span>
+                  <span class="item-title">${title}</span>
+                </div>
+                <a class="pdf-btn" href="${href}" target="_blank" rel="noopener">PDF Aç →</a>
+              </div>
+            `;
+          })
+          .join("");
+      } catch (e) {
+        listEl.innerHTML = `<p class="status">Klasör çekilemedi (${folder}).</p>`;
+      }
     }
 
-    function filtrele(listeId, aranan) {
-        const terim = aranan.toLocaleLowerCase('tr');
-        const kartlar = document.querySelectorAll(`#${listeId} .dokuman-karti`);
-        kartlar.forEach(kart => {
-            const baslik = kart.querySelector("h3").textContent.toLocaleLowerCase('tr');
-            kart.style.display = baslik.includes(terim) ? "flex" : "none";
-        });
+    function filterList(input) {
+      const q = input.value.toLocaleLowerCase("tr").trim();
+      const items = input.nextElementSibling.querySelectorAll(".item");
+      items.forEach((item) => {
+        const text = item.querySelector(".item-title").textContent.toLocaleLowerCase("tr");
+        item.style.display = text.includes(q) ? "" : "none";
+      });
     }
 
-    klasorYukle("ErenUnluMatematikSeckileri", "liste-seckiler", "");
-    klasorYukle("YKSDersNotlarim", "liste-ders", "yesil");
-</script>
-
+    document.querySelectorAll(".column").forEach(loadFolder);
+  </script>
 </body>
 </html>
