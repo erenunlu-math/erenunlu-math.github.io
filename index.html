@@ -13,7 +13,7 @@
       --border: #e2e8f0;
 
       --mavi: #004aad;
-      --mavi-koyu: #003380;
+      --mavi-koyu: #002d6b;
       --mavi-acik: #e0f2fe;
       --mavi-vurgu: #38bdf8;
 
@@ -37,75 +37,101 @@
       line-height: 1.45;
     }
 
-    /* Üst Mavi Şerit ve Header */
-    .top-banner {
-      background: linear-gradient(135deg, var(--mavi-koyu) 0%, var(--mavi) 60%, #0284c7 100%);
+    /* Üst Mavi Şerit */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--mavi-koyu) 0%, var(--mavi) 55%, #0284c7 100%);
       color: #ffffff;
       border-bottom: 4px solid var(--mavi-vurgu);
-      padding: 24px 20px;
-      margin-bottom: 28px;
-      box-shadow: 0 6px 24px rgba(0, 74, 173, 0.18);
+      padding: 26px 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 26px rgba(0, 74, 173, 0.2);
     }
 
-    .banner-inner {
+    .hero-inner {
       max-width: 1480px;
       margin: 0 auto;
-      display: flex;
+      display: grid;
+      grid-template-columns: 76px 1fr 76px;
       align-items: center;
-      justify-content: space-between;
       gap: 20px;
-      flex-wrap: wrap;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo-img {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
       object-fit: cover;
       background: #ffffff;
       padding: 4px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      flex: 0 0 auto;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
-    .brand-title {
-      font-size: 22px;
+    .hero-center {
+      text-align: center;
+    }
+
+    .hero-name {
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.01em;
+      line-height: 1.2;
     }
 
-    .brand-sub {
-      font-size: 13.5px;
+    .hero-quote {
+      margin-top: 8px;
+      font-size: 14.5px;
+      font-style: italic;
       color: #e0f2fe;
-      margin-top: 2px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .banner-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .hero-quote-author {
+      display: block;
+      margin-top: 3px;
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--mavi-vurgu);
     }
 
-    .profile-photo {
-      width: 54px;
-      height: 54px;
+    .hero-photo {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--mavi-vurgu);
+      justify-self: end;
+      border: 2.5px solid var(--mavi-vurgu);
       background: #ffffff;
-      flex: 0 0 auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 54px 1fr 54px;
+        gap: 10px;
+      }
+      .hero-logo,
+      .hero-photo {
+        width: 52px;
+        height: 52px;
+      }
+      .hero-name {
+        font-size: 21px;
+      }
+      .hero-quote {
+        font-size: 12.5px;
+      }
     }
 
     .grid {
       max-width: 1480px;
       margin: 0 auto;
-      padding: 0 20px 40px;
+      padding: 0 20px 44px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
@@ -269,18 +295,17 @@
   </style>
 </head>
 <body>
-  <header class="top-banner">
-    <div class="banner-inner">
-      <div class="brand-left">
-        <img class="logo-img" src="logo.png" alt="Logo" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-title">Eren Ünlü — Matematik Arşivi</div>
-          <div class="brand-sub">Yüksek Matematik, YKS ve LGS Ders Notları &amp; Çalışma Fasikülleri</div>
-        </div>
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <img class="hero-logo" src="logo.png" alt="Logo" onerror="this.style.visibility='hidden'" />
+      <div class="hero-center">
+        <div class="hero-name">Eren ÜNLÜ</div>
+        <p class="hero-quote">
+          “Bilim ve fen nerede ise oradan alacağız ve her ulusun bireyinin kafasına koyacağız.”
+          <span class="hero-quote-author">Mustafa Kemal Atatürk</span>
+        </p>
       </div>
-      <div class="banner-right">
-        <img class="profile-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.display='none'" />
-      </div>
+      <img class="hero-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.visibility='hidden'" />
     </div>
   </header>
 
