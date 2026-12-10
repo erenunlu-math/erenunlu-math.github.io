@@ -360,7 +360,60 @@
       color: var(--text);
     }
 
-    /* Blog Kartları */
+    /* Fotoğraf Yükleme & Blog Kartları */
+    .composer-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      margin-bottom: 16px;
+    }
+
+    .composer-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .preview-thumb {
+      display: none;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+    }
+
+    .preview-thumb.visible {
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .secondary-btn:hover {
+      background: #f1f5f9;
+    }
+
     .post-card {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -369,6 +422,13 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .post-date {
@@ -386,14 +446,24 @@
     .post-body {
       font-size: 13.5px;
       color: #334155;
+      white-space: pre-line;
     }
 
     .post-img {
       width: 100%;
-      max-height: 360px;
+      max-height: 420px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border);
+    }
+
+    .json-export-box {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .json-export-box.open {
+      display: block;
     }
 
     /* Video Kutusu */
@@ -431,7 +501,7 @@
       font-size: 13px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: #f8fafc;
+      background: #ffffff;
       color: var(--text);
       outline: none;
     }
@@ -440,7 +510,6 @@
     .textarea-field:focus,
     .select-field:focus {
       border-color: var(--mavi);
-      background: #ffffff;
     }
 
     .textarea-field {
@@ -732,10 +801,10 @@
   <div id="page-feed" class="page-section active">
     <div class="feed-layout">
       <main class="feed-main">
-        <!-- Haftanın Günün Sorusu -->
+        <!-- Haftanın Günün Sorusu (LGS & YKS) -->
         <section class="panel" id="daily-question-panel">
           <div class="panel-header">
-            <h2 class="panel-title">Haftanın Günün Sorusu</h2>
+            <h2 class="panel-title">Haftanın Sorusu (LGS &amp; YKS)</h2>
             <span class="pill green" id="week-badge">Otomatik Haftalık</span>
           </div>
           <div id="question-container">
@@ -757,9 +826,31 @@
         <!-- Blog / Fotoğraf Paylaşımları -->
         <section class="panel" id="blog-posts-panel">
           <div class="panel-header">
-            <h2 class="panel-title">Paylaşımlar &amp; Notlar</h2>
+            <h2 class="panel-title">Paylaşımlar &amp; Fotoğraflar</h2>
             <span class="pill purple">Akış</span>
           </div>
+
+          <!-- LinkedIn Tarzı Fotoğraf & Gönderi Yükleme Alanı -->
+          <form class="composer-box form-stack" onsubmit="addNewPost(event)">
+            <div class="composer-title">Yeni Fotoğraf / Paylaşım Ekle</div>
+            <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı (ör. Ders notu güncellemesi, etüt veya sahne arkası)" required />
+            <textarea class="textarea-field" id="post-body" placeholder="LinkedIn paylaşımın gibi kısa notunu yaz..." required></textarea>
+            <input class="input-field" id="post-photo-file" type="file" accept="image/*" onchange="previewPostPhoto(this)" />
+            <img id="post-photo-preview" class="preview-thumb" alt="Yüklenen fotoğraf önizlemesi" />
+            <div class="btn-row">
+              <button type="submit" class="primary-btn">Akışta Yayınla</button>
+              <button type="button" class="secondary-btn" onclick="toggleJsonExport()">JSON Dışa Aktar</button>
+              <button type="button" class="secondary-btn" onclick="clearLocalPosts()">Yerel Taslakları Sıfırla</button>
+            </div>
+            <p class="helper-note">
+              Eklediğin fotoğraf ve gönderiler tarayıcında anında görünür. Tüm ziyaretçilerin kalıcı görmesi için <strong>JSON Dışa Aktar</strong> ile kopyalayıp <code>feed.json</code> dosyasına yapıştırabilirsin.
+            </p>
+            <div id="json-export-box" class="json-export-box form-stack">
+              <textarea id="json-export-output" class="textarea-field" readonly></textarea>
+              <button type="button" class="secondary-btn" onclick="copyExportedJson()">JSON'u Kopyala</button>
+            </div>
+          </form>
+
           <div class="item-list" id="blog-post-list">
             <p class="status">Paylaşımlar yükleniyor...</p>
           </div>
@@ -847,12 +938,14 @@
     const REPO = "erenunlu-math.github.io";
     const BRANCH = "main";
     const FEED_URL = "feed.json";
+    const LOCAL_POSTS_KEY = "erenunlu_local_posts_v1";
 
-    // Yedek veri: feed.json yoksa veya henüz oluşturulmadıysa sayfa boş kalmaz
+    // Yalnızca LGS ve YKS odaklı haftalık soru havuzu
     const FALLBACK_FEED = {
       questions: [
         {
-          tag: "AYT • Türev & Yorum",
+          exam: "YKS",
+          tag: "YKS (AYT) • Türev",
           question: "Türevi alınan bir fonksiyonun yerel ekstremum noktasında f'(x₀) = 0 olması her zaman o noktanın ekstremum olduğunu garanti eder mi?",
           options: [
             "Evet, türev sıfırsa mutlaka ekstremumdur",
@@ -861,10 +954,10 @@
             "Yalnızca sürekli değilse geçerlidir"
           ],
           answerIndex: 1,
-          explanation: "Örneğin f(x) = x³ için f'(0) = 0'dır ancak x = 0 civarında türev işaret değiştirmez; bu nokta dönüm noktasıdır.",
-          targetFolder: "YKSDersNotlarim"
+          explanation: "Örneğin f(x) = x³ için f'(0) = 0'dır ancak x = 0 civarında türev işaret değiştirmez; bu nokta dönüm noktasıdır."
         },
         {
+          exam: "LGS",
           tag: "LGS • Çarpanlar ve Katlar",
           question: "Aralarında asal iki pozitif tam sayının EKOK'u 72 ise bu sayıların çarpımı en az kaç olabilir?",
           options: [
@@ -874,21 +967,33 @@
             "144"
           ],
           answerIndex: 2,
-          explanation: "Aralarında asal a ve b sayıları için EKOK(a, b) = a · b olduğundan çarpımları doğrudan 72'dir.",
-          targetFolder: "LGSDersNotlarim"
+          explanation: "Aralarında asal a ve b sayıları için EKOK(a, b) = a · b olduğundan çarpımları doğrudan 72'dir."
         },
         {
-          tag: "Lisans • Analiz / Cebir",
-          question: "Her yakınsak reel sayı dizisi Cauchy dizisidir; peki her Cauchy dizisi (ℝ üzerinde) yakınsak mıdır?",
+          exam: "YKS",
+          tag: "YKS (TYT) • Temel Kavramlar",
+          question: "a ve b tam sayıları için (a - b) çarpımı tek sayı ise aşağıdakilerden hangisi kesinlikle doğrudur?",
           options: [
-            "Hayır, yalnızca sınırlıysa yakınsaktır",
-            "Hayır, yalnızca monoton ise yakınsaktır",
-            "Evet, ℝ tam (complete) bir metrik uzaydır",
-            "Yalnızca pozitif terimli dizilerde doğrudur"
+            "a ve b ikisi de çifttir",
+            "a ve b ikisi de tektir",
+            "a ve b'den biri tek, diğeri çifttir",
+            "a + b mutlaka çifttir"
           ],
           answerIndex: 2,
-          explanation: "Reel sayılar kümesi ℝ tamlık aksiyomu gereği Cauchy dizilerinin yakınsak olduğu bir uzaydır.",
-          targetFolder: "ErenUnluMatematikSeckileri"
+          explanation: "İki sayının farkının tek olması için farklı türde (biri tek, biri çift) olmaları gerekir; toplamları da tektir."
+        },
+        {
+          exam: "LGS",
+          tag: "LGS • Üslü İfadeler",
+          question: "8⁴ ifadesinin 2 tabanındaki eşiti aşağıdakilerden hangisidir?",
+          options: [
+            "2⁷",
+            "2¹⁰",
+            "2¹²",
+            "2¹⁶"
+          ],
+          answerIndex: 2,
+          explanation: "8 = 2³ olduğundan (2³)⁴ = 2³·⁴ = 2¹² olur."
         }
       ],
       posts: [
@@ -899,12 +1004,11 @@
           image: "foto.jpeg"
         }
       ],
-      // İsteğe bağlı: belirli dosyaları öne çıkarmak için dosya adının bir kısmını yazabilirsin;
-      // boş bırakılırsa her klasörden ilk PDF otomatik seçilir.
       featuredMatchers: []
     };
 
     const allLoadedPdfs = [];
+    let currentPhotoDataUrl = "";
 
     function switchPage(pageId, btnEl) {
       document.querySelectorAll(".page-section").forEach((sec) => {
@@ -939,15 +1043,22 @@
     function renderQuestion(questions) {
       const container = document.getElementById("question-container");
       const badge = document.getElementById("week-badge");
-      if (!questions || !questions.length) {
-        container.innerHTML = `<p class="status">Henüz soru havuzu tanımlanmamış.</p>`;
+
+      // Sadece LGS ve YKS sorularını konsept olarak filtrele
+      const examPool = (questions || []).filter((q) => {
+        const label = `${q.exam || ""} ${q.tag || ""}`.toLocaleUpperCase("tr");
+        return label.includes("LGS") || label.includes("YKS");
+      });
+
+      if (!examPool.length) {
+        container.innerHTML = `<p class="status">LGS / YKS soru havuzu henüz eklenmemiş.</p>`;
         return;
       }
 
       const weekNum = getIsoWeekNumber();
-      const idx = weekNum % questions.length;
-      const q = questions[idx];
-      badge.textContent = `${weekNum}. Hafta • ${q.tag || "Günün Sorusu"}`;
+      const idx = weekNum % examPool.length;
+      const q = examPool[idx];
+      badge.textContent = `${weekNum}. Hafta • ${q.tag || q.exam || "LGS & YKS"}`;
 
       const letters = ["A", "B", "C", "D"];
       container.innerHTML = `
@@ -980,6 +1091,15 @@
       });
     }
 
+    function getCombinedPosts(remotePosts = []) {
+      let localPosts = [];
+      try {
+        const raw = localStorage.getItem(LOCAL_POSTS_KEY);
+        if (raw) localPosts = JSON.parse(raw);
+      } catch (_) {}
+      return [...(Array.isArray(localPosts) ? localPosts : []), ...(Array.isArray(remotePosts) ? remotePosts : [])];
+    }
+
     function renderPosts(posts) {
       const listEl = document.getElementById("blog-post-list");
       if (!posts || !posts.length) {
@@ -989,12 +1109,102 @@
 
       listEl.innerHTML = posts.map((post) => `
         <article class="post-card">
-          <div class="post-date">${post.date || ""}</div>
+          <div class="post-top">
+            <span class="post-date">${post.date || ""}</span>
+            ${post.isLocal ? `<span class="pill">Yeni Eklendi</span>` : ""}
+          </div>
           <h3 class="post-title">${post.title || ""}</h3>
           <p class="post-body">${post.body || ""}</p>
           ${post.image ? `<img class="post-img" src="${post.image}" alt="${post.title || "Paylaşım görseli"}" onerror="this.style.display='none'" />` : ""}
         </article>
       `).join("");
+    }
+
+    function previewPostPhoto(input) {
+      const preview = document.getElementById("post-photo-preview");
+      const file = input.files && input.files[0];
+      if (!file) {
+        currentPhotoDataUrl = "";
+        preview.src = "";
+        preview.classList.remove("visible");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        currentPhotoDataUrl = String(ev.target?.result || "");
+        preview.src = currentPhotoDataUrl;
+        preview.classList.add("visible");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addNewPost(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById("post-title");
+      const bodyInput = document.getElementById("post-body");
+      const fileInput = document.getElementById("post-photo-file");
+      const preview = document.getElementById("post-photo-preview");
+
+      const newPost = {
+        date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }),
+        title: titleInput.value.trim(),
+        body: bodyInput.value.trim(),
+        image: currentPhotoDataUrl || "",
+        isLocal: true
+      };
+
+      let localPosts = [];
+      try {
+        const raw = localStorage.getItem(LOCAL_POSTS_KEY);
+        if (raw) localPosts = JSON.parse(raw);
+      } catch (_) {}
+
+      localPosts.unshift(newPost);
+      try {
+        localStorage.setItem(LOCAL_POSTS_KEY, JSON.stringify(localPosts));
+      } catch (_) {
+        alert("Fotoğraf boyutu tarayıcı hafızası sınırını aştı; daha küçük bir görsel seçebilir veya görseli repoya yükleyip yolunu feed.json'a yazabilirsin.");
+        return;
+      }
+
+      const remotePosts = window.__feedConfig?.posts || FALLBACK_FEED.posts;
+      renderPosts(getCombinedPosts(remotePosts));
+
+      titleInput.value = "";
+      bodyInput.value = "";
+      fileInput.value = "";
+      currentPhotoDataUrl = "";
+      preview.src = "";
+      preview.classList.remove("visible");
+    }
+
+    function clearLocalPosts() {
+      localStorage.removeItem(LOCAL_POSTS_KEY);
+      const remotePosts = window.__feedConfig?.posts || FALLBACK_FEED.posts;
+      renderPosts(getCombinedPosts(remotePosts));
+    }
+
+    function toggleJsonExport() {
+      const box = document.getElementById("json-export-box");
+      const out = document.getElementById("json-export-output");
+      const remotePosts = window.__feedConfig?.posts || FALLBACK_FEED.posts;
+      const mergedPosts = getCombinedPosts(remotePosts).map(({ isLocal, ...rest }) => rest);
+
+      const exportObj = {
+        featuredMatchers: window.__feedConfig?.featuredMatchers || [],
+        questions: window.__feedConfig?.questions || FALLBACK_FEED.questions,
+        posts: mergedPosts
+      };
+
+      out.value = JSON.stringify(exportObj, null, 2);
+      box.classList.toggle("open");
+    }
+
+    function copyExportedJson() {
+      const out = document.getElementById("json-export-output");
+      out.select();
+      navigator.clipboard?.writeText(out.value);
     }
 
     function renderFeaturedPdfs(matchers = []) {
@@ -1108,12 +1318,11 @@
             featuredMatchers: json.featuredMatchers || []
           };
         }
-      } catch (_) {
-        // Yedek içerik devreye girer
-      }
+      } catch (_) {}
+
       window.__feedConfig = config;
       renderQuestion(config.questions);
-      renderPosts(config.posts);
+      renderPosts(getCombinedPosts(config.posts));
     }
 
     initFeed();
