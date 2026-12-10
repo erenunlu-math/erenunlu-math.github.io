@@ -205,6 +205,8 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .nav-tab {
@@ -383,18 +385,19 @@
       color: var(--text);
     }
 
-    .preview-thumb {
-      display: none;
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
       margin-top: 6px;
     }
 
-    .preview-thumb.visible {
-      display: block;
+    .preview-thumb {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
 
     .btn-row {
@@ -456,9 +459,15 @@
       white-space: pre-line;
     }
 
+    .post-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
     .post-img {
       width: 100%;
-      max-height: 420px;
+      max-height: 360px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -668,9 +677,111 @@
       color: #047857;
     }
 
+    /* Challenge Sekmesi (EBA Tarzı 10 Soruluk Test + Kullanıcı Skor Arşivi) */
+    .challenge-wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .exam-picker {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .exam-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .exam-chip.active {
+      background: var(--mavi);
+      border-color: var(--mavi);
+      color: #ffffff;
+    }
+
+    .quiz-q-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mavi);
+      margin-bottom: 6px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .archive-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
     @media (max-width: 1150px) {
       .grid,
-      .feed-layout {
+      .feed-layout,
+      .challenge-wrap {
         grid-template-columns: 1fr;
         max-width: 820px;
       }
@@ -913,6 +1024,9 @@
       <button type="button" class="nav-tab" data-target="page-notes" onclick="handleNotesTabClick()">
         Ders Notlarım
       </button>
+      <button type="button" class="nav-tab" data-target="page-challenge" onclick="switchPage('page-challenge', this)">
+        Challenge
+      </button>
     </div>
   </nav>
 
@@ -944,8 +1058,8 @@
             <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı" required />
             <textarea class="textarea-field" id="post-body" placeholder="Kısa not veya paylaşım metni..." required></textarea>
             <input class="input-field" id="post-url" type="url" placeholder="İsteğe bağlı bağlantı (https://...)" />
-            <input class="input-field" id="post-photo-file" type="file" accept="image/*" onchange="previewPostPhoto(this)" />
-            <img id="post-photo-preview" class="preview-thumb" alt="Yüklenen fotoğraf önizlemesi" />
+            <input class="input-field" id="post-photo-file" type="file" accept="image/*" multiple onchange="previewPostPhotos(this)" />
+            <div id="post-photo-preview-grid" class="preview-grid"></div>
             <div class="btn-row">
               <button type="submit" class="primary-btn">Akışta Yayınla</button>
               <button type="button" class="secondary-btn" onclick="toggleJsonExport()">JSON Dışa Aktar</button>
@@ -1038,13 +1152,72 @@
     </div>
   </div>
 
+  <!-- 3. SAYFA: CHALLENGE (EBA TARZI 10 SORULUK TEST + SKOR ARŞİVİ) -->
+  <div id="page-challenge" class="page-section">
+    <div class="challenge-wrap">
+      <main class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">10 Soruluk Challenge Testi</h2>
+          <span class="pill green" id="challenge-source-badge">PDF &amp; Soru Havuzu</span>
+        </div>
+
+        <div class="exam-picker">
+          <button type="button" class="exam-chip active" id="chip-yks" onclick="selectChallengeExam('YKS')">YKS Testi</button>
+          <button type="button" class="exam-chip" id="chip-lgs" onclick="selectChallengeExam('LGS')">LGS Testi</button>
+          <button type="button" class="primary-btn" onclick="startTenQuestionChallenge()">Yeni 10 Soru Üret ↻</button>
+        </div>
+
+        <p class="helper-note" id="challenge-status-note" style="margin-bottom: 14px;">
+          Sınav türünü seçip 10 soruyu yanıtla ve testi bitirerek doğru/yanlış skorunu arşivle.
+        </p>
+
+        <div id="challenge-questions-list"></div>
+
+        <div class="btn-row" style="margin-top: 8px;">
+          <button type="button" class="primary-btn" onclick="finishChallengeTest()">Testi Bitir ve Skoru Kaydet ✓</button>
+        </div>
+        <div class="solution-box" id="challenge-result-box"></div>
+      </main>
+
+      <aside class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Kullanıcı Skor Arşivi</h2>
+          <span class="pill purple" id="archive-owner-pill">Misafir</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-total-correct">0</div>
+            <div class="stat-lbl">Toplam Doğru</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-total-wrong">0</div>
+            <div class="stat-lbl">Toplam Yanlış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-total-tests">0</div>
+            <div class="stat-lbl">Çözülen Test</div>
+          </div>
+        </div>
+
+        <p class="helper-note" style="margin-bottom: 10px;">
+          Oturum açınca puanların kendi hesabında, oturum açmadan çözersen bu tarayıcıda arşivlenir.
+        </p>
+
+        <div class="archive-list" id="challenge-archive-list">
+          <p class="status">Henüz kayıtlı test bulunmuyor.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
   <!-- Buzlu Ekran Üzerinde Açılan Oturum Aç / Hesap Oluştur Penceresi -->
   <div id="auth-modal" class="blur-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="gate-card">
       <button type="button" class="gate-close-btn" onclick="closeAuthModal()">Kapat ✕</button>
       <h2 id="auth-modal-title" style="margin-bottom: 4px;">Oturum Aç</h2>
       <p class="subtitle" style="margin-bottom: 14px; padding-bottom: 12px;">
-        Ders notlarına erişmek için oturum aç veya hesap oluştur.
+        Ders notlarına erişmek veya skorunu hesabına kaydetmek için giriş yap.
       </p>
 
       <div class="auth-switch-row">
@@ -1066,7 +1239,7 @@
     </div>
   </div>
 
-  <!-- Firebase Auth SDK (Modül) -->
+  <!-- Firebase Auth + PDF.js -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -1077,6 +1250,9 @@
       updateProfile,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAj1lala3khwgERZvB0aB_eKtLh2UoVU7w",
@@ -1092,52 +1268,209 @@
     const BRANCH = "main";
     const FEED_URL = "feed.json";
     const LOCAL_POSTS_KEY = "erenunlu_local_posts_v1";
+    const SCORE_ARCHIVE_KEY = "erenunlu_challenge_archive_v1";
 
-    const FALLBACK_FEED = {
-      questions: [
+    const EXAM_QUESTION_BANK = {
+      YKS: [
         {
           exam: "YKS",
-          tag: "YKS (AYT) • Türev",
-          question: "Türevi alınan bir fonksiyonun yerel ekstremum noktasında f'(x₀) = 0 olması her zaman o noktanın ekstremum olduğunu garanti eder mi?",
-          options: [
-            "Evet, türev sıfırsa mutlaka ekstremumdur",
-            "Hayır, türev işaret değiştirmiyorsa ekstremum değildir",
-            "Yalnızca polinomlarda garanti eder",
-            "Yalnızca sürekli değilse geçerlidir"
-          ],
-          answerIndex: 1,
-          explanation: "Örneğin f(x) = x³ için f'(0) = 0'dır ancak x = 0 civarında türev işaret değiştirmez; bu nokta dönüm noktasıdır."
+          topic: "Türev",
+          question: "Türevi alınan f(x) = x³ fonksiyonunun x = 0 noktasındaki durumu nedir?",
+          options: ["Yerel maksimum", "Yerel minimum", "Dönüm noktası", "Tanımsızdır"],
+          answerIndex: 2,
+          explanation: "f'(0) = 0 olsa da türev x = 0 etrafında işaret değiştirmez; dönüm noktasıdır."
         },
         {
+          exam: "YKS",
+          topic: "Limit",
+          question: "lim(x→2) (x² - 4)/(x - 2) limitinin değeri kaçtır?",
+          options: ["0", "2", "4", "Limit yoktur"],
+          answerIndex: 2,
+          explanation: "(x - 2)(x + 2)/(x - 2) sadeleşince x = 2 için 2 + 2 = 4 elde edilir."
+        },
+        {
+          exam: "YKS",
+          topic: "Trigonometri",
+          question: "sin²θ + cos²θ ifadesi tüm reel θ değerleri için kaça eşittir?",
+          options: ["0", "1", "2", "tanθ"],
+          answerIndex: 1,
+          explanation: "Temel trigonometrik özdeşlik gereği sin²θ + cos²θ = 1'dir."
+        },
+        {
+          exam: "YKS",
+          topic: "Logaritma",
+          question: "log₂(32) ifadesinin değeri kaçtır?",
+          options: ["4", "5", "6", "8"],
+          answerIndex: 1,
+          explanation: "2⁵ = 32 olduğundan log₂(32) = 5'tir."
+        },
+        {
+          exam: "YKS",
+          topic: "Polinomlar",
+          question: "P(x) polinomunun (x - 3) ile bölümünden kalan hangisidir?",
+          options: ["P(0)", "P(-3)", "P(3)", "3"],
+          answerIndex: 2,
+          explanation: "Kalan teoremine göre x - 3 = 0 kökünden P(3) kalanı verir."
+        },
+        {
+          exam: "YKS",
+          topic: "İntegral",
+          question: "∫ 3x² dx belirsiz integralinin eşiti hangisidir?",
+          options: ["6x + c", "x³ + c", "x² + c", "3x³ + c"],
+          answerIndex: 1,
+          explanation: "(x³ + c)' = 3x² olduğundan sonuç x³ + c'dir."
+        },
+        {
+          exam: "YKS",
+          topic: "Permütasyon & Kombinasyon",
+          question: "5 farklı kitaptan 2 tanesi kaç farklı şekilde seçilebilir?",
+          options: ["10", "20", "25", "12"],
+          answerIndex: 0,
+          explanation: "C(5, 2) = (5·4)/(2·1) = 10 farklı seçim vardır."
+        },
+        {
+          exam: "YKS",
+          topic: "Diziler",
+          question: "İlk terimi 3 ve ortak farkı 4 olan aritmetik dizinin 5. terimi kaçtır?",
+          options: ["15", "19", "23", "12"],
+          answerIndex: 1,
+          explanation: "a₅ = a₁ + 4d = 3 + 4·4 = 19'dur."
+        },
+        {
+          exam: "YKS",
+          topic: "Karmaşık Sayılar",
+          question: "i² = -1 olmak üzere (1 + i)(1 - i) çarpımı kaçtır?",
+          options: ["0", "1", "2", "-2"],
+          answerIndex: 2,
+          explanation: "1 - i² = 1 - (-1) = 2 olur."
+        },
+        {
+          exam: "YKS",
+          topic: "Fonksiyonlar",
+          question: "f(x) = 2x + 5 ise f⁻¹(11) değeri kaçtır?",
+          options: ["2", "3", "4", "6"],
+          answerIndex: 1,
+          explanation: "2x + 5 = 11 ⇒ 2x = 6 ⇒ x = 3 bulunur."
+        },
+        {
+          exam: "YKS",
+          topic: "Olasılık",
+          question: "Hilesiz bir zar atıldığında asal sayı gelme olasılığı kaçtır?",
+          options: ["1/6", "1/3", "1/2", "2/3"],
+          answerIndex: 2,
+          explanation: "Asal yüzler {2, 3, 5} olmak üzere 3/6 = 1/2'dir."
+        },
+        {
+          exam: "YKS",
+          topic: "Analitik Geometri",
+          question: "A(1, 2) ve B(4, 6) noktaları arasındaki uzaklık kaç birimdir?",
+          options: ["4", "5", "6", "7"],
+          answerIndex: 1,
+          explanation: "√((4-1)² + (6-2)²) = √(9 + 16) = 5 birimdir."
+        }
+      ],
+      LGS: [
+        {
           exam: "LGS",
-          tag: "LGS • Çarpanlar ve Katlar",
-          question: "Aralarında asal iki pozitif tam sayının EKOK'u 72 ise bu sayıların çarpımı en az kaç olabilir?",
+          topic: "Çarpanlar ve Katlar",
+          question: "Aralarında asal iki sayının EKOK'u 72 ise çarpımları kaçtır?",
           options: ["18", "36", "72", "144"],
           answerIndex: 2,
-          explanation: "Aralarında asal a ve b sayıları için EKOK(a, b) = a · b olduğundan çarpımları doğrudan 72'dir."
-        },
-        {
-          exam: "YKS",
-          tag: "YKS (TYT) • Temel Kavramlar",
-          question: "a ve b tam sayıları için (a - b) çarpımı tek sayı ise aşağıdakilerden hangisi kesinlikle doğrudur?",
-          options: [
-            "a ve b ikisi de çifttir",
-            "a ve b ikisi de tektir",
-            "a ve b'den biri tek, diğeri çifttir",
-            "a + b mutlaka çifttir"
-          ],
-          answerIndex: 2,
-          explanation: "İki sayının farkının tek olması için farklı türde (biri tek, biri çift) olmaları gerekir."
+          explanation: "Aralarında asal iki sayının EKOK'u doğrudan sayıların çarpımına eşittir."
         },
         {
           exam: "LGS",
-          tag: "LGS • Üslü İfadeler",
+          topic: "Üslü İfadeler",
           question: "8⁴ ifadesinin 2 tabanındaki eşiti aşağıdakilerden hangisidir?",
           options: ["2⁷", "2¹⁰", "2¹²", "2¹⁶"],
           answerIndex: 2,
-          explanation: "8 = 2³ olduğundan (2³)⁴ = 2³·⁴ = 2¹² olur."
+          explanation: "8 = 2³ olduğundan (2³)⁴ = 2¹² olur."
+        },
+        {
+          exam: "LGS",
+          topic: "Kareköklü İfadeler",
+          question: "√72 ifadesinin a√b biçimindeki eşiti hangisidir?",
+          options: ["3√8", "6√2", "2√6", "8√3"],
+          answerIndex: 1,
+          explanation: "72 = 36 · 2 olduğundan √72 = 6√2'dir."
+        },
+        {
+          exam: "LGS",
+          topic: "Olasılık",
+          question: "3 mavi, 4 kırmızı ve 5 sarı top bulunan torbadan rastgele seçilen topun kırmızı olma olasılığı nedir?",
+          options: ["1/3", "1/4", "5/12", "1/12"],
+          answerIndex: 0,
+          explanation: "Toplam 12 top var; 4/12 = 1/3'tür."
+        },
+        {
+          exam: "LGS",
+          topic: "Cebirsel İfadeler",
+          question: "(x + 3)² özdeşliğinin açılımı hangisidir?",
+          options: ["x² + 9", "x² + 3x + 9", "x² + 6x + 9", "x² - 6x + 9"],
+          answerIndex: 2,
+          explanation: "Birincinin karesi + çarpımlarının iki katı + ikincinin karesi: x² + 6x + 9."
+        },
+        {
+          exam: "LGS",
+          topic: "Doğrusal Denklemler",
+          question: "3x - 7 = 14 denkleminde x kaçtır?",
+          options: ["5", "7", "9", "21"],
+          answerIndex: 1,
+          explanation: "3x = 21 ⇒ x = 7 bulunur."
+        },
+        {
+          exam: "LGS",
+          topic: "Üçgenler",
+          question: "İç açıları oranları 2 : 3 : 4 olan üçgenin en büyük iç açısı kaç derecedir?",
+          options: ["40°", "60°", "80°", "100°"],
+          answerIndex: 2,
+          explanation: "2k + 3k + 4k = 180° ⇒ 9k = 180° ⇒ k = 20°; en büyük açı 4·20° = 80°."
+        },
+        {
+          exam: "LGS",
+          topic: "Eşlik ve Benzerlik",
+          question: "Benzerlik oranı 2/5 olan iki üçgenin alanları oranı kaçtır?",
+          options: ["2/5", "4/10", "4/25", "8/125"],
+          answerIndex: 2,
+          explanation: "Alanlar oranı benzerlik oranının karesidir: (2/5)² = 4/25."
+        },
+        {
+          exam: "LGS",
+          topic: "Eğim",
+          question: "Dikey uzunluğu 12 cm, yatay uzunluğu 16 cm olan rampanın eğimi kaçtır?",
+          options: ["3/4", "4/3", "3/5", "4/5"],
+          answerIndex: 0,
+          explanation: "Eğim = Dikey / Yatay = 12 / 16 = 3 / 4'tür."
+        },
+        {
+          exam: "LGS",
+          topic: "Veri Analizi",
+          question: "4, 6, 8, 10, 12 veri grubunun aritmetik ortalaması kaçtır?",
+          options: ["7", "8", "9", "10"],
+          answerIndex: 1,
+          explanation: "(4 + 6 + 8 + 10 + 12) / 5 = 40 / 5 = 8'dir."
+        },
+        {
+          exam: "LGS",
+          topic: "Üslü İfadeler",
+          question: "10⁻³ ondalık gösterimi hangisidir?",
+          options: ["0,01", "0,001", "-0,001", "0,0001"],
+          answerIndex: 1,
+          explanation: "10⁻³ = 1 / 1000 = 0,001'dir."
+        },
+        {
+          exam: "LGS",
+          topic: "Kareköklü İfadeler",
+          question: "√50 ile √72 sayılarının toplamı kaçtır?",
+          options: ["11√2", "12√2", "5√12", "10√2"],
+          answerIndex: 0,
+          explanation: "√50 + √72 = 5√2 + 6√2 = 11√2 olur."
         }
-      ],
+      ]
+    };
+
+    const FALLBACK_FEED = {
+      questions: [...EXAM_QUESTION_BANK.YKS.slice(0, 2), ...EXAM_QUESTION_BANK.LGS.slice(0, 2)],
       posts: []
     };
 
@@ -1145,10 +1478,80 @@
 
     let currentUser = null;
     let authMode = "login";
-    let currentPhotoDataUrl = "";
+    let currentPhotoDataUrls = [];
+    let activeChallengeExam = "YKS";
+    let currentTenQuestions = [];
+    let userAnswers = {};
 
     function isAdminUser(user) {
       return Boolean(user && user.uid === ADMIN_UID);
+    }
+
+    function getUserArchiveKey() {
+      return currentUser ? `uid_${currentUser.uid}` : "guest_browser";
+    }
+
+    function loadScoreArchive() {
+      try {
+        const all = JSON.parse(localStorage.getItem(SCORE_ARCHIVE_KEY) || "{}");
+        return Array.isArray(all[getUserArchiveKey()]) ? all[getUserArchiveKey()] : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveScoreEntry(entry) {
+      try {
+        const all = JSON.parse(localStorage.getItem(SCORE_ARCHIVE_KEY) || "{}");
+        const key = getUserArchiveKey();
+        const list = Array.isArray(all[key]) ? all[key] : [];
+        list.unshift(entry);
+        all[key] = list.slice(0, 50);
+        localStorage.setItem(SCORE_ARCHIVE_KEY, JSON.stringify(all));
+      } catch (_) {}
+      renderScoreArchive();
+    }
+
+    function renderScoreArchive() {
+      const ownerPill = document.getElementById("archive-owner-pill");
+      const listEl = document.getElementById("challenge-archive-list");
+      const items = loadScoreArchive();
+
+      ownerPill.textContent = currentUser
+        ? (currentUser.displayName || currentUser.email || "Üye")
+        : "Misafir";
+
+      let totalC = 0;
+      let totalW = 0;
+      items.forEach((it) => {
+        totalC += Number(it.correct || 0);
+        totalW += Number(it.wrong || 0);
+      });
+
+      document.getElementById("stat-total-correct").textContent = String(totalC);
+      document.getElementById("stat-total-wrong").textContent = String(totalW);
+      document.getElementById("stat-total-tests").textContent = String(items.length);
+
+      if (!items.length) {
+        listEl.innerHTML = `<p class="status">Henüz kayıtlı test bulunmuyor.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map((it) => `
+          <div class="archive-row">
+            <div>
+              <strong>${it.exam}</strong> • ${it.date}
+              <div class="helper-note">${it.source || "Soru Havuzu"}</div>
+            </div>
+            <div style="text-align:right; font-weight:700;">
+              <span style="color:var(--yesil);">${it.correct}D</span> /
+              <span style="color:#dc2626;">${it.wrong}Y</span>
+              <div class="helper-note">Puan: ${it.score}</div>
+            </div>
+          </div>
+        `)
+        .join("");
     }
 
     function applySessionState() {
@@ -1179,6 +1582,8 @@
       } else if (memberFlag && notesActive) {
         overlay.classList.remove("active");
       }
+
+      renderScoreArchive();
     }
 
     window.logoutUser = async () => {
@@ -1255,7 +1660,165 @@
         if (matchTab) matchTab.classList.add("active");
       }
       applySessionState();
+      if (pageId === "page-challenge" && !currentTenQuestions.length) {
+        window.startTenQuestionChallenge();
+      }
       window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" });
+    };
+
+    window.selectChallengeExam = (exam) => {
+      activeChallengeExam = exam;
+      document.getElementById("chip-yks").classList.toggle("active", exam === "YKS");
+      document.getElementById("chip-lgs").classList.toggle("active", exam === "LGS");
+      window.startTenQuestionChallenge();
+    };
+
+    async function extractQuestionsFromFolderPdfs(folderName, examLabel) {
+      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(folderName)}?ref=${BRANCH}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) return [];
+      const files = await res.json();
+      const pdfs = (Array.isArray(files) ? files : []).filter((f) => f.type === "file" && /\.pdf$/i.test(f.name));
+      if (!pdfs.length) return [];
+
+      const pickedFile = pdfs[Math.floor(Math.random() * pdfs.length)];
+      const pdfUrl = `${encodeURIComponent(folderName)}/${encodeURIComponent(pickedFile.name)}`;
+      const doc = await pdfjsLib.getDocument(pdfUrl).promise;
+      let textChunks = [];
+      const maxPages = Math.min(doc.numPages, 4);
+
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await doc.getPage(p);
+        const content = await page.getTextContent();
+        const line = content.items.map((it) => it.str).join(" ").replace(/\s+/g, " ").trim();
+        if (line.length > 35) textChunks.push(line);
+      }
+
+      const combined = textChunks.join(" ");
+      const sentences = combined
+        .split(/[.!?]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 45 && s.length <= 180);
+
+      const docTitle = pickedFile.name.replace(/\.pdf$/i, "").replace(/_/g, " ");
+      const generated = [];
+
+      for (let i = 0; i < Math.min(3, sentences.length); i++) {
+        const targetStmt = sentences[i];
+        const distractors = sentences.filter((_, idx) => idx !== i).slice(0, 3);
+        while (distractors.length < 3) {
+          distractors.push(`${docTitle} fasikülünde yer almayan farklı bir konu ifadesi.`);
+        }
+        const opts = [targetStmt, ...distractors].sort(() => Math.random() - 0.5);
+        generated.push({
+          exam: examLabel,
+          topic: `${docTitle} (PDF)`,
+          question: `"${docTitle}" notundaki aşağıdaki ifadelerden hangisi PDF metninde yer alır?`,
+          options: opts,
+          answerIndex: opts.indexOf(targetStmt),
+          explanation: `Kaynak not: "${targetStmt}"`
+        });
+      }
+      return generated;
+    }
+
+    window.startTenQuestionChallenge = async () => {
+      const listEl = document.getElementById("challenge-questions-list");
+      const statusNote = document.getElementById("challenge-status-note");
+      const sourceBadge = document.getElementById("challenge-source-badge");
+      const resBox = document.getElementById("challenge-result-box");
+      resBox.classList.remove("open");
+      resBox.innerHTML = "";
+      userAnswers = {};
+
+      listEl.innerHTML = `<p class="status">PDF notları ve ${activeChallengeExam} soru havuzu hazırlanıyor...</p>`;
+
+      const folder = activeChallengeExam === "LGS" ? "LGSDersNotlarim" : "YKSDersNotlarim";
+      let pdfQuestions = [];
+      try {
+        pdfQuestions = await extractQuestionsFromFolderPdfs(folder, activeChallengeExam);
+      } catch (_) {}
+
+      const basePool = [...(EXAM_QUESTION_BANK[activeChallengeExam] || [])].sort(() => Math.random() - 0.5);
+      const merged = [...pdfQuestions, ...basePool].slice(0, 10);
+      currentTenQuestions = merged;
+
+      sourceBadge.textContent = pdfQuestions.length > 0 ? `${pdfQuestions.length} PDF + Havuz` : `${activeChallengeExam} Havuzu`;
+      statusNote.textContent = `${activeChallengeExam} için 10 soru hazırlandı. Her sorudan bir şık seçip "Testi Bitir ve Skoru Kaydet" butonuna bas.`;
+
+      const letters = ["A", "B", "C", "D"];
+      listEl.innerHTML = currentTenQuestions
+        .map((q, qIdx) => `
+          <div class="quiz-q-card">
+            <div class="quiz-q-head">
+              <span>Soru ${qIdx + 1} / 10 • ${q.topic || activeChallengeExam}</span>
+              <span>${activeChallengeExam}</span>
+            </div>
+            <p class="question-text" style="margin-bottom:10px;">${q.question}</p>
+            <div class="options-grid">
+              ${q.options.map((opt, oIdx) => `
+                <button
+                  type="button"
+                  class="opt-btn"
+                  data-q="${qIdx}"
+                  data-o="${oIdx}"
+                  onclick="pickChallengeOption(${qIdx}, ${oIdx})"
+                >
+                  <strong>${letters[oIdx] || oIdx + 1})</strong> ${opt}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `)
+        .join("");
+    };
+
+    window.pickChallengeOption = (qIdx, oIdx) => {
+      userAnswers[qIdx] = oIdx;
+      const cardBtns = document.querySelectorAll(`.opt-btn[data-q="${qIdx}"]`);
+      cardBtns.forEach((btn) => {
+        btn.classList.toggle("correct", Number(btn.dataset.o) === oIdx);
+      });
+    };
+
+    window.finishChallengeTest = () => {
+      if (!currentTenQuestions.length) return;
+      let correct = 0;
+      let wrong = 0;
+
+      currentTenQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const btns = document.querySelectorAll(`.opt-btn[data-q="${idx}"]`);
+        btns.forEach((b) => b.classList.remove("correct", "wrong"));
+
+        if (chosen === undefined) {
+          wrong += 1;
+        } else if (chosen === q.answerIndex) {
+          correct += 1;
+        } else {
+          wrong += 1;
+          const wrongBtn = document.querySelector(`.opt-btn[data-q="${idx}"][data-o="${chosen}"]`);
+          if (wrongBtn) wrongBtn.classList.add("wrong");
+        }
+        const rightBtn = document.querySelector(`.opt-btn[data-q="${idx}"][data-o="${q.answerIndex}"]`);
+        if (rightBtn) rightBtn.classList.add("correct");
+      });
+
+      const score = Math.max(0, correct * 10 - Math.floor(wrong / 3) * 3);
+      const resBox = document.getElementById("challenge-result-box");
+      resBox.classList.add("open");
+      resBox.innerHTML = `
+        <strong>Test Tamamlandı (${activeChallengeExam}):</strong> ${correct} Doğru, ${wrong} Yanlış — Puan: <strong>${score}</strong>. Skorun arşivine kaydedildi.
+      `;
+
+      saveScoreEntry({
+        exam: activeChallengeExam,
+        correct,
+        wrong,
+        score,
+        source: document.getElementById("challenge-source-badge").textContent,
+        date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+      });
     };
 
     function getIsoWeekNumber(date = new Date()) {
@@ -1333,6 +1896,12 @@
       return [...(Array.isArray(localPosts) ? localPosts : []), ...(Array.isArray(remotePosts) ? remotePosts : [])];
     }
 
+    function getPostImages(post) {
+      if (Array.isArray(post.images) && post.images.length) return post.images;
+      if (post.image) return [post.image];
+      return [];
+    }
+
     function renderPosts(posts) {
       const listEl = document.getElementById("blog-post-list");
 
@@ -1341,36 +1910,46 @@
         return;
       }
 
-      listEl.innerHTML = posts.map((post) => `
-        <article class="post-card">
-          <div class="post-top">
-            <span class="post-date">${post.date || ""}</span>
-            ${post.isLocal ? `<span class="pill">Taslak</span>` : ""}
-          </div>
-          <h3 class="post-title">${post.title || ""}</h3>
-          <p class="post-body">${post.body || ""}</p>
-          ${post.image ? `<img class="post-img" src="${post.image}" alt="${post.title || "Paylaşım görseli"}" onerror="this.style.display='none'" />` : ""}
-          ${post.linkedinUrl ? `<div><a class="post-link" href="${post.linkedinUrl}" target="_blank" rel="noopener">Bağlantıyı aç →</a></div>` : ""}
-        </article>
-      `).join("");
+      listEl.innerHTML = posts.map((post) => {
+        const imgs = getPostImages(post);
+        return `
+          <article class="post-card">
+            <div class="post-top">
+              <span class="post-date">${post.date || ""}</span>
+            </div>
+            <h3 class="post-title">${post.title || ""}</h3>
+            <p class="post-body">${post.body || ""}</p>
+            ${imgs.length ? `
+              <div class="post-gallery">
+                ${imgs.map((src) => `<img class="post-img" src="${src}" alt="${post.title || "Paylaşım görseli"}" onerror="this.style.display='none'" />`).join("")}
+              </div>
+            ` : ""}
+            ${post.linkedinUrl ? `<div><a class="post-link" href="${post.linkedinUrl}" target="_blank" rel="noopener">Bağlantıyı aç →</a></div>` : ""}
+          </article>
+        `;
+      }).join("");
     }
 
-    window.previewPostPhoto = (input) => {
-      const preview = document.getElementById("post-photo-preview");
-      const file = input.files && input.files[0];
-      if (!file) {
-        currentPhotoDataUrl = "";
-        preview.src = "";
-        preview.classList.remove("visible");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        currentPhotoDataUrl = String(ev.target?.result || "");
-        preview.src = currentPhotoDataUrl;
-        preview.classList.add("visible");
-      };
-      reader.readAsDataURL(file);
+    window.previewPostPhotos = (input) => {
+      const grid = document.getElementById("post-photo-preview-grid");
+      grid.innerHTML = "";
+      currentPhotoDataUrls = [];
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = String(ev.target?.result || "");
+          currentPhotoDataUrls.push(dataUrl);
+          const img = document.createElement("img");
+          img.className = "preview-thumb";
+          img.src = dataUrl;
+          img.alt = "Yüklenen fotoğraf önizlemesi";
+          grid.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
     };
 
     window.addNewPost = (e) => {
@@ -1381,15 +1960,14 @@
       const bodyInput = document.getElementById("post-body");
       const urlInput = document.getElementById("post-url");
       const fileInput = document.getElementById("post-photo-file");
-      const preview = document.getElementById("post-photo-preview");
+      const previewGrid = document.getElementById("post-photo-preview-grid");
 
       const newPost = {
         date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }),
         title: titleInput.value.trim(),
         body: bodyInput.value.trim(),
-        image: currentPhotoDataUrl || "",
-        linkedinUrl: urlInput.value.trim() || "",
-        isLocal: true
+        images: [...currentPhotoDataUrls],
+        linkedinUrl: urlInput.value.trim() || ""
       };
 
       let localPosts = [];
@@ -1401,7 +1979,7 @@
       try {
         localStorage.setItem(LOCAL_POSTS_KEY, JSON.stringify(localPosts));
       } catch (_) {
-        alert("Fotoğraf boyutu tarayıcı hafızası sınırını aştı; daha küçük görsel seç veya görseli repoya yükleyip feed.json kullan.");
+        alert("Fotoğraf boyutları tarayıcı hafızası sınırını aştı; daha az veya daha küçük görsel seç.");
         return;
       }
 
@@ -1412,9 +1990,8 @@
       bodyInput.value = "";
       urlInput.value = "";
       fileInput.value = "";
-      currentPhotoDataUrl = "";
-      preview.src = "";
-      preview.classList.remove("visible");
+      currentPhotoDataUrls = [];
+      previewGrid.innerHTML = "";
     };
 
     window.clearLocalPosts = () => {
@@ -1429,7 +2006,7 @@
       const box = document.getElementById("json-export-box");
       const out = document.getElementById("json-export-output");
       const remotePosts = window.__feedConfig?.posts || FALLBACK_FEED.posts;
-      const mergedPosts = getCombinedPosts(remotePosts).map(({ isLocal, ...rest }) => rest);
+      const mergedPosts = getCombinedPosts(remotePosts);
 
       out.value = JSON.stringify({
         questions: window.__feedConfig?.questions || FALLBACK_FEED.questions,
