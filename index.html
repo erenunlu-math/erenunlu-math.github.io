@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head <meta name="google-site-verification" content="njGhgD8AaiH9Nw9rVy2YKaoIHS6px51UvYAg_CqeZ4I" />>
+<head>
+  <meta name="google-site-verification" content="njGhgD8AaiH9Nw9rVy2YKaoIHS6px51UvYAg_CqeZ4I" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eren Ünlü — Matematik Notları</title>
@@ -37,15 +38,14 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     /* Üst Mavi Şerit */
     .hero-banner {
       background: linear-gradient(90deg, var(--mavi-koyu) 0%, var(--mavi) 50%, #0256b8 100%);
       color: #ffffff;
-      padding: 36px 36px;
-      margin-bottom: 32px;
+      padding: 36px 36px 26px;
       box-shadow: 0 8px 24px rgba(0, 74, 173, 0.18);
     }
 
@@ -155,51 +155,327 @@
       justify-self: end;
     }
 
-    @media (max-width: 900px) {
-      .hero-banner {
-        padding: 24px 18px;
-      }
-      .hero-inner {
-        grid-template-columns: 96px 1fr 96px;
-        gap: 14px;
-      }
-      .hero-logo,
-      .hero-photo {
-        width: 92px;
-        height: 92px;
-      }
-      .hero-photo {
-        border-radius: 18px;
-      }
-      .hero-name {
-        font-size: 26px;
-      }
-      .hero-role {
-        font-size: 13.5px;
-      }
-      .hero-topics {
-        font-size: 12.5px;
-      }
-      .hero-quote {
-        font-size: 19px;
-      }
+    /* Mavi Şerit Altı Sayfa Geçiş Çubuğu */
+    .subnav-wrap {
+      max-width: 1480px;
+      margin: 0 auto 28px;
+      padding: 14px 20px 0;
+      display: flex;
+      justify-content: center;
     }
 
-    @media (max-width: 600px) {
-      .hero-inner {
-        grid-template-columns: 74px 1fr 74px;
-        gap: 10px;
-      }
-      .hero-logo,
-      .hero-photo {
-        width: 72px;
-        height: 72px;
-      }
-      .hero-name {
-        font-size: 22px;
-      }
+    .subnav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
 
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    .nav-tab.active {
+      background: var(--mavi);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 74, 173, 0.25);
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* Blog & Etkileşim Yerleşimi */
+    .feed-layout {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .feed-main,
+    .feed-side {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--mavi-acik);
+      color: var(--mavi);
+      white-space: nowrap;
+    }
+
+    .pill.green {
+      background: var(--yesil-acik);
+      color: var(--yesil);
+    }
+
+    .pill.purple {
+      background: var(--mor-acik);
+      color: var(--mor);
+    }
+
+    /* Günün Sorusu */
+    .question-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--mavi);
+      background: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--yesil);
+      background: var(--yesil-acik);
+      color: #065f46;
+    }
+
+    .opt-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--yesil);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .solution-box.open {
+      display: block;
+    }
+
+    /* Hızlı Öne Çıkanlar */
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .quick-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .quick-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Blog Kartları */
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .post-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .post-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .post-body {
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .post-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* Video Kutusu */
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Soru Gönderme Formu */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field,
+    .textarea-field,
+    .select-field {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-field:focus,
+    .textarea-field:focus,
+    .select-field:focus {
+      border-color: var(--mavi);
+      background: #ffffff;
+    }
+
+    .textarea-field {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      background: var(--mavi);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .primary-btn:hover {
+      background: var(--mavi-koyu);
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 3 Sütunlu Ders Notları */
     .grid {
       max-width: 1480px;
       margin: 0 auto;
@@ -211,9 +487,10 @@
     }
 
     @media (max-width: 1150px) {
-      .grid {
+      .grid,
+      .feed-layout {
         grid-template-columns: 1fr;
-        max-width: 720px;
+        max-width: 820px;
       }
     }
 
@@ -364,6 +641,54 @@
       color: var(--muted);
       padding: 8px 4px;
     }
+
+    @media (max-width: 900px) {
+      .hero-banner {
+        padding: 24px 18px 20px;
+      }
+      .hero-inner {
+        grid-template-columns: 96px 1fr 96px;
+        gap: 14px;
+      }
+      .hero-logo,
+      .hero-photo {
+        width: 92px;
+        height: 92px;
+      }
+      .hero-photo {
+        border-radius: 18px;
+      }
+      .hero-name {
+        font-size: 26px;
+      }
+      .hero-role {
+        font-size: 13.5px;
+      }
+      .hero-topics {
+        font-size: 12.5px;
+      }
+      .hero-quote {
+        font-size: 19px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-inner {
+        grid-template-columns: 74px 1fr 74px;
+        gap: 10px;
+      }
+      .hero-logo,
+      .hero-photo {
+        width: 72px;
+        height: 72px;
+      }
+      .hero-name {
+        font-size: 22px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -391,39 +716,217 @@
     </div>
   </header>
 
-  <main class="grid">
-    <!-- 1. Sütun -->
-    <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
-      <span class="badge">Lisans &amp; Meraklılar İçin</span>
-      <h2>Eren ÜNLÜ • Yüksek Matematik Derlemeleri</h2>
-      <p class="subtitle">Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
-      <input type="text" class="search-box" placeholder="Seçkilerde ara..." oninput="filterList(this)" />
-      <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
-    </section>
+  <!-- Sayfa Geçiş Çubuğu -->
+  <nav class="subnav-wrap" aria-label="Sayfa geçiş menüsü">
+    <div class="subnav">
+      <button type="button" class="nav-tab active" data-target="page-feed" onclick="switchPage('page-feed', this)">
+        Akış &amp; Blog
+      </button>
+      <button type="button" class="nav-tab" data-target="page-notes" onclick="switchPage('page-notes', this)">
+        Ders Notlarım
+      </button>
+    </div>
+  </nav>
 
-    <!-- 2. Sütun -->
-    <section class="column col-yks" data-folder="YKSDersNotlarim">
-      <span class="badge">Öğrencilerim İçin</span>
-      <h2>YKS Ders Notları</h2>
-      <p class="subtitle">Konu anlatım föyleri ve soru çözüm modülleri.</p>
-      <input type="text" class="search-box" placeholder="Ders notlarında ara..." oninput="filterList(this)" />
-      <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
-    </section>
+  <!-- 1. SAYFA: AKIŞ & BLOG (VARSAYILAN GİRİŞ) -->
+  <div id="page-feed" class="page-section active">
+    <div class="feed-layout">
+      <main class="feed-main">
+        <!-- Haftanın Günün Sorusu -->
+        <section class="panel" id="daily-question-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Haftanın Günün Sorusu</h2>
+            <span class="pill green" id="week-badge">Otomatik Haftalık</span>
+          </div>
+          <div id="question-container">
+            <p class="status">Soru yükleniyor...</p>
+          </div>
+        </section>
 
-    <!-- 3. Sütun -->
-    <section class="column col-lgs" data-folder="LGSDersNotlarim">
-      <span class="badge">LGS Hazırlık</span>
-      <h2>LGS Ders Notları</h2>
-      <p class="subtitle">Konu anlatım fasikülleri ve LGS çıkmış soru çalışma kağıtları.</p>
-      <input type="text" class="search-box" placeholder="LGS notlarında ara..." oninput="filterList(this)" />
-      <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
-    </section>
-  </main>
+        <!-- Hızlı Öne Çıkanlar -->
+        <section class="panel" id="featured-pdfs-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Hızlı Öne Çıkanlar</h2>
+            <span class="pill">PDF Kısayolları</span>
+          </div>
+          <div class="quick-list" id="featured-pdf-list">
+            <p class="status">Öne çıkan PDF'ler hazırlanıyor...</p>
+          </div>
+        </section>
+
+        <!-- Blog / Fotoğraf Paylaşımları -->
+        <section class="panel" id="blog-posts-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Paylaşımlar &amp; Notlar</h2>
+            <span class="pill purple">Akış</span>
+          </div>
+          <div class="item-list" id="blog-post-list">
+            <p class="status">Paylaşımlar yükleniyor...</p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="feed-side">
+        <!-- Öne Çıkan YouTube Videosu -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">YouTube'dan Öne Çıkan</h2>
+            <span class="pill">Video</span>
+          </div>
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/vEdueDKMVBA"
+              title="2026 AYT 23. Soru neden İPTAL edilmeli?"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="helper-note">
+            2026 AYT 23. soru analizini izledikten sonra ilgili modüllere
+            <a href="#" onclick="switchPage('page-notes'); return false;" style="color: var(--mavi); font-weight: 700;">Ders Notlarım</a>
+            sekmesinden ulaşabilirsin.
+          </p>
+        </section>
+
+        <!-- Çözemediğin Soruyu Gönder -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Çözemediğin Soruyu Gönder</h2>
+            <span class="pill green">Soru Hattı</span>
+          </div>
+          <form class="form-stack" onsubmit="sendQuestionMail(event)">
+            <select class="select-field" id="q-level" aria-label="Seviye">
+              <option value="YKS">YKS (TYT / AYT)</option>
+              <option value="LGS">LGS</option>
+              <option value="Lisans / Yüksek Matematik">Lisans / Yüksek Matematik</option>
+            </select>
+            <input class="input-field" id="q-topic" type="text" placeholder="Konu (ör. Türev, Sayılar Teorisi, Üslü İfadeler)" required />
+            <textarea class="textarea-field" id="q-detail" placeholder="Soruyu veya takıldığın adımı kısaca yaz..." required></textarea>
+            <button type="submit" class="primary-btn">E-posta Taslağı Aç →</button>
+            <p class="helper-note">Sunucusuz çalışır; e-posta uygulamanı hazır konu ve metinle açar.</p>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 2. SAYFA: DERS NOTLARIM -->
+  <div id="page-notes" class="page-section">
+    <main class="grid">
+      <!-- 1. Sütun -->
+      <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
+        <span class="badge">Lisans &amp; Meraklılar İçin</span>
+        <h2>Eren ÜNLÜ • Yüksek Matematik Derlemeleri</h2>
+        <p class="subtitle">Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
+        <input type="text" class="search-box" placeholder="Seçkilerde ara..." oninput="filterList(this)" />
+        <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+      </section>
+
+      <!-- 2. Sütun -->
+      <section class="column col-yks" data-folder="YKSDersNotlarim">
+        <span class="badge">Öğrencilerim İçin</span>
+        <h2>YKS Ders Notları</h2>
+        <p class="subtitle">Konu anlatım föyleri ve soru çözüm modülleri.</p>
+        <input type="text" class="search-box" placeholder="Ders notlarında ara..." oninput="filterList(this)" />
+        <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+      </section>
+
+      <!-- 3. Sütun -->
+      <section class="column col-lgs" data-folder="LGSDersNotlarim">
+        <span class="badge">LGS Hazırlık</span>
+        <h2>LGS Ders Notları</h2>
+        <p class="subtitle">Konu anlatım fasikülleri ve LGS çıkmış soru çalışma kağıtları.</p>
+        <input type="text" class="search-box" placeholder="LGS notlarında ara..." oninput="filterList(this)" />
+        <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+      </section>
+    </main>
+  </div>
 
   <script>
     const OWNER = "erenunlu-math";
     const REPO = "erenunlu-math.github.io";
     const BRANCH = "main";
+    const FEED_URL = "feed.json";
+
+    // Yedek veri: feed.json yoksa veya henüz oluşturulmadıysa sayfa boş kalmaz
+    const FALLBACK_FEED = {
+      questions: [
+        {
+          tag: "AYT • Türev & Yorum",
+          question: "Türevi alınan bir fonksiyonun yerel ekstremum noktasında f'(x₀) = 0 olması her zaman o noktanın ekstremum olduğunu garanti eder mi?",
+          options: [
+            "Evet, türev sıfırsa mutlaka ekstremumdur",
+            "Hayır, türev işaret değiştirmiyorsa ekstremum değildir",
+            "Yalnızca polinomlarda garanti eder",
+            "Yalnızca sürekli değilse geçerlidir"
+          ],
+          answerIndex: 1,
+          explanation: "Örneğin f(x) = x³ için f'(0) = 0'dır ancak x = 0 civarında türev işaret değiştirmez; bu nokta dönüm noktasıdır.",
+          targetFolder: "YKSDersNotlarim"
+        },
+        {
+          tag: "LGS • Çarpanlar ve Katlar",
+          question: "Aralarında asal iki pozitif tam sayının EKOK'u 72 ise bu sayıların çarpımı en az kaç olabilir?",
+          options: [
+            "18",
+            "36",
+            "72",
+            "144"
+          ],
+          answerIndex: 2,
+          explanation: "Aralarında asal a ve b sayıları için EKOK(a, b) = a · b olduğundan çarpımları doğrudan 72'dir.",
+          targetFolder: "LGSDersNotlarim"
+        },
+        {
+          tag: "Lisans • Analiz / Cebir",
+          question: "Her yakınsak reel sayı dizisi Cauchy dizisidir; peki her Cauchy dizisi (ℝ üzerinde) yakınsak mıdır?",
+          options: [
+            "Hayır, yalnızca sınırlıysa yakınsaktır",
+            "Hayır, yalnızca monoton ise yakınsaktır",
+            "Evet, ℝ tam (complete) bir metrik uzaydır",
+            "Yalnızca pozitif terimli dizilerde doğrudur"
+          ],
+          answerIndex: 2,
+          explanation: "Reel sayılar kümesi ℝ tamlık aksiyomu gereği Cauchy dizilerinin yakınsak olduğu bir uzaydır.",
+          targetFolder: "ErenUnluMatematikSeckileri"
+        }
+      ],
+      posts: [
+        {
+          date: "Güncel Akış",
+          title: "Ders Notları, Fasiküller ve Analizler Tek Noktada",
+          body: "Yüksek matematik seçkilerinden YKS ve LGS modüllerine kadar tüm PDF notlarını güncel tutuyorum. Yeni eklenen bir fasiküle hızlıca ulaşmak için yukarıdaki Ders Notlarım sekmesini kullanabilirsin.",
+          image: "foto.jpeg"
+        }
+      ],
+      // İsteğe bağlı: belirli dosyaları öne çıkarmak için dosya adının bir kısmını yazabilirsin;
+      // boş bırakılırsa her klasörden ilk PDF otomatik seçilir.
+      featuredMatchers: []
+    };
+
+    const allLoadedPdfs = [];
+
+    function switchPage(pageId, btnEl) {
+      document.querySelectorAll(".page-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === pageId);
+      });
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.target === pageId);
+      });
+      if (!btnEl) {
+        const matchTab = document.querySelector(`.nav-tab[data-target="${pageId}"]`);
+        if (matchTab) matchTab.classList.add("active");
+      }
+      window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" });
+    }
+
+    function getIsoWeekNumber(date = new Date()) {
+      const temp = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = temp.getUTCDay() || 7;
+      temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+      return Math.ceil((((temp - yearStart) / 86400000) + 1) / 7);
+    }
 
     function formatTitle(filename, index) {
       const base = decodeURIComponent(filename.replace(/\.pdf$/i, ""));
@@ -431,6 +934,103 @@
       const match = cleaned.match(/^(\d{1,3})\s*(.*)$/);
       const num = match ? match[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
       return { num, title: cleaned };
+    }
+
+    function renderQuestion(questions) {
+      const container = document.getElementById("question-container");
+      const badge = document.getElementById("week-badge");
+      if (!questions || !questions.length) {
+        container.innerHTML = `<p class="status">Henüz soru havuzu tanımlanmamış.</p>`;
+        return;
+      }
+
+      const weekNum = getIsoWeekNumber();
+      const idx = weekNum % questions.length;
+      const q = questions[idx];
+      badge.textContent = `${weekNum}. Hafta • ${q.tag || "Günün Sorusu"}`;
+
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = `
+        <p class="question-text">${q.question}</p>
+        <div class="options-grid">
+          ${q.options.map((opt, i) => `
+            <button type="button" class="opt-btn" data-opt-index="${i}">
+              <strong>${letters[i] || i + 1})</strong> ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div class="solution-box" id="q-solution">
+          <strong>Çözüm Notu:</strong> ${q.explanation || ""}
+        </div>
+      `;
+
+      container.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = Number(btn.dataset.optIndex);
+          container.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+          if (chosen === q.answerIndex) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+            const rightBtn = container.querySelector(`.opt-btn[data-opt-index="${q.answerIndex}"]`);
+            if (rightBtn) rightBtn.classList.add("correct");
+          }
+          document.getElementById("q-solution").classList.add("open");
+        });
+      });
+    }
+
+    function renderPosts(posts) {
+      const listEl = document.getElementById("blog-post-list");
+      if (!posts || !posts.length) {
+        listEl.innerHTML = `<p class="status">Henüz paylaşım eklenmemiş.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = posts.map((post) => `
+        <article class="post-card">
+          <div class="post-date">${post.date || ""}</div>
+          <h3 class="post-title">${post.title || ""}</h3>
+          <p class="post-body">${post.body || ""}</p>
+          ${post.image ? `<img class="post-img" src="${post.image}" alt="${post.title || "Paylaşım görseli"}" onerror="this.style.display='none'" />` : ""}
+        </article>
+      `).join("");
+    }
+
+    function renderFeaturedPdfs(matchers = []) {
+      const listEl = document.getElementById("featured-pdf-list");
+      if (!allLoadedPdfs.length) return;
+
+      let chosen = [];
+      if (Array.isArray(matchers) && matchers.length) {
+        chosen = allLoadedPdfs.filter((p) =>
+          matchers.some((m) => p.title.toLocaleLowerCase("tr").includes(String(m).toLocaleLowerCase("tr")))
+        );
+      }
+
+      if (!chosen.length) {
+        const byFolder = {};
+        for (const pdf of allLoadedPdfs) {
+          if (!byFolder[pdf.folder]) byFolder[pdf.folder] = pdf;
+        }
+        chosen = Object.values(byFolder);
+      }
+
+      const labelMap = {
+        ErenUnluMatematikSeckileri: "Yüksek Matematik",
+        YKSDersNotlarim: "YKS",
+        LGSDersNotlarim: "LGS"
+      };
+
+      listEl.innerHTML = chosen.slice(0, 6).map((pdf) => `
+        <div class="quick-item">
+          <div>
+            <div class="quick-meta">${labelMap[pdf.folder] || pdf.folder}</div>
+            <div class="quick-name">${pdf.title}</div>
+          </div>
+          <a class="pdf-btn" href="${pdf.href}" target="_blank" rel="noopener">PDF Aç →</a>
+        </div>
+      `).join("");
     }
 
     async function loadFolder(column) {
@@ -452,20 +1052,25 @@
           return;
         }
 
-        listEl.innerHTML = pdfs
-          .map((file, idx) => {
-            const { num, title } = formatTitle(file.name, idx);
-            const href = `${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
-            return `
-              <div class="item">
-                <div class="item-left">
-                  <span class="num">${num}</span>
-                  <span class="item-title">${title}</span>
-                </div>
-                <a class="pdf-btn" href="${href}" target="_blank" rel="noopener">PDF Aç →</a>
+        const formatted = pdfs.map((file, idx) => {
+          const { num, title } = formatTitle(file.name, idx);
+          const href = `${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
+          return { folder, num, title, href };
+        });
+
+        allLoadedPdfs.push(...formatted);
+        renderFeaturedPdfs(window.__feedConfig?.featuredMatchers || []);
+
+        listEl.innerHTML = formatted
+          .map((item) => `
+            <div class="item">
+              <div class="item-left">
+                <span class="num">${item.num}</span>
+                <span class="item-title">${item.title}</span>
               </div>
-            `;
-          })
+              <a class="pdf-btn" href="${item.href}" target="_blank" rel="noopener">PDF Aç →</a>
+            </div>
+          `)
           .join("");
       } catch (e) {
         listEl.innerHTML = `<p class="status">Klasör çekilemedi (${folder}).</p>`;
@@ -481,6 +1086,37 @@
       });
     }
 
+    function sendQuestionMail(e) {
+      e.preventDefault();
+      const level = document.getElementById("q-level").value;
+      const topic = document.getElementById("q-topic").value.trim();
+      const detail = document.getElementById("q-detail").value.trim();
+      const subject = encodeURIComponent(`[Soru Hattı - ${level}] ${topic}`);
+      const body = encodeURIComponent(`Seviye: ${level}\nKonu: ${topic}\n\nSoru / Takıldığım Yer:\n${detail}`);
+      window.location.href = `mailto:erenunlu.matgeo@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    async function initFeed() {
+      let config = FALLBACK_FEED;
+      try {
+        const res = await fetch(`${FEED_URL}?v=${Date.now()}`);
+        if (res.ok) {
+          const json = await res.json();
+          config = {
+            questions: json.questions?.length ? json.questions : FALLBACK_FEED.questions,
+            posts: json.posts?.length ? json.posts : FALLBACK_FEED.posts,
+            featuredMatchers: json.featuredMatchers || []
+          };
+        }
+      } catch (_) {
+        // Yedek içerik devreye girer
+      }
+      window.__feedConfig = config;
+      renderQuestion(config.questions);
+      renderPosts(config.posts);
+    }
+
+    initFeed();
     document.querySelectorAll(".column").forEach(loadFolder);
   </script>
 </body>
