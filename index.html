@@ -144,15 +144,74 @@
       color: #ffffff;
     }
 
+    /* Sağ Dikdörtgen Fotoğraf + Oturum Aç Tetikleyicisi */
+    .hero-right-box {
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-trigger {
+      position: relative;
+      display: block;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      border: 2.5px solid rgba(255, 255, 255, 0.45);
+    }
+
     .hero-photo {
+      display: block;
       width: 152px;
       height: 152px;
-      border-radius: 26px;
       object-fit: cover;
-      border: 2.5px solid rgba(255, 255, 255, 0.4);
       background: #ffffff;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
-      justify-self: end;
+    }
+
+    .photo-login-badge {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 999px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .auth-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .auth-mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .auth-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
     }
 
     /* Mavi Şerit Altı Sayfa Geçiş Çubuğu */
@@ -454,7 +513,7 @@
       background: var(--mavi);
     }
 
-    /* Yönetici (#admin) Gönderi Yükleme Alanı */
+    /* Post Yükleme Alanı (Sadece Yönetici Girişinde Görünür) */
     .composer-box {
       display: none;
       border: 1px dashed #94a3b8;
@@ -464,7 +523,7 @@
       margin-bottom: 16px;
     }
 
-    body.admin-mode .composer-box {
+    body.is-admin .composer-box {
       display: flex;
     }
 
@@ -643,15 +702,110 @@
       color: var(--muted);
     }
 
-    /* 3 Sütunlu Ders Notları */
-    .grid {
+    /* Ders Notları Alanı + Buzlu Giriş Kapısı */
+    .notes-stage {
+      position: relative;
       max-width: 1480px;
       margin: 0 auto;
       padding: 0 20px 44px;
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       align-items: start;
+      transition: filter 0.25s ease;
+    }
+
+    body.notes-locked .grid {
+      filter: blur(8px) saturate(0.75);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .blur-gate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .blur-gate-overlay.active {
+      display: flex;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .gate-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .auth-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .auth-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .auth-mode-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-feedback {
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .auth-feedback.err {
+      color: #b91c1c;
+    }
+
+    .auth-feedback.ok {
+      color: #047857;
     }
 
     @media (max-width: 1150px) {
@@ -818,13 +972,16 @@
         grid-template-columns: 96px 1fr 96px;
         gap: 14px;
       }
-      .hero-logo,
-      .hero-photo {
+      .hero-logo {
         width: 92px;
         height: 92px;
       }
-      .hero-photo {
+      .photo-trigger {
         border-radius: 18px;
+      }
+      .hero-photo {
+        width: 92px;
+        height: 92px;
       }
       .hero-name {
         font-size: 26px;
@@ -887,24 +1044,32 @@
           <a class="social-btn" href="https://github.com/erenunlu-math" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <img class="hero-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.visibility='hidden'" />
+
+      <!-- Dikdörtgen Fotoğraf Üzerinden Oturum Aç -->
+      <div class="hero-right-box">
+        <button type="button" class="photo-trigger" onclick="openAuthModal('user')" aria-label="Oturum Aç">
+          <img class="hero-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.visibility='hidden'" />
+          <span class="photo-login-badge" id="photo-auth-label">Oturum Aç</span>
+        </button>
+        <div class="auth-chip-row" id="session-status-bar"></div>
+      </div>
     </div>
   </header>
 
   <!-- Sayfa Geçiş Çubuğu -->
   <nav class="subnav-wrap" aria-label="Sayfa geçiş menüsü">
     <div class="subnav">
-      <button type="button" class="nav-tab active" data-target="page-feed" onclick="switchPage('page-feed', this)">
-        Akış &amp; Blog
+      <button type="button" class="nav-tab active" data-target="page-home" onclick="switchPage('page-home', this)">
+        Ana Sayfa
       </button>
-      <button type="button" class="nav-tab" data-target="page-notes" onclick="switchPage('page-notes', this)">
+      <button type="button" class="nav-tab" data-target="page-notes" onclick="handleNotesTabClick(this)">
         Ders Notlarım
       </button>
     </div>
   </nav>
 
-  <!-- 1. SAYFA: AKIŞ & BLOG (VARSAYILAN GİRİŞ) -->
-  <div id="page-feed" class="page-section active">
+  <!-- 1. SAYFA: ANA SAYFA (VARSAYILAN GİRİŞ) -->
+  <div id="page-home" class="page-section active">
     <div class="feed-layout">
       <main class="feed-main">
         <!-- Haftanın Sorusu (LGS & YKS) -->
@@ -936,9 +1101,9 @@
             <span class="pill purple">Akış</span>
           </div>
 
-          <!-- Yalnızca #admin ile açılan yönetim paneli -->
+          <!-- Post Yükleme Alanı (Yalnızca Yönetici Girişinde Görünür) -->
           <form class="composer-box form-stack" onsubmit="addNewPost(event)">
-            <div class="composer-title">Yönetici Paneli — Yeni Fotoğraf / Paylaşım Ekle</div>
+            <div class="composer-title">Post Yükleme Alanı (Yalnızca Yönetici)</div>
             <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı" required />
             <textarea class="textarea-field" id="post-body" placeholder="Kısa not veya paylaşım metni..." required></textarea>
             <input class="input-field" id="post-url" type="url" placeholder="İsteğe bağlı LinkedIn bağlantısı (https://www.linkedin.com/...)" />
@@ -950,7 +1115,7 @@
               <button type="button" class="secondary-btn" onclick="clearLocalPosts()">Yerel Taslakları Sıfırla</button>
             </div>
             <p class="helper-note">
-              Bu alan yalnızca adresin sonunda <code>#admin</code> varken görünür. Eklediğin gönderileri <strong>JSON Dışa Aktar</strong> ile kopyalayıp <code>feed.json</code> dosyasına yapıştırabilirsin.
+              Kalıcı yayın için <strong>JSON Dışa Aktar</strong> ile üretilen içeriği <code>feed.json</code> dosyasına yapıştırabilirsin.
             </p>
             <div id="json-export-box" class="json-export-box form-stack">
               <textarea id="json-export-output" class="textarea-field" readonly></textarea>
@@ -981,7 +1146,7 @@
           </div>
           <p class="helper-note">
             2026 AYT 23. soru analizini izledikten sonra ilgili modüllere
-            <a href="#" onclick="switchPage('page-notes'); return false;" style="color: var(--mavi); font-weight: 700;">Ders Notlarım</a>
+            <a href="#" onclick="handleNotesTabClick(); return false;" style="color: var(--mavi); font-weight: 700;">Ders Notlarım</a>
             sekmesinden ulaşabilirsin.
           </p>
         </section>
@@ -1008,36 +1173,79 @@
     </div>
   </div>
 
-  <!-- 2. SAYFA: DERS NOTLARIM -->
+  <!-- 2. SAYFA: DERS NOTLARIM (ARKASI BUZLU GİRİŞ KAPISI İLE) -->
   <div id="page-notes" class="page-section">
-    <main class="grid">
-      <!-- 1. Sütun -->
-      <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
-        <span class="badge">Lisans &amp; Meraklılar İçin</span>
-        <h2>Eren ÜNLÜ • Yüksek Matematik Derlemeleri</h2>
-        <p class="subtitle">Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
-        <input type="text" class="search-box" placeholder="Seçkilerde ara..." oninput="filterList(this)" />
-        <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
-      </section>
+    <div class="notes-stage">
+      <main class="grid">
+        <!-- 1. Sütun -->
+        <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
+          <span class="badge">Lisans &amp; Meraklılar İçin</span>
+          <h2>Eren ÜNLÜ • Yüksek Matematik Derlemeleri</h2>
+          <p class="subtitle">Aksiyomatik temellerden ispatlara uzanan fasiküller.</p>
+          <input type="text" class="search-box" placeholder="Seçkilerde ara..." oninput="filterList(this)" />
+          <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+        </section>
 
-      <!-- 2. Sütun -->
-      <section class="column col-yks" data-folder="YKSDersNotlarim">
-        <span class="badge">Öğrencilerim İçin</span>
-        <h2>YKS Ders Notları</h2>
-        <p class="subtitle">Konu anlatım föyleri ve soru çözüm modülleri.</p>
-        <input type="text" class="search-box" placeholder="Ders notlarında ara..." oninput="filterList(this)" />
-        <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
-      </section>
+        <!-- 2. Sütun -->
+        <section class="column col-yks" data-folder="YKSDersNotlarim">
+          <span class="badge">Öğrencilerim İçin</span>
+          <h2>YKS Ders Notları</h2>
+          <p class="subtitle">Konu anlatım föyleri ve soru çözüm modülleri.</p>
+          <input type="text" class="search-box" placeholder="Ders notlarında ara..." oninput="filterList(this)" />
+          <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+        </section>
 
-      <!-- 3. Sütun -->
-      <section class="column col-lgs" data-folder="LGSDersNotlarim">
-        <span class="badge">LGS Hazırlık</span>
-        <h2>LGS Ders Notları</h2>
-        <p class="subtitle">Konu anlatım fasikülleri ve LGS çıkmış soru çalışma kağıtları.</p>
-        <input type="text" class="search-box" placeholder="LGS notlarında ara..." oninput="filterList(this)" />
-        <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
-      </section>
-    </main>
+        <!-- 3. Sütun -->
+        <section class="column col-lgs" data-folder="LGSDersNotlarim">
+          <span class="badge">LGS Hazırlık</span>
+          <h2>LGS Ders Notları</h2>
+          <p class="subtitle">Konu anlatım fasikülleri ve LGS çıkmış soru çalışma kağıtları.</p>
+          <input type="text" class="search-box" placeholder="LGS notlarında ara..." oninput="filterList(this)" />
+          <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Buzlu Ekran Üzerinde Açılan Kullanıcı & Yönetici Giriş Penceresi -->
+  <div id="auth-modal" class="blur-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="gate-card">
+      <button type="button" class="gate-close-btn" onclick="closeAuthModal()">Kapat ✕</button>
+      <h2 id="auth-modal-title" style="margin-bottom: 4px;">Oturum Aç</h2>
+      <p class="subtitle" style="margin-bottom: 14px; padding-bottom: 12px;">
+        Ders notlarına erişmek için üye ol/giriş yap veya yönetici girişini kullan.
+      </p>
+
+      <div class="auth-switch-row">
+        <button type="button" class="auth-mode-btn active" id="mode-user-btn" onclick="setAuthTab('user')">
+          Kullanıcı Girişi / Kayıt
+        </button>
+        <button type="button" class="auth-mode-btn" id="mode-admin-btn" onclick="setAuthTab('admin')">
+          Yönetici Girişi
+        </button>
+      </div>
+
+      <!-- Kullanıcı Giriş / Üye Ol Formu -->
+      <form id="user-auth-form" class="form-stack" onsubmit="submitUserAuth(event)">
+        <div class="btn-row" style="margin-top: 0;">
+          <button type="button" class="secondary-btn" id="sub-login-btn" onclick="setUserSubMode('login')">Giriş Yap</button>
+          <button type="button" class="secondary-btn" id="sub-register-btn" onclick="setUserSubMode('register')">Üye Ol</button>
+        </div>
+        <input class="input-field" id="u-fullname" type="text" placeholder="Kullanıcı Adı (İsim Soyisim)" required />
+        <input class="input-field" id="u-email" type="email" placeholder="E-posta adresi" required />
+        <input class="input-field" id="u-password" type="password" placeholder="Şifre" required minlength="4" />
+        <button type="submit" class="primary-btn" id="u-submit-btn">Giriş Yap ve Notlara Geç →</button>
+        <p class="auth-feedback" id="u-feedback"></p>
+      </form>
+
+      <!-- Yönetici Giriş Formu -->
+      <form id="admin-auth-form" class="form-stack" style="display: none;" onsubmit="submitAdminAuth(event)">
+        <input class="input-field" id="adm-email" type="email" placeholder="Yönetici e-posta adresi" required />
+        <input class="input-field" id="adm-password" type="password" placeholder="Yönetici şifresi" required />
+        <button type="submit" class="primary-btn">Yönetici Oturumu Aç →</button>
+        <p class="auth-feedback" id="adm-feedback"></p>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -1046,7 +1254,13 @@
     const BRANCH = "main";
     const FEED_URL = "feed.json";
     const LOCAL_POSTS_KEY = "erenunlu_local_posts_v1";
+    const USERS_DB_KEY = "erenunlu_users_v1";
+    const SESSION_KEY = "erenunlu_session_v1";
     const LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/eren-%C3%BCnl%C3%BC/";
+
+    // İstersen bu iki sabit değeri kendi yönetici bilgilerinle güncelleyebilirsin
+    const ADMIN_EMAIL = "erenunlu.matgeo@gmail.com";
+    const ADMIN_PASS = "eren2026mat";
 
     const FALLBACK_FEED = {
       questions: [
@@ -1110,13 +1324,6 @@
           body: "Yüksek matematik seçkilerinden YKS ve LGS modüllerine kadar tüm PDF notlarını güncel tutuyorum. Yeni eklenen bir fasiküle hızlıca ulaşmak için Ders Notlarım sekmesine göz atabilirsin.",
           image: "foto.jpeg",
           linkedinUrl: LINKEDIN_PROFILE_URL
-        },
-        {
-          date: "LinkedIn Notu",
-          title: "Sınav Hazırlığında Grafik ve Kavram Yorumu",
-          body: "Ezbere kalıp yerine sorunun ne sorduğunu ve hangi koşulda çelişki doğduğunu okumak hem YKS hem LGS sürecinde en belirleyici adım.",
-          image: "logo.png",
-          linkedinUrl: LINKEDIN_PROFILE_URL
         }
       ]
     };
@@ -1124,14 +1331,165 @@
     let currentPhotoDataUrl = "";
     let carouselTimer = null;
     let carouselIndex = 0;
+    let userSubMode = "login";
 
-    function syncAdminMode() {
-      const isAdmin = window.location.hash === "#admin";
-      document.body.classList.toggle("admin-mode", isAdmin);
+    function getSession() {
+      try {
+        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+      } catch (_) {
+        return null;
+      }
     }
 
-    window.addEventListener("hashchange", syncAdminMode);
-    syncAdminMode();
+    function setSession(sess) {
+      if (sess) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+      else sessionStorage.removeItem(SESSION_KEY);
+      applySessionState();
+    }
+
+    function applySessionState() {
+      const sess = getSession();
+      const isAdmin = Boolean(sess && sess.role === "admin");
+      const isMember = Boolean(sess && (sess.role === "user" || sess.role === "admin"));
+      const notesActive = document.getElementById("page-notes").classList.contains("active");
+
+      document.body.classList.toggle("is-admin", isAdmin);
+      document.body.classList.toggle("notes-locked", notesActive && !isMember);
+
+      const labelEl = document.getElementById("photo-auth-label");
+      const barEl = document.getElementById("session-status-bar");
+
+      if (!sess) {
+        labelEl.textContent = "Oturum Aç";
+        barEl.innerHTML = `<button type="button" class="auth-mini-btn" onclick="openAuthModal('admin')">Yönetici</button>`;
+      } else if (isAdmin) {
+        labelEl.textContent = "Yönetici Aktif";
+        barEl.innerHTML = `<button type="button" class="auth-mini-btn" onclick="setSession(null)">Çıkış Yap</button>`;
+      } else {
+        labelEl.textContent = sess.fullName || "Üye";
+        barEl.innerHTML = `<button type="button" class="auth-mini-btn" onclick="setSession(null)">Çıkış Yap</button>`;
+      }
+
+      const overlay = document.getElementById("auth-modal");
+      if (notesActive && !isMember) {
+        overlay.classList.add("active");
+      } else if (isMember && notesActive) {
+        overlay.classList.remove("active");
+      }
+    }
+
+    function openAuthModal(tab = "user") {
+      setAuthTab(tab);
+      document.getElementById("auth-modal").classList.add("active");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.remove("active");
+      const notesActive = document.getElementById("page-notes").classList.contains("active");
+      const sess = getSession();
+      if (notesActive && !sess) {
+        switchPage("page-home");
+      }
+    }
+
+    function setAuthTab(tab) {
+      const isAdmin = tab === "admin";
+      document.getElementById("mode-user-btn").classList.toggle("active", !isAdmin);
+      document.getElementById("mode-admin-btn").classList.toggle("active", isAdmin);
+      document.getElementById("user-auth-form").style.display = isAdmin ? "none" : "flex";
+      document.getElementById("admin-auth-form").style.display = isAdmin ? "flex" : "none";
+      document.getElementById("auth-modal-title").textContent = isAdmin ? "Yönetici Girişi" : "Kullanıcı Girişi / Kayıt";
+      document.getElementById("u-feedback").textContent = "";
+      document.getElementById("adm-feedback").textContent = "";
+    }
+
+    function setUserSubMode(mode) {
+      userSubMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("sub-login-btn").style.borderColor = !isReg ? "var(--mavi)" : "var(--border)";
+      document.getElementById("sub-register-btn").style.borderColor = isReg ? "var(--mavi)" : "var(--border)";
+      document.getElementById("u-fullname").required = isReg;
+      document.getElementById("u-fullname").style.display = isReg ? "block" : "block";
+      document.getElementById("u-submit-btn").textContent = isReg
+        ? "Üye Ol ve Notlara Geç →"
+        : "Giriş Yap ve Notlara Geç →";
+    }
+
+    function submitUserAuth(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("u-fullname").value.trim();
+      const email = document.getElementById("u-email").value.trim().toLowerCase();
+      const password = document.getElementById("u-password").value;
+      const fb = document.getElementById("u-feedback");
+
+      let users = [];
+      try {
+        users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "[]");
+      } catch (_) {}
+
+      const existingIdx = users.findIndex((u) => u.email === email);
+
+      if (userSubMode === "register") {
+        if (existingIdx !== -1) {
+          fb.className = "auth-feedback err";
+          fb.textContent = "Bu e-posta ile kayıt zaten var; Giriş Yap ile devam edebilirsin.";
+          return;
+        }
+        const record = { fullName, email, password };
+        users.push(record);
+        localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+        setSession({ role: "user", fullName, email });
+        document.getElementById("auth-modal").classList.remove("active");
+        switchPage("page-notes");
+        return;
+      }
+
+      if (existingIdx !== -1) {
+        if (users[existingIdx].password !== password) {
+          fb.className = "auth-feedback err";
+          fb.textContent = "Şifre hatalı.";
+          return;
+        }
+        const displayName = fullName || users[existingIdx].fullName || email;
+        setSession({ role: "user", fullName: displayName, email });
+        document.getElementById("auth-modal").classList.remove("active");
+        switchPage("page-notes");
+        return;
+      }
+
+      // İlk girişte hızlı üyelik kaydı oluşturur
+      const newUser = { fullName: fullName || email.split("@")[0], email, password };
+      users.push(newUser);
+      localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+      setSession({ role: "user", fullName: newUser.fullName, email });
+      document.getElementById("auth-modal").classList.remove("active");
+      switchPage("page-notes");
+    }
+
+    function submitAdminAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("adm-email").value.trim().toLowerCase();
+      const pass = document.getElementById("adm-password").value;
+      const fb = document.getElementById("adm-feedback");
+
+      if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+        setSession({ role: "admin", fullName: "Eren Ünlü", email });
+        document.getElementById("auth-modal").classList.remove("active");
+        switchPage("page-home");
+      } else {
+        fb.className = "auth-feedback err";
+        fb.textContent = "Yönetici e-posta veya şifresi hatalı.";
+      }
+    }
+
+    function handleNotesTabClick() {
+      const sess = getSession();
+      const isMember = Boolean(sess && (sess.role === "user" || sess.role === "admin"));
+      switchPage("page-notes");
+      if (!isMember) {
+        openAuthModal("user");
+      }
+    }
 
     function switchPage(pageId, btnEl) {
       document.querySelectorAll(".page-section").forEach((sec) => {
@@ -1144,6 +1502,7 @@
         const matchTab = document.querySelector(`.nav-tab[data-target="${pageId}"]`);
         if (matchTab) matchTab.classList.add("active");
       }
+      applySessionState();
       window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" });
     }
 
@@ -1365,6 +1724,9 @@
 
     function addNewPost(e) {
       e.preventDefault();
+      const sess = getSession();
+      if (!sess || sess.role !== "admin") return;
+
       const titleInput = document.getElementById("post-title");
       const bodyInput = document.getElementById("post-body");
       const urlInput = document.getElementById("post-url");
@@ -1509,6 +1871,7 @@
       window.__feedConfig = config;
       renderQuestion(config.questions);
       renderPosts(getCombinedPosts(config.posts));
+      applySessionState();
     }
 
     initFeed();
