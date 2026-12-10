@@ -454,19 +454,24 @@
       background: var(--mavi);
     }
 
-    /* Fotoğraf Yükleme & Blog Kartları */
+    /* Yönetici (#admin) Gönderi Yükleme Alanı */
     .composer-box {
-      border: 1px dashed #cbd5e1;
+      display: none;
+      border: 1px dashed #94a3b8;
       border-radius: 14px;
       padding: 16px;
       background: #f8fafc;
       margin-bottom: 16px;
     }
 
+    body.admin-mode .composer-box {
+      display: flex;
+    }
+
     .composer-title {
       font-size: 14px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
       color: var(--text);
     }
 
@@ -913,7 +918,7 @@
           </div>
         </section>
 
-        <!-- Hızlı Öne Çıkanlar Yerine Kendi Kendine Kayan LinkedIn Postları -->
+        <!-- Kendi Kendine Kayan LinkedIn Paylaşımları -->
         <section class="panel" id="linkedin-carousel-panel">
           <div class="panel-header">
             <h2 class="panel-title">LinkedIn Paylaşımlarım</h2>
@@ -931,12 +936,12 @@
             <span class="pill purple">Akış</span>
           </div>
 
-          <!-- LinkedIn Tarzı Fotoğraf & Gönderi Yükleme Alanı -->
+          <!-- Yalnızca #admin ile açılan yönetim paneli -->
           <form class="composer-box form-stack" onsubmit="addNewPost(event)">
-            <div class="composer-title">Yeni Fotoğraf / Paylaşım Ekle</div>
-            <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı (ör. Ders notu güncellemesi, etüt veya sahne arkası)" required />
-            <textarea class="textarea-field" id="post-body" placeholder="LinkedIn paylaşımın gibi kısa notunu yaz..." required></textarea>
-            <input class="input-field" id="post-url" type="url" placeholder="İsteğe bağlı LinkedIn gönderi bağlantısı (https://www.linkedin.com/...)" />
+            <div class="composer-title">Yönetici Paneli — Yeni Fotoğraf / Paylaşım Ekle</div>
+            <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı" required />
+            <textarea class="textarea-field" id="post-body" placeholder="Kısa not veya paylaşım metni..." required></textarea>
+            <input class="input-field" id="post-url" type="url" placeholder="İsteğe bağlı LinkedIn bağlantısı (https://www.linkedin.com/...)" />
             <input class="input-field" id="post-photo-file" type="file" accept="image/*" onchange="previewPostPhoto(this)" />
             <img id="post-photo-preview" class="preview-thumb" alt="Yüklenen fotoğraf önizlemesi" />
             <div class="btn-row">
@@ -945,7 +950,7 @@
               <button type="button" class="secondary-btn" onclick="clearLocalPosts()">Yerel Taslakları Sıfırla</button>
             </div>
             <p class="helper-note">
-              Eklediğin gönderiler hem aşağıdaki akışa hem de yukarıdaki kayan LinkedIn vitrinine otomatik yansır. Başka cihazlardan da görünmesi için <strong>JSON Dışa Aktar</strong> ile <code>feed.json</code> dosyasına ekleyebilirsin.
+              Bu alan yalnızca adresin sonunda <code>#admin</code> varken görünür. Eklediğin gönderileri <strong>JSON Dışa Aktar</strong> ile kopyalayıp <code>feed.json</code> dosyasına yapıştırabilirsin.
             </p>
             <div id="json-export-box" class="json-export-box form-stack">
               <textarea id="json-export-output" class="textarea-field" readonly></textarea>
@@ -1119,6 +1124,14 @@
     let currentPhotoDataUrl = "";
     let carouselTimer = null;
     let carouselIndex = 0;
+
+    function syncAdminMode() {
+      const isAdmin = window.location.hash === "#admin";
+      document.body.classList.toggle("admin-mode", isAdmin);
+    }
+
+    window.addEventListener("hashchange", syncAdminMode);
+    syncAdminMode();
 
     function switchPage(pageId, btnEl) {
       document.querySelectorAll(".page-section").forEach((sec) => {
@@ -1321,7 +1334,7 @@
         <article class="post-card">
           <div class="post-top">
             <span class="post-date">${post.date || ""}</span>
-            ${post.isLocal ? `<span class="pill">Yeni Eklendi</span>` : ""}
+            ${post.isLocal ? `<span class="pill">Taslak</span>` : ""}
           </div>
           <h3 class="post-title">${post.title || ""}</h3>
           <p class="post-body">${post.body || ""}</p>
