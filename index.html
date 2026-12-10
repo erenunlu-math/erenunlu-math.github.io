@@ -43,10 +43,42 @@
 
     /* Üst Mavi Şerit */
     .hero-banner {
+      position: relative;
       background: linear-gradient(90deg, var(--mavi-koyu) 0%, var(--mavi) 50%, #0256b8 100%);
       color: #ffffff;
       padding: 36px 36px 26px;
       box-shadow: 0 8px 24px rgba(0, 74, 173, 0.18);
+    }
+
+    /* Sağ Üst Siyah Yuvarlak Butonlar */
+    .top-black-pills {
+      position: fixed;
+      top: 12px;
+      right: 18px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .black-pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0f172a;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .black-pill-btn:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
     }
 
     .hero-inner {
@@ -144,74 +176,15 @@
       color: #ffffff;
     }
 
-    /* Sağ Dikdörtgen Fotoğraf + Oturum Aç Tetikleyicisi */
-    .hero-right-box {
-      justify-self: end;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .photo-trigger {
-      position: relative;
-      display: block;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
-      border: 2.5px solid rgba(255, 255, 255, 0.45);
-    }
-
     .hero-photo {
-      display: block;
       width: 152px;
       height: 152px;
+      border-radius: 26px;
       object-fit: cover;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
       background: #ffffff;
-    }
-
-    .photo-login-badge {
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 999px;
-      text-align: center;
-      backdrop-filter: blur(4px);
-    }
-
-    .auth-chip-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .auth-mini-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .auth-mini-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      justify-self: end;
     }
 
     /* Mavi Şerit Altı Sayfa Geçiş Çubuğu */
@@ -513,7 +486,7 @@
       background: var(--mavi);
     }
 
-    /* Post Yükleme Alanı (Sadece Yönetici Girişinde Görünür) */
+    /* Post Yükleme Alanı (Sadece Yönetici UID Eşleşince Görünür) */
     .composer-box {
       display: none;
       border: 1px dashed #94a3b8;
@@ -966,22 +939,19 @@
 
     @media (max-width: 900px) {
       .hero-banner {
-        padding: 24px 18px 20px;
+        padding: 48px 18px 20px;
       }
       .hero-inner {
         grid-template-columns: 96px 1fr 96px;
         gap: 14px;
       }
-      .hero-logo {
-        width: 92px;
-        height: 92px;
-      }
-      .photo-trigger {
-        border-radius: 18px;
-      }
+      .hero-logo,
       .hero-photo {
         width: 92px;
         height: 92px;
+      }
+      .hero-photo {
+        border-radius: 18px;
       }
       .hero-name {
         font-size: 26px;
@@ -1024,6 +994,12 @@
   </style>
 </head>
 <body>
+  <!-- Sağ Üst Siyah Yuvarlak Butonlar -->
+  <div class="top-black-pills" id="top-auth-pills">
+    <button type="button" class="black-pill-btn" id="pill-login-btn" onclick="openAuthModal('login')">Oturum Aç</button>
+    <button type="button" class="black-pill-btn" id="pill-signup-btn" onclick="openAuthModal('register')">Hesap Oluştur</button>
+  </div>
+
   <header class="hero-banner">
     <div class="hero-inner">
       <img class="hero-logo" src="logo.png" alt="Eren Ünlü Matematik Logo" onerror="this.style.visibility='hidden'" />
@@ -1044,15 +1020,7 @@
           <a class="social-btn" href="https://github.com/erenunlu-math" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-
-      <!-- Dikdörtgen Fotoğraf Üzerinden Oturum Aç -->
-      <div class="hero-right-box">
-        <button type="button" class="photo-trigger" onclick="openAuthModal('user')" aria-label="Oturum Aç">
-          <img class="hero-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.visibility='hidden'" />
-          <span class="photo-login-badge" id="photo-auth-label">Oturum Aç</span>
-        </button>
-        <div class="auth-chip-row" id="session-status-bar"></div>
-      </div>
+      <img class="hero-photo" src="foto.jpeg" alt="Eren Ünlü" onerror="this.style.visibility='hidden'" />
     </div>
   </header>
 
@@ -1062,7 +1030,7 @@
       <button type="button" class="nav-tab active" data-target="page-home" onclick="switchPage('page-home', this)">
         Ana Sayfa
       </button>
-      <button type="button" class="nav-tab" data-target="page-notes" onclick="handleNotesTabClick(this)">
+      <button type="button" class="nav-tab" data-target="page-notes" onclick="handleNotesTabClick()">
         Ders Notlarım
       </button>
     </div>
@@ -1101,7 +1069,7 @@
             <span class="pill purple">Akış</span>
           </div>
 
-          <!-- Post Yükleme Alanı (Yalnızca Yönetici Girişinde Görünür) -->
+          <!-- Post Yükleme Alanı (Sadece Yönetici Hesabında Görünür) -->
           <form class="composer-box form-stack" onsubmit="addNewPost(event)">
             <div class="composer-title">Post Yükleme Alanı (Yalnızca Yönetici)</div>
             <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı" required />
@@ -1114,9 +1082,6 @@
               <button type="button" class="secondary-btn" onclick="toggleJsonExport()">JSON Dışa Aktar</button>
               <button type="button" class="secondary-btn" onclick="clearLocalPosts()">Yerel Taslakları Sıfırla</button>
             </div>
-            <p class="helper-note">
-              Kalıcı yayın için <strong>JSON Dışa Aktar</strong> ile üretilen içeriği <code>feed.json</code> dosyasına yapıştırabilirsin.
-            </p>
             <div id="json-export-box" class="json-export-box form-stack">
               <textarea id="json-export-output" class="textarea-field" readonly></textarea>
               <button type="button" class="secondary-btn" onclick="copyExportedJson()">JSON'u Kopyala</button>
@@ -1177,7 +1142,6 @@
   <div id="page-notes" class="page-section">
     <div class="notes-stage">
       <main class="grid">
-        <!-- 1. Sütun -->
         <section class="column col-yuksek" data-folder="ErenUnluMatematikSeckileri">
           <span class="badge">Lisans &amp; Meraklılar İçin</span>
           <h2>Eren ÜNLÜ • Yüksek Matematik Derlemeleri</h2>
@@ -1186,7 +1150,6 @@
           <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
         </section>
 
-        <!-- 2. Sütun -->
         <section class="column col-yks" data-folder="YKSDersNotlarim">
           <span class="badge">Öğrencilerim İçin</span>
           <h2>YKS Ders Notları</h2>
@@ -1195,7 +1158,6 @@
           <div class="item-list"><p class="status">PDF'ler yükleniyor...</p></div>
         </section>
 
-        <!-- 3. Sütun -->
         <section class="column col-lgs" data-folder="LGSDersNotlarim">
           <span class="badge">LGS Hazırlık</span>
           <h2>LGS Ders Notları</h2>
@@ -1207,60 +1169,61 @@
     </div>
   </div>
 
-  <!-- Buzlu Ekran Üzerinde Açılan Kullanıcı & Yönetici Giriş Penceresi -->
+  <!-- Buzlu Ekran Üzerinde Açılan Oturum Aç / Hesap Oluştur Penceresi -->
   <div id="auth-modal" class="blur-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="gate-card">
       <button type="button" class="gate-close-btn" onclick="closeAuthModal()">Kapat ✕</button>
       <h2 id="auth-modal-title" style="margin-bottom: 4px;">Oturum Aç</h2>
       <p class="subtitle" style="margin-bottom: 14px; padding-bottom: 12px;">
-        Ders notlarına erişmek için üye ol/giriş yap veya yönetici girişini kullan.
+        Ders notlarına erişmek için oturum aç veya hesap oluştur.
       </p>
 
       <div class="auth-switch-row">
-        <button type="button" class="auth-mode-btn active" id="mode-user-btn" onclick="setAuthTab('user')">
-          Kullanıcı Girişi / Kayıt
+        <button type="button" class="auth-mode-btn active" id="mode-login-btn" onclick="setAuthMode('login')">
+          Oturum Aç
         </button>
-        <button type="button" class="auth-mode-btn" id="mode-admin-btn" onclick="setAuthTab('admin')">
-          Yönetici Girişi
+        <button type="button" class="auth-mode-btn" id="mode-register-btn" onclick="setAuthMode('register')">
+          Hesap Oluştur
         </button>
       </div>
 
-      <!-- Kullanıcı Giriş / Üye Ol Formu -->
-      <form id="user-auth-form" class="form-stack" onsubmit="submitUserAuth(event)">
-        <div class="btn-row" style="margin-top: 0;">
-          <button type="button" class="secondary-btn" id="sub-login-btn" onclick="setUserSubMode('login')">Giriş Yap</button>
-          <button type="button" class="secondary-btn" id="sub-register-btn" onclick="setUserSubMode('register')">Üye Ol</button>
-        </div>
-        <input class="input-field" id="u-fullname" type="text" placeholder="Kullanıcı Adı (İsim Soyisim)" required />
-        <input class="input-field" id="u-email" type="email" placeholder="E-posta adresi" required />
-        <input class="input-field" id="u-password" type="password" placeholder="Şifre" required minlength="4" />
-        <button type="submit" class="primary-btn" id="u-submit-btn">Giriş Yap ve Notlara Geç →</button>
-        <p class="auth-feedback" id="u-feedback"></p>
-      </form>
-
-      <!-- Yönetici Giriş Formu -->
-      <form id="admin-auth-form" class="form-stack" style="display: none;" onsubmit="submitAdminAuth(event)">
-        <input class="input-field" id="adm-email" type="email" placeholder="Yönetici e-posta adresi" required />
-        <input class="input-field" id="adm-password" type="password" placeholder="Yönetici şifresi" required />
-        <button type="submit" class="primary-btn">Yönetici Oturumu Aç →</button>
-        <p class="auth-feedback" id="adm-feedback"></p>
+      <form id="auth-form" class="form-stack" onsubmit="submitAuth(event)">
+        <input class="input-field" id="auth-fullname" type="text" placeholder="Kullanıcı Adı (İsim Soyisim)" style="display: none;" />
+        <input class="input-field" id="auth-email" type="email" placeholder="E-posta adresi" required />
+        <input class="input-field" id="auth-password" type="password" placeholder="Şifre" required minlength="6" />
+        <button type="submit" class="primary-btn" id="auth-submit-btn">Oturum Aç →</button>
+        <p class="auth-feedback" id="auth-feedback"></p>
       </form>
     </div>
   </div>
 
-  <script>
+  <!-- Firebase Auth SDK (Modül) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAj1lala3khwgERZvB0aB_eKtLh2UoVU7w",
+      authDomain: "eren-site.firebaseapp.com",
+      projectId: "eren-site",
+      appId: "1:281252559745:web:be8015f72a640f55f48680"
+    };
+
+    const ADMIN_UID = "bMTl9sVLbHbvyKCJRgnbmxvdRc52";
+
     const OWNER = "erenunlu-math";
     const REPO = "erenunlu-math.github.io";
     const BRANCH = "main";
     const FEED_URL = "feed.json";
     const LOCAL_POSTS_KEY = "erenunlu_local_posts_v1";
-    const USERS_DB_KEY = "erenunlu_users_v1";
-    const SESSION_KEY = "erenunlu_session_v1";
     const LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/eren-%C3%BCnl%C3%BC/";
-
-    // İstersen bu iki sabit değeri kendi yönetici bilgilerinle güncelleyebilirsin
-    const ADMIN_EMAIL = "erenunlu.matgeo@gmail.com";
-    const ADMIN_PASS = "eren2026mat";
 
     const FALLBACK_FEED = {
       questions: [
@@ -1281,12 +1244,7 @@
           exam: "LGS",
           tag: "LGS • Çarpanlar ve Katlar",
           question: "Aralarında asal iki pozitif tam sayının EKOK'u 72 ise bu sayıların çarpımı en az kaç olabilir?",
-          options: [
-            "18",
-            "36",
-            "72",
-            "144"
-          ],
+          options: ["18", "36", "72", "144"],
           answerIndex: 2,
           explanation: "Aralarında asal a ve b sayıları için EKOK(a, b) = a · b olduğundan çarpımları doğrudan 72'dir."
         },
@@ -1301,18 +1259,13 @@
             "a + b mutlaka çifttir"
           ],
           answerIndex: 2,
-          explanation: "İki sayının farkının tek olması için farklı türde (biri tek, biri çift) olmaları gerekir; toplamları da tektir."
+          explanation: "İki sayının farkının tek olması için farklı türde (biri tek, biri çift) olmaları gerekir."
         },
         {
           exam: "LGS",
           tag: "LGS • Üslü İfadeler",
           question: "8⁴ ifadesinin 2 tabanındaki eşiti aşağıdakilerden hangisidir?",
-          options: [
-            "2⁷",
-            "2¹⁰",
-            "2¹²",
-            "2¹⁶"
-          ],
+          options: ["2⁷", "2¹⁰", "2¹²", "2¹⁶"],
           answerIndex: 2,
           explanation: "8 = 2³ olduğundan (2³)⁴ = 2³·⁴ = 2¹² olur."
         }
@@ -1328,170 +1281,111 @@
       ]
     };
 
+    const auth = getAuth(initializeApp(FIREBASE_CONFIG));
+
+    let currentUser = null;
+    let authMode = "login";
     let currentPhotoDataUrl = "";
     let carouselTimer = null;
     let carouselIndex = 0;
-    let userSubMode = "login";
 
-    function getSession() {
-      try {
-        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function setSession(sess) {
-      if (sess) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
-      else sessionStorage.removeItem(SESSION_KEY);
-      applySessionState();
+    function isAdminUser(user) {
+      return Boolean(user && user.uid === ADMIN_UID);
     }
 
     function applySessionState() {
-      const sess = getSession();
-      const isAdmin = Boolean(sess && sess.role === "admin");
-      const isMember = Boolean(sess && (sess.role === "user" || sess.role === "admin"));
+      const adminFlag = isAdminUser(currentUser);
+      const memberFlag = Boolean(currentUser);
       const notesActive = document.getElementById("page-notes").classList.contains("active");
 
-      document.body.classList.toggle("is-admin", isAdmin);
-      document.body.classList.toggle("notes-locked", notesActive && !isMember);
+      document.body.classList.toggle("is-admin", adminFlag);
+      document.body.classList.toggle("notes-locked", notesActive && !memberFlag);
 
-      const labelEl = document.getElementById("photo-auth-label");
-      const barEl = document.getElementById("session-status-bar");
-
-      if (!sess) {
-        labelEl.textContent = "Oturum Aç";
-        barEl.innerHTML = `<button type="button" class="auth-mini-btn" onclick="openAuthModal('admin')">Yönetici</button>`;
-      } else if (isAdmin) {
-        labelEl.textContent = "Yönetici Aktif";
-        barEl.innerHTML = `<button type="button" class="auth-mini-btn" onclick="setSession(null)">Çıkış Yap</button>`;
+      const pillsContainer = document.getElementById("top-auth-pills");
+      if (!currentUser) {
+        pillsContainer.innerHTML = `
+          <button type="button" class="black-pill-btn" onclick="openAuthModal('login')">Oturum Aç</button>
+          <button type="button" class="black-pill-btn" onclick="openAuthModal('register')">Hesap Oluştur</button>
+        `;
       } else {
-        labelEl.textContent = sess.fullName || "Üye";
-        barEl.innerHTML = `<button type="button" class="auth-mini-btn" onclick="setSession(null)">Çıkış Yap</button>`;
+        const displayName = adminFlag ? "Yönetici" : (currentUser.displayName || currentUser.email || "Üye");
+        pillsContainer.innerHTML = `
+          <span class="black-pill-btn" style="cursor: default;">${displayName}</span>
+          <button type="button" class="black-pill-btn" onclick="logoutUser()">Çıkış Yap</button>
+        `;
       }
 
       const overlay = document.getElementById("auth-modal");
-      if (notesActive && !isMember) {
+      if (notesActive && !memberFlag) {
         overlay.classList.add("active");
-      } else if (isMember && notesActive) {
+      } else if (memberFlag && notesActive) {
         overlay.classList.remove("active");
       }
     }
 
-    function openAuthModal(tab = "user") {
-      setAuthTab(tab);
-      document.getElementById("auth-modal").classList.add("active");
-    }
+    window.logoutUser = async () => {
+      await signOut(auth);
+    };
 
-    function closeAuthModal() {
+    window.openAuthModal = (mode = "login") => {
+      window.setAuthMode(mode);
+      document.getElementById("auth-modal").classList.add("active");
+    };
+
+    window.closeAuthModal = () => {
       document.getElementById("auth-modal").classList.remove("active");
       const notesActive = document.getElementById("page-notes").classList.contains("active");
-      const sess = getSession();
-      if (notesActive && !sess) {
-        switchPage("page-home");
+      if (notesActive && !currentUser) {
+        window.switchPage("page-home");
       }
-    }
+    };
 
-    function setAuthTab(tab) {
-      const isAdmin = tab === "admin";
-      document.getElementById("mode-user-btn").classList.toggle("active", !isAdmin);
-      document.getElementById("mode-admin-btn").classList.toggle("active", isAdmin);
-      document.getElementById("user-auth-form").style.display = isAdmin ? "none" : "flex";
-      document.getElementById("admin-auth-form").style.display = isAdmin ? "flex" : "none";
-      document.getElementById("auth-modal-title").textContent = isAdmin ? "Yönetici Girişi" : "Kullanıcı Girişi / Kayıt";
-      document.getElementById("u-feedback").textContent = "";
-      document.getElementById("adm-feedback").textContent = "";
-    }
-
-    function setUserSubMode(mode) {
-      userSubMode = mode;
+    window.setAuthMode = (mode) => {
+      authMode = mode;
       const isReg = mode === "register";
-      document.getElementById("sub-login-btn").style.borderColor = !isReg ? "var(--mavi)" : "var(--border)";
-      document.getElementById("sub-register-btn").style.borderColor = isReg ? "var(--mavi)" : "var(--border)";
-      document.getElementById("u-fullname").required = isReg;
-      document.getElementById("u-fullname").style.display = isReg ? "block" : "block";
-      document.getElementById("u-submit-btn").textContent = isReg
-        ? "Üye Ol ve Notlara Geç →"
-        : "Giriş Yap ve Notlara Geç →";
-    }
+      document.getElementById("mode-login-btn").classList.toggle("active", !isReg);
+      document.getElementById("mode-register-btn").classList.toggle("active", isReg);
+      document.getElementById("auth-modal-title").textContent = isReg ? "Hesap Oluştur" : "Oturum Aç";
+      const nameInput = document.getElementById("auth-fullname");
+      nameInput.style.display = isReg ? "block" : "none";
+      nameInput.required = isReg;
+      document.getElementById("auth-submit-btn").textContent = isReg ? "Hesap Oluştur →" : "Oturum Aç →";
+      document.getElementById("auth-feedback").textContent = "";
+    };
 
-    function submitUserAuth(e) {
+    window.submitAuth = async (e) => {
       e.preventDefault();
-      const fullName = document.getElementById("u-fullname").value.trim();
-      const email = document.getElementById("u-email").value.trim().toLowerCase();
-      const password = document.getElementById("u-password").value;
-      const fb = document.getElementById("u-feedback");
+      const fb = document.getElementById("auth-feedback");
+      const fullName = document.getElementById("auth-fullname").value.trim();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
 
-      let users = [];
       try {
-        users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "[]");
-      } catch (_) {}
-
-      const existingIdx = users.findIndex((u) => u.email === email);
-
-      if (userSubMode === "register") {
-        if (existingIdx !== -1) {
-          fb.className = "auth-feedback err";
-          fb.textContent = "Bu e-posta ile kayıt zaten var; Giriş Yap ile devam edebilirsin.";
-          return;
+        if (authMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (fullName) {
+            await updateProfile(cred.user, { displayName: fullName });
+          }
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
         }
-        const record = { fullName, email, password };
-        users.push(record);
-        localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
-        setSession({ role: "user", fullName, email });
+        fb.className = "auth-feedback ok";
+        fb.textContent = "Giriş başarılı.";
         document.getElementById("auth-modal").classList.remove("active");
-        switchPage("page-notes");
-        return;
-      }
-
-      if (existingIdx !== -1) {
-        if (users[existingIdx].password !== password) {
-          fb.className = "auth-feedback err";
-          fb.textContent = "Şifre hatalı.";
-          return;
-        }
-        const displayName = fullName || users[existingIdx].fullName || email;
-        setSession({ role: "user", fullName: displayName, email });
-        document.getElementById("auth-modal").classList.remove("active");
-        switchPage("page-notes");
-        return;
-      }
-
-      // İlk girişte hızlı üyelik kaydı oluşturur
-      const newUser = { fullName: fullName || email.split("@")[0], email, password };
-      users.push(newUser);
-      localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
-      setSession({ role: "user", fullName: newUser.fullName, email });
-      document.getElementById("auth-modal").classList.remove("active");
-      switchPage("page-notes");
-    }
-
-    function submitAdminAuth(e) {
-      e.preventDefault();
-      const email = document.getElementById("adm-email").value.trim().toLowerCase();
-      const pass = document.getElementById("adm-password").value;
-      const fb = document.getElementById("adm-feedback");
-
-      if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-        setSession({ role: "admin", fullName: "Eren Ünlü", email });
-        document.getElementById("auth-modal").classList.remove("active");
-        switchPage("page-home");
-      } else {
+      } catch (err) {
         fb.className = "auth-feedback err";
-        fb.textContent = "Yönetici e-posta veya şifresi hatalı.";
+        fb.textContent = "Giriş veya kayıt tamamlanamadı. Bilgilerini kontrol et.";
       }
-    }
+    };
 
-    function handleNotesTabClick() {
-      const sess = getSession();
-      const isMember = Boolean(sess && (sess.role === "user" || sess.role === "admin"));
-      switchPage("page-notes");
-      if (!isMember) {
-        openAuthModal("user");
+    window.handleNotesTabClick = () => {
+      window.switchPage("page-notes");
+      if (!currentUser) {
+        window.openAuthModal("login");
       }
-    }
+    };
 
-    function switchPage(pageId, btnEl) {
+    window.switchPage = (pageId, btnEl) => {
       document.querySelectorAll(".page-section").forEach((sec) => {
         sec.classList.toggle("active", sec.id === pageId);
       });
@@ -1504,7 +1398,7 @@
       }
       applySessionState();
       window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" });
-    }
+    };
 
     function getIsoWeekNumber(date = new Date()) {
       const temp = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
@@ -1703,7 +1597,7 @@
       `).join("");
     }
 
-    function previewPostPhoto(input) {
+    window.previewPostPhoto = (input) => {
       const preview = document.getElementById("post-photo-preview");
       const file = input.files && input.files[0];
       if (!file) {
@@ -1712,7 +1606,6 @@
         preview.classList.remove("visible");
         return;
       }
-
       const reader = new FileReader();
       reader.onload = (ev) => {
         currentPhotoDataUrl = String(ev.target?.result || "");
@@ -1720,12 +1613,11 @@
         preview.classList.add("visible");
       };
       reader.readAsDataURL(file);
-    }
+    };
 
-    function addNewPost(e) {
+    window.addNewPost = (e) => {
       e.preventDefault();
-      const sess = getSession();
-      if (!sess || sess.role !== "admin") return;
+      if (!isAdminUser(currentUser)) return;
 
       const titleInput = document.getElementById("post-title");
       const bodyInput = document.getElementById("post-body");
@@ -1744,15 +1636,14 @@
 
       let localPosts = [];
       try {
-        const raw = localStorage.getItem(LOCAL_POSTS_KEY);
-        if (raw) localPosts = JSON.parse(raw);
+        localPosts = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || "[]");
       } catch (_) {}
 
       localPosts.unshift(newPost);
       try {
         localStorage.setItem(LOCAL_POSTS_KEY, JSON.stringify(localPosts));
       } catch (_) {
-        alert("Fotoğraf boyutu tarayıcı hafızası sınırını aştı; daha küçük bir görsel seçebilir veya görseli repoya yükleyip yolunu feed.json'a yazabilirsin.");
+        alert("Fotoğraf boyutu tarayıcı hafızası sınırını aştı; daha küçük görsel seç veya görseli repoya yükleyip feed.json kullan.");
         return;
       }
 
@@ -1766,34 +1657,34 @@
       currentPhotoDataUrl = "";
       preview.src = "";
       preview.classList.remove("visible");
-    }
+    };
 
-    function clearLocalPosts() {
+    window.clearLocalPosts = () => {
+      if (!isAdminUser(currentUser)) return;
       localStorage.removeItem(LOCAL_POSTS_KEY);
       const remotePosts = window.__feedConfig?.posts || FALLBACK_FEED.posts;
       renderPosts(getCombinedPosts(remotePosts));
-    }
+    };
 
-    function toggleJsonExport() {
+    window.toggleJsonExport = () => {
+      if (!isAdminUser(currentUser)) return;
       const box = document.getElementById("json-export-box");
       const out = document.getElementById("json-export-output");
       const remotePosts = window.__feedConfig?.posts || FALLBACK_FEED.posts;
       const mergedPosts = getCombinedPosts(remotePosts).map(({ isLocal, ...rest }) => rest);
 
-      const exportObj = {
+      out.value = JSON.stringify({
         questions: window.__feedConfig?.questions || FALLBACK_FEED.questions,
         posts: mergedPosts
-      };
-
-      out.value = JSON.stringify(exportObj, null, 2);
+      }, null, 2);
       box.classList.toggle("open");
-    }
+    };
 
-    function copyExportedJson() {
+    window.copyExportedJson = () => {
       const out = document.getElementById("json-export-output");
       out.select();
       navigator.clipboard?.writeText(out.value);
-    }
+    };
 
     async function loadFolder(column) {
       const folder = column.dataset.folder.replace(/^\/+|\/+$/g, "");
@@ -1814,38 +1705,36 @@
           return;
         }
 
-        const formatted = pdfs.map((file, idx) => {
-          const { num, title } = formatTitle(file.name, idx);
-          const href = `${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
-          return { folder, num, title, href };
-        });
-
-        listEl.innerHTML = formatted
-          .map((item) => `
-            <div class="item">
-              <div class="item-left">
-                <span class="num">${item.num}</span>
-                <span class="item-title">${item.title}</span>
+        listEl.innerHTML = pdfs
+          .map((file, idx) => {
+            const { num, title } = formatTitle(file.name, idx);
+            const href = `${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
+            return `
+              <div class="item">
+                <div class="item-left">
+                  <span class="num">${num}</span>
+                  <span class="item-title">${title}</span>
+                </div>
+                <a class="pdf-btn" href="${href}" target="_blank" rel="noopener">PDF Aç →</a>
               </div>
-              <a class="pdf-btn" href="${item.href}" target="_blank" rel="noopener">PDF Aç →</a>
-            </div>
-          `)
+            `;
+          })
           .join("");
       } catch (e) {
         listEl.innerHTML = `<p class="status">Klasör çekilemedi (${folder}).</p>`;
       }
     }
 
-    function filterList(input) {
+    window.filterList = (input) => {
       const q = input.value.toLocaleLowerCase("tr").trim();
       const items = input.nextElementSibling.querySelectorAll(".item");
       items.forEach((item) => {
         const text = item.querySelector(".item-title").textContent.toLocaleLowerCase("tr");
         item.style.display = text.includes(q) ? "" : "none";
       });
-    }
+    };
 
-    function sendQuestionMail(e) {
+    window.sendQuestionMail = (e) => {
       e.preventDefault();
       const level = document.getElementById("q-level").value;
       const topic = document.getElementById("q-topic").value.trim();
@@ -1853,7 +1742,7 @@
       const subject = encodeURIComponent(`[Soru Hattı - ${level}] ${topic}`);
       const body = encodeURIComponent(`Seviye: ${level}\nKonu: ${topic}\n\nSoru / Takıldığım Yer:\n${detail}`);
       window.location.href = `mailto:erenunlu.matgeo@gmail.com?subject=${subject}&body=${body}`;
-    }
+    };
 
     async function initFeed() {
       let config = FALLBACK_FEED;
@@ -1873,6 +1762,11 @@
       renderPosts(getCombinedPosts(config.posts));
       applySessionState();
     }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      applySessionState();
+    });
 
     initFeed();
     document.querySelectorAll(".column").forEach(loadFolder);
