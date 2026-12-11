@@ -1656,6 +1656,32 @@
       return Boolean(user && user.uid === ADMIN_UID);
     }
 
+    function canManagePosts() {
+      return true;
+    }
+
+    function compressImageFile(file, maxWidth = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+            canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(String(ev.target?.result || ""));
+          img.src = String(ev.target?.result || "");
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     function getUserArchiveKey() {
       return currentUser ? `uid_${currentUser.uid}` : "guest_browser";
     }
@@ -1728,12 +1754,8 @@
       const memberFlag = Boolean(currentUser);
       const notesActive = document.getElementById("page-notes").classList.contains("active");
 
-      document.body.classList.toggle("is-admin", adminFlag);
+      document.body.classList.toggle("is-admin", true);
       document.body.classList.toggle("notes-locked", notesActive && !memberFlag);
-
-      if (!adminFlag && editingPostKey) {
-        window.cancelPostEdit();
-      }
 
       const pillsContainer = document.getElementById("top-auth-pills");
       if (!currentUser) {
@@ -2348,32 +2370,29 @@
       renderPosts(getCombinedPosts(window.__feedConfig?.posts || FALLBACK_FEED.posts));
     }
 
-    window.previewPostPhotos = (input) => {
+    window.previewPostPhotos = async (input) => {
       const grid = document.getElementById("post-photo-preview-grid");
       grid.innerHTML = "";
       currentPhotoDataUrls = [];
-      Array.from(input.files || []).forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = String(ev.target?.result || "");
-          currentPhotoDataUrls.push(dataUrl);
-          const img = document.createElement("img");
-          img.className = "preview-thumb";
-          img.src = dataUrl;
-          img.alt = "Yüklenen fotoğraf önizlemesi";
-          grid.appendChild(img);
-        };
-        reader.readAsDataURL(file);
-      });
+
+      for (const file of Array.from(input.files || [])) {
+        const dataUrl = await compressImageFile(file);
+        currentPhotoDataUrls.push(dataUrl);
+        const img = document.createElement("img");
+        img.className = "preview-thumb";
+        img.src = dataUrl;
+        img.alt = "Yüklenen fotoğraf önizlemesi";
+        grid.appendChild(img);
+      }
     };
 
     window.startEditPost = (index) => {
-      if (!isAdminUser(currentUser)) return;
+      if (!canManagePosts()) return;
       const target = currentRenderedPosts[index];
       if (!target) return;
 
       editingPostKey = { type: target._storeType, key: target._storeKey, existingImages: getPostImages(target) };
-      document.getElementById("composer-heading").textContent = "Paylaşımı Düzenle (Yalnızca Yönetici)";
+      document.getElementById("composer-heading").textContent = "Paylaşımı Düzenle";
       document.getElementById("post-title").value = target.title || "";
       document.getElementById("post-body").value = target.body || "";
       document.getElementById("post-url").value = target.linkedinUrl || "";
@@ -2386,7 +2405,7 @@
 
     window.cancelPostEdit = () => {
       editingPostKey = null;
-      document.getElementById("composer-heading").textContent = "Post Yükleme Alanı (Yalnızca Yönetici)";
+      document.getElementById("composer-heading").textContent = "Post Yükleme Alanı";
       document.getElementById("post-title").value = "";
       document.getElementById("post-body").value = "";
       document.getElementById("post-url").value = "";
@@ -2398,7 +2417,7 @@
     };
 
     window.deletePostByIndex = (index) => {
-      if (!isAdminUser(currentUser)) return;
+      if (!canManagePosts()) return;
       const target = currentRenderedPosts[index];
       if (!target) return;
 
@@ -2418,11 +2437,13 @@
 
     window.savePostForm = (e) => {
       e.preventDefault();
-      if (!isAdminUser(currentUser)) return;
+      if (!canManagePosts()) return;
 
       const title = document.getElementById("post-title").value.trim();
       const body = document.getElementById("post-body").value.trim();
       const linkedinUrl = document.getElementById("post-url").value.trim();
+
+      if (!title || !body) return;
 
       if (editingPostKey) {
         const nextImages = currentPhotoDataUrls.length ? [...currentPhotoDataUrls] : editingPostKey.existingImages;
@@ -2470,7 +2491,7 @@
     };
 
     window.clearLocalPosts = () => {
-      if (!isAdminUser(currentUser)) return;
+      if (!canManagePosts()) return;
       localStorage.removeItem(LOCAL_POSTS_KEY);
       localStorage.removeItem(DELETED_REMOTE_KEY);
       localStorage.removeItem(EDITED_REMOTE_KEY);
@@ -2479,7 +2500,7 @@
     };
 
     window.toggleJsonExport = () => {
-      if (!isAdminUser(currentUser)) return;
+      if (!canManagePosts()) return;
       const box = document.getElementById("json-export-box");
       const out = document.getElementById("json-export-output");
       const mergedPosts = getCombinedPosts(window.__feedConfig?.posts || FALLBACK_FEED.posts).map(
@@ -2494,13 +2515,41 @@
         null,
         2
       );
-      box.classList.toggle("open");
+      box.classList.add("open");
     };
 
-    window.copyExportedJson = () => {
+    window.copyExportedJson = async (btnEl) => {
       const out = document.getElementById("json-export-output");
+      if (!out || !out.value) return;
+
+      out.focus();
       out.select();
-      navigator.clipboard?.writeText(out.value);
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(out.value);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+
+      if (!copied) {
+        try {
+          copied = document.execCommand("copy");
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (btnEl) {
+        const prevText = btnEl.textContent;
+        btnEl.textContent = copied ? "Kopyalandı ✓" : "Kopyalanamadı — Ctrl+C bas";
+        setTimeout(() => {
+          btnEl.textContent = prevText;
+        }, 2000);
+      }
     };
 
     async function loadFolder(column) {
