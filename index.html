@@ -1754,7 +1754,7 @@
       const memberFlag = Boolean(currentUser);
       const notesActive = document.getElementById("page-notes").classList.contains("active");
 
-      document.body.classList.toggle("is-admin", true);
+      document.body.classList.toggle("is-admin", adminFlag);
       document.body.classList.toggle("notes-locked", notesActive && !memberFlag);
 
       const pillsContainer = document.getElementById("top-auth-pills");
