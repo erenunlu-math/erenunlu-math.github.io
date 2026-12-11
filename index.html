@@ -41,7 +41,6 @@
       line-height: 1.5;
     }
 
-    /* Üst Mavi Şerit */
     .hero-banner {
       position: relative;
       background: linear-gradient(90deg, var(--mavi-koyu) 0%, var(--mavi) 50%, #0256b8 100%);
@@ -50,7 +49,6 @@
       box-shadow: 0 8px 24px rgba(0, 74, 173, 0.18);
     }
 
-    /* Sağ Üst Siyah Yuvarlak Butonlar */
     .top-black-pills {
       position: fixed;
       top: 12px;
@@ -187,7 +185,6 @@
       justify-self: end;
     }
 
-    /* Mavi Şerit Altı Sayfa Geçiş Çubuğu */
     .subnav-wrap {
       max-width: 1480px;
       margin: 0 auto 28px;
@@ -241,7 +238,6 @@
       display: block;
     }
 
-    /* Blog & Etkileşim Yerleşimi */
     .feed-layout {
       max-width: 1480px;
       margin: 0 auto;
@@ -304,7 +300,6 @@
       color: var(--mor);
     }
 
-    /* Günün Sorusu */
     .question-text {
       font-size: 14.5px;
       font-weight: 600;
@@ -365,7 +360,6 @@
       display: block;
     }
 
-    /* Post Yükleme Alanı (Sadece Yönetici UID Eşleşince Görünür) */
     .composer-box {
       display: none !important;
       border: 1px dashed #94a3b8;
@@ -522,7 +516,6 @@
       display: block;
     }
 
-    /* Video Kutusu */
     .video-frame-wrap {
       position: relative;
       width: 100%;
@@ -541,7 +534,6 @@
       border: 0;
     }
 
-    /* Soru Gönderme Formu */
     .form-stack {
       display: flex;
       flex-direction: column;
@@ -600,7 +592,6 @@
       color: var(--muted);
     }
 
-    /* Ders Notları Alanı + Buzlu Giriş Kapısı */
     .notes-stage {
       position: relative;
       max-width: 1480px;
@@ -706,7 +697,6 @@
       color: #047857;
     }
 
-    /* Challenge Salonu */
     .challenge-wrap {
       max-width: 1480px;
       margin: 0 auto;
@@ -845,7 +835,6 @@
       font-size: 12.5px;
     }
 
-    /* Net Hesaplayıcı */
     .calc-wrap {
       max-width: 1480px;
       margin: 0 auto;
@@ -1149,7 +1138,6 @@
   </style>
 </head>
 <body>
-  <!-- Sağ Üst Siyah Yuvarlak Butonlar -->
   <div class="top-black-pills" id="top-auth-pills">
     <button type="button" class="black-pill-btn" id="pill-login-btn" onclick="openAuthModal('login')">Oturum Aç</button>
     <button type="button" class="black-pill-btn" id="pill-signup-btn" onclick="openAuthModal('register')">Hesap Oluştur</button>
@@ -1179,7 +1167,6 @@
     </div>
   </header>
 
-  <!-- Sayfa Geçiş Çubuğu -->
   <nav class="subnav-wrap" aria-label="Sayfa geçiş menüsü">
     <div class="subnav">
       <button type="button" class="nav-tab active" data-target="page-home" onclick="switchPage('page-home', this)">
@@ -1197,29 +1184,25 @@
     </div>
   </nav>
 
-  <!-- 1. SAYFA: ANA SAYFA (VARSAYILAN GİRİŞ) -->
   <div id="page-home" class="page-section active">
     <div class="feed-layout">
       <main class="feed-main">
-        <!-- Haftanın Sorusu (LGS & YKS) -->
         <section class="panel" id="daily-question-panel">
           <div class="panel-header">
-            <h2 class="panel-title">Haftanın Sorusu (LGS &amp; YKS)</h2>
-            <span class="pill green" id="week-badge">Otomatik Haftalık</span>
+            <h2 class="panel-title">Günün Sorusu (LGS &amp; YKS)</h2>
+            <span class="pill green" id="day-badge">Otomatik Günlük</span>
           </div>
           <div id="question-container">
             <p class="status">Soru yükleniyor...</p>
           </div>
         </section>
 
-        <!-- Paylaşımlar & Fotoğraflar -->
         <section class="panel" id="blog-posts-panel">
           <div class="panel-header">
             <h2 class="panel-title">Paylaşımlar &amp; Fotoğraflar</h2>
             <span class="pill purple">Akış</span>
           </div>
 
-          <!-- Post Yükleme / Düzenleme Alanı (Yalnızca Yönetici Hesabında Görünür) -->
           <form class="composer-box form-stack" onsubmit="savePostForm(event)">
             <div class="composer-title" id="composer-heading">Post Yükleme Alanı (Yalnızca Yönetici)</div>
             <input class="input-field" id="post-title" type="text" placeholder="Paylaşım başlığı" required />
@@ -1246,7 +1229,6 @@
       </main>
 
       <aside class="feed-side">
-        <!-- Öne Çıkan YouTube Videosu -->
         <section class="panel">
           <div class="panel-header">
             <h2 class="panel-title">YouTube'dan Öne Çıkan</h2>
@@ -1267,7 +1249,6 @@
           </p>
         </section>
 
-        <!-- Çözemediğin Soruyu Gönder -->
         <section class="panel">
           <div class="panel-header">
             <h2 class="panel-title">Çözemediğin Soruyu Gönder</h2>
@@ -1289,7 +1270,6 @@
     </div>
   </div>
 
-  <!-- 2. SAYFA: DERS NOTLARIM (ARKASI BUZLU GİRİŞ KAPISI İLE) -->
   <div id="page-notes" class="page-section">
     <div class="notes-stage">
       <main class="grid">
@@ -1319,8 +1299,6 @@
       </main>
     </div>
   </div>
-
-  <!-- 3. SAYFA: CHALLENGE SALONU -->
   <div id="page-challenge" class="page-section">
     <div class="challenge-wrap">
       <main class="panel">
@@ -1384,7 +1362,6 @@
     </div>
   </div>
 
-  <!-- 4. SAYFA: NET HESAPLAYICI (SON 3 YIL KARŞILAŞTIRMALI) -->
   <div id="page-calc" class="page-section">
     <div class="calc-wrap">
       <main class="panel">
@@ -1434,7 +1411,6 @@
     </div>
   </div>
 
-  <!-- Buzlu Ekran Üzerinde Açılan Oturum Aç / Hesap Oluştur Penceresi -->
   <div id="auth-modal" class="blur-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="gate-card">
       <button type="button" class="gate-close-btn" onclick="closeAuthModal()">Kapat ✕</button>
@@ -1461,8 +1437,6 @@
       </form>
     </div>
   </div>
-
-  <!-- Firebase Auth + PDF.js -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -1485,7 +1459,6 @@
     };
 
     const ADMIN_UID = "bMTl9sVLbHbvyKCJRgnbmxvdRc52";
-
     const OWNER = "erenunlu-math";
     const REPO = "erenunlu-math.github.io";
     const BRANCH = "main";
@@ -1495,7 +1468,6 @@
     const EDITED_REMOTE_KEY = "erenunlu_edited_remote_posts_v1";
     const SCORE_ARCHIVE_KEY = "erenunlu_challenge_archive_v1";
 
-    /* Geniş LGS & YKS Müfredat Soru Havuzu (Kolay / Orta / Zor) */
     const EXAM_QUESTION_BANK = {
       YKS: [
         { exam: "YKS", level: "Kolay", topic: "TYT Temel Kavramlar", question: "a ve b ardışık iki tek tam sayı ve a < b olmak üzere b - a farkı kaçtır?", options: ["1", "2", "3", "4"], answerIndex: 1, explanation: "Ardışık tek tam sayılar ikişer artar; b - a = 2'dir." },
@@ -1510,12 +1482,12 @@
         { exam: "YKS", level: "Orta", topic: "TYT Kombinasyon", question: "6 kişilik bir gruptan 2 kişilik bir komite kaç farklı şekilde seçilebilir?", options: ["12", "15", "30", "36"], answerIndex: 1, explanation: "C(6,2) = (6·5)/2 = 15'tir." },
         { exam: "YKS", level: "Orta", topic: "AYT Trigonometri", question: "tan(x) · cot(x) + sin²(x) + cos²(x) toplamı kaçtır?", options: ["1", "2", "0", "3"], answerIndex: 1, explanation: "1 + 1 = 2 bulunur." },
         { exam: "YKS", level: "Orta", topic: "AYT Karmaşık Sayılar", question: "i² = -1 olmak üzere (2 + i)(2 - i) çarpımı kaçtır?", options: ["3", "4", "5", "1"], answerIndex: 2, explanation: "4 - i² = 4 - (-1) = 5'tir." },
-        { exam: "YKS", level: "Zor", topic: "AYT Türev Uygulamaları", question: "f(x) = x³ - 3x² + 4 fonksiyonunun yerel minimum değeri kaçtır?", options: ["0", "2", "4", "-2"], answerIndex: 0, explanation: "f'(x) = 3x(x - 2) = 0; x = 2 yerel minimumdur ve f(2) = 8 - 12 + 4 = 0'dır." },
-        { exam: "YKS", level: "Zor", topic: "AYT Logaritma", question: "log₃(x) + log₉(x) = 3 denklemini sağlayan x değeri kaçtır?", options: ["3", "9", "27", "81"], answerIndex: 1, explanation: "log₃(x) + (1/2)log₃(x) = 3 ⇒ (3/2)log₃(x) = 3 ⇒ log₃(x) = 2 ⇒ x = 9." },
-        { exam: "YKS", level: "Zor", topic: "AYT İntegral & Alan", question: "y = x² parabolü ile y = 4 doğrusu arasında kalan kapalı bölgenin alanı kaç birimkaredir?", options: ["16/3", "32/3", "8", "64/3"], answerIndex: 1, explanation: "∫₋₂² (4 - x²) dx = 2 · [4x - x³/3]₀² = 2 · (8 - 8/3) = 32/3." },
-        { exam: "YKS", level: "Zor", topic: "TYT Sayılar Teorisi", question: "120 pozitif tam sayısının kaç tane pozitif tam sayı böleni vardır?", options: ["12", "14", "16", "18"], answerIndex: 2, explanation: "120 = 2³ · 3¹ · 5¹ ⇒ (3+1)(1+1)(1+1) = 16 böleni vardır." },
-        { exam: "YKS", level: "Zor", topic: "AYT Binom", question: "(x + 2/x)⁶ açılımındaki sabit terim kaçtır?", options: ["60", "120", "160", "240"], answerIndex: 2, explanation: "C(6,3) · x³ · (2/x)³ = 20 · 8 = 160." },
-        { exam: "YKS", level: "Zor", topic: "AYT Diziler", question: "Tüm terimleri pozitif olan bir geometrik dizide a₂ · a₈ = 64 ise a₅ kaçtır?", options: ["4", "8", "16", "32"], answerIndex: 1, explanation: "a₅² = a₂ · a₈ = 64 ⇒ a₅ = 8'dir." }
+        { exam: "YKS", level: "Zor", topic: "AYT Türev Uygulamaları", question: "f(x) = x³ - 3x² + 4 fonksiyonunun yerel minimum değeri kaçtır?", options: ["0", "2", "4", "-2"], answerIndex: 0, explanation: "f'(x) = 3x(x - 2) = 0; x = 2 yerel minimumdur ve f(2) = 0'dır." },
+        { exam: "YKS", level: "Zor", topic: "AYT Logaritma", question: "log₃(x) + log₉(x) = 3 denklemini sağlayan x değeri kaçtır?", options: ["3", "9", "27", "81"], answerIndex: 1, explanation: "(3/2)log₃(x) = 3 ⇒ log₃(x) = 2 ⇒ x = 9." },
+        { exam: "YKS", level: "Zor", topic: "AYT İntegral & Alan", question: "y = x² parabolü ile y = 4 doğrusu arasında kalan kapalı bölgenin alanı kaç birimkaredir?", options: ["16/3", "32/3", "8", "64/3"], answerIndex: 1, explanation: "2 · [4x - x³/3]₀² = 32/3." },
+        { exam: "YKS", level: "Zor", topic: "TYT Sayılar Teorisi", question: "120 pozitif tam sayısının kaç tane pozitif tam sayı böleni vardır?", options: ["12", "14", "16", "18"], answerIndex: 2, explanation: "120 = 2³ · 3¹ · 5¹ ⇒ (3+1)(1+1)(1+1) = 16." },
+        { exam: "YKS", level: "Zor", topic: "AYT Binom", question: "(x + 2/x)⁶ açılımındaki sabit terim kaçtır?", options: ["60", "120", "160", "240"], answerIndex: 2, explanation: "C(6,3) · 2³ = 20 · 8 = 160." },
+        { exam: "YKS", level: "Zor", topic: "AYT Diziler", question: "Tüm terimleri pozitif olan bir geometrik dizide a₂ · a₈ = 64 ise a₅ kaçtır?", options: ["4", "8", "16", "32"], answerIndex: 1, explanation: "a₅² = a₂ · a₈ = 64 ⇒ a₅ = 8." }
       ],
       LGS: [
         { exam: "LGS", level: "Kolay", topic: "Çarpanlar ve Katlar", question: "24 ve 36 sayılarının EBOB'u kaçtır?", options: ["6", "8", "12", "18"], answerIndex: 2, explanation: "24 ve 36'yı bölen en büyük ortak sayı 12'dir." },
@@ -1534,14 +1506,137 @@
         { exam: "LGS", level: "Zor", topic: "Yeni Nesil Çarpanlar", question: "Kenar uzunlukları 48 m ve 60 m olan dikdörtgen bahçenin çevresine köşelere de gelmek şartıyla eşit aralıklarla en az kaç ağaç dikilir?", options: ["16", "18", "20", "24"], answerIndex: 1, explanation: "EBOB(48, 60) = 12 m; Çevre = 216 m ⇒ 216 / 12 = 18 ağaç." },
         { exam: "LGS", level: "Zor", topic: "Kareköklü Alan Problemi", question: "Alanı 180 cm² olan bir kareden alanı 20 cm² olan bir kare kesilip çıkarılırsa kalan alan kaç cm² olur?", options: ["140", "150", "160", "8√5"], answerIndex: 2, explanation: "180 - 20 = 160 cm²." },
         { exam: "LGS", level: "Zor", topic: "Cebirsel İfadeler", question: "x + y = 10 ve x · y = 21 olduğuna göre x² + y² toplamı kaçtır?", options: ["58", "79", "100", "42"], answerIndex: 0, explanation: "(x + y)² - 2xy = 100 - 42 = 58." },
-        { exam: "LGS", level: "Zor", topic: "Olasılık & Veri", question: "1'den 30'a kadar numaralandırılmış kartlardan rastgele çekilen bir kartın tam kare sayı olma olasılığı kaçtır?", options: ["1/6", "1/5", "1/10", "2/15"], answerIndex: 0, explanation: "Tam kareler {1, 4, 9, 16, 25} olmak üzere 5/30 = 1/6." },
-        { exam: "LGS", level: "Zor", topic: "Pisagor Bağıntısı", question: "Dik kenarları 9 cm ve 12 cm olan dik üçgenin hipotenüse ait yüksekliği kaç cm'dir?", options: ["6,4", "7,2", "7,5", "8"], answerIndex: 1, explanation: "Hipotenüs 15 cm; Alan = (9·12)/2 = (15·h)/2 ⇒ h = 108/15 = 7,2 cm." }
+        { exam: "LGS", level: "Zor", topic: "Olasılık & Veri", question: "1'den 30'a kadar numaralandırılmış kartlardan rastgele çekilen bir kartın tam kare sayı olma olasılığı kaçtır?", options: ["1/6", "1/5", "1/10", "2/15"], answerIndex: 0, explanation: "Tam kareler {1, 4, 9, 16, 25} ⇒ 5/30 = 1/6." },
+        { exam: "LGS", level: "Zor", topic: "Pisagor Bağıntısı", question: "Dik kenarları 9 cm ve 12 cm olan dik üçgenin hipotenüse ait yüksekliği kaç cm'dir?", options: ["6,4", "7,2", "7,5", "8"], answerIndex: 1, explanation: "Hipotenüs 15 cm; (9·12)/2 = (15·h)/2 ⇒ h = 7,2 cm." }
       ]
     };
 
     const FALLBACK_FEED = {
-      questions: [...EXAM_QUESTION_BANK.YKS.slice(0, 2), ...EXAM_QUESTION_BANK.LGS.slice(0, 2)],
+      questions: [...EXAM_QUESTION_BANK.YKS.slice(0, 4), ...EXAM_QUESTION_BANK.LGS.slice(0, 4)],
       posts: []
+    };
+
+    const CALC_SCHEMA = {
+      TYT: [
+        { id: "tyt_tr", name: "TYT Türkçe", max: 40 },
+        { id: "tyt_sos", name: "TYT Sosyal Bilimler", max: 20 },
+        { id: "tyt_mat", name: "TYT Temel Matematik", max: 40 },
+        { id: "tyt_fen", name: "TYT Fen Bilimleri", max: 20 }
+      ],
+      SAY: [
+        { id: "tyt_tr", name: "TYT Türkçe", max: 40 },
+        { id: "tyt_sos", name: "TYT Sosyal Bilimler", max: 20 },
+        { id: "tyt_mat", name: "TYT Temel Matematik", max: 40 },
+        { id: "tyt_fen", name: "TYT Fen Bilimleri", max: 20 },
+        { id: "ayt_mat", name: "AYT Matematik", max: 40 },
+        { id: "ayt_fiz", name: "AYT Fizik", max: 14 },
+        { id: "ayt_kim", name: "AYT Kimya", max: 13 },
+        { id: "ayt_biy", name: "AYT Biyoloji", max: 13 }
+      ],
+      EA: [
+        { id: "tyt_tr", name: "TYT Türkçe", max: 40 },
+        { id: "tyt_sos", name: "TYT Sosyal Bilimler", max: 20 },
+        { id: "tyt_mat", name: "TYT Temel Matematik", max: 40 },
+        { id: "tyt_fen", name: "TYT Fen Bilimleri", max: 20 },
+        { id: "ayt_mat", name: "AYT Matematik", max: 40 },
+        { id: "ayt_edb", name: "AYT Türk Dili ve Edebiyatı", max: 24 },
+        { id: "ayt_tar1", name: "AYT Tarih-1", max: 10 },
+        { id: "ayt_cog1", name: "AYT Coğrafya-1", max: 6 }
+      ],
+      SOZ: [
+        { id: "tyt_tr", name: "TYT Türkçe", max: 40 },
+        { id: "tyt_sos", name: "TYT Sosyal Bilimler", max: 20 },
+        { id: "tyt_mat", name: "TYT Temel Matematik", max: 40 },
+        { id: "tyt_fen", name: "TYT Fen Bilimleri", max: 20 },
+        { id: "ayt_edb", name: "AYT Türk Dili ve Edebiyatı", max: 24 },
+        { id: "ayt_tar1", name: "AYT Tarih-1", max: 10 },
+        { id: "ayt_cog1", name: "AYT Coğrafya-1", max: 6 },
+        { id: "ayt_tar2", name: "AYT Tarih-2", max: 11 },
+        { id: "ayt_cog2", name: "AYT Coğrafya-2", max: 11 },
+        { id: "ayt_fel", name: "AYT Felsefe Grubu", max: 12 },
+        { id: "ayt_din", name: "AYT Din Kültürü / Ek Felsefe", max: 6 }
+      ],
+      DIL: [
+        { id: "tyt_tr", name: "TYT Türkçe", max: 40 },
+        { id: "tyt_sos", name: "TYT Sosyal Bilimler", max: 20 },
+        { id: "tyt_mat", name: "TYT Temel Matematik", max: 40 },
+        { id: "tyt_fen", name: "TYT Fen Bilimleri", max: 20 },
+        { id: "ydt_dil", name: "YDT Yabancı Dil", max: 80 }
+      ],
+      LGS: [
+        { id: "lgs_tr", name: "LGS Türkçe", max: 20 },
+        { id: "lgs_mat", name: "LGS Matematik", max: 20 },
+        { id: "lgs_fen", name: "LGS Fen Bilimleri", max: 20 },
+        { id: "lgs_ink", name: "LGS T.C. İnkılap Tarihi", max: 10 },
+        { id: "lgs_din", name: "LGS Din Kültürü", max: 10 },
+        { id: "lgs_ing", name: "LGS Yabancı Dil", max: 10 }
+      ]
+    };
+
+    const COEFFS_3Y = {
+      TYT: {
+        2024: { base: 144.95, w: { tyt_tr: 2.91, tyt_sos: 2.94, tyt_mat: 2.93, tyt_fen: 3.15 } },
+        2025: { base: 145.47, w: { tyt_tr: 2.83, tyt_sos: 2.99, tyt_mat: 3.28, tyt_fen: 2.53 } },
+        2026: { base: 150.29, w: { tyt_tr: 2.75, tyt_sos: 3.08, tyt_mat: 3.30, tyt_fen: 2.48 } }
+      },
+      SAY: {
+        2024: { base: 133.28, w: { tyt_tr: 1.11, tyt_sos: 1.12, tyt_mat: 1.11, tyt_fen: 1.20, ayt_mat: 3.19, ayt_fiz: 2.43, ayt_kim: 3.07, ayt_biy: 2.51 } },
+        2025: { base: 132.87, w: { tyt_tr: 1.20, tyt_sos: 1.27, tyt_mat: 1.39, tyt_fen: 1.07, ayt_mat: 2.89, ayt_fiz: 2.46, ayt_kim: 2.53, ayt_biy: 2.61 } },
+        2026: { base: 124.82, w: { tyt_tr: 1.23, tyt_sos: 1.24, tyt_mat: 1.61, tyt_fen: 1.08, ayt_mat: 2.83, ayt_fiz: 2.58, ayt_kim: 2.55, ayt_biy: 2.69 } }
+      },
+      EA: {
+        2024: { base: 132.28, w: { tyt_tr: 1.14, tyt_sos: 1.15, tyt_mat: 1.15, tyt_fen: 1.23, ayt_mat: 3.28, ayt_edb: 2.83, ayt_tar1: 2.38, ayt_cog1: 2.54 } },
+        2025: { base: 129.34, w: { tyt_tr: 1.19, tyt_sos: 1.26, tyt_mat: 1.38, tyt_fen: 1.07, ayt_mat: 2.88, ayt_edb: 2.94, ayt_tar1: 2.53, ayt_cog1: 2.85 } },
+        2026: { base: 125.27, w: { tyt_tr: 1.14, tyt_sos: 1.38, tyt_mat: 1.43, tyt_fen: 1.16, ayt_mat: 2.94, ayt_edb: 3.31, ayt_tar1: 2.37, ayt_cog1: 2.33 } }
+      },
+      SOZ: {
+        2024: { base: 130.36, w: { tyt_tr: 1.23, tyt_sos: 1.24, tyt_mat: 1.24, tyt_fen: 1.33, ayt_edb: 3.06, ayt_tar1: 2.57, ayt_cog1: 2.74, ayt_tar2: 3.16, ayt_cog2: 2.82, ayt_fel: 3.85, ayt_din: 3.13 } },
+        2025: { base: 129.61, w: { tyt_tr: 1.13, tyt_sos: 1.19, tyt_mat: 1.31, tyt_fen: 1.01, ayt_edb: 2.79, ayt_tar1: 2.39, ayt_cog1: 2.70, ayt_tar2: 3.80, ayt_cog2: 2.47, ayt_fel: 3.76, ayt_din: 2.36 } },
+        2026: { base: 132.20, w: { tyt_tr: 1.06, tyt_sos: 1.23, tyt_mat: 1.28, tyt_fen: 0.99, ayt_edb: 3.09, ayt_tar1: 2.15, ayt_cog1: 2.23, ayt_tar2: 2.93, ayt_cog2: 2.68, ayt_fel: 3.86, ayt_din: 1.86 } }
+      },
+      DIL: {
+        2024: { base: 128.40, w: { tyt_tr: 1.18, tyt_sos: 1.19, tyt_mat: 1.18, tyt_fen: 1.26, ydt_dil: 2.98 } },
+        2025: { base: 129.10, w: { tyt_tr: 1.21, tyt_sos: 1.25, tyt_mat: 1.34, tyt_fen: 1.12, ydt_dil: 2.92 } },
+        2026: { base: 130.50, w: { tyt_tr: 1.20, tyt_sos: 1.26, tyt_mat: 1.36, tyt_fen: 1.10, ydt_dil: 2.90 } }
+      },
+      LGS: {
+        2024: { base: 194.80, w: { lgs_tr: 4.34, lgs_mat: 4.46, lgs_fen: 4.18, lgs_ink: 1.72, lgs_din: 1.88, lgs_ing: 1.54 } },
+        2025: { base: 196.40, w: { lgs_tr: 4.30, lgs_mat: 4.32, lgs_fen: 4.15, lgs_ink: 1.68, lgs_din: 1.90, lgs_ing: 1.52 } },
+        2026: { base: 197.20, w: { lgs_tr: 4.34, lgs_mat: 4.25, lgs_fen: 4.12, lgs_ink: 1.66, lgs_din: 1.89, lgs_ing: 1.50 } }
+      }
+    };
+
+    const RANK_ANCHORS = {
+      TYT: {
+        2024: [[560, 1], [525, 1800], [490, 14500], [450, 52000], [400, 165000], [350, 390000], [300, 780000], [250, 1380000], [180, 2350000]],
+        2025: [[560, 1], [520, 1500], [485, 12800], [445, 48000], [395, 155000], [345, 370000], [295, 740000], [245, 1310000], [180, 2200000]],
+        2026: [[560, 1], [522, 1650], [488, 13600], [448, 50000], [398, 160000], [348, 380000], [298, 760000], [248, 1340000], [180, 2250000]]
+      },
+      SAY: {
+        2024: [[560, 1], [535, 1400], [505, 9800], [470, 31000], [430, 74000], [380, 155000], [320, 295000], [260, 510000], [180, 920000]],
+        2025: [[560, 1], [530, 1200], [500, 8600], [465, 28500], [425, 69000], [375, 148000], [315, 282000], [255, 490000], [180, 890000]],
+        2026: [[560, 1], [532, 1300], [502, 9200], [468, 29800], [428, 71500], [378, 151000], [318, 288000], [258, 500000], [180, 905000]]
+      },
+      EA: {
+        2024: [[560, 1], [515, 650], [475, 4800], [435, 21000], [390, 68000], [340, 175000], [290, 380000], [240, 690000], [180, 1180000]],
+        2025: [[560, 1], [510, 580], [470, 4200], [430, 19000], [385, 63000], [335, 164000], [285, 360000], [235, 660000], [180, 1140000]],
+        2026: [[560, 1], [512, 610], [472, 4500], [432, 20000], [388, 65500], [338, 169000], [288, 370000], [238, 675000], [180, 1160000]]
+      },
+      SOZ: {
+        2024: [[560, 1], [505, 420], [465, 3400], [425, 16500], [380, 56000], [330, 152000], [280, 340000], [230, 620000], [180, 1050000]],
+        2025: [[560, 1], [500, 380], [460, 3100], [420, 15200], [375, 52000], [325, 144000], [275, 325000], [225, 595000], [180, 1010000]],
+        2026: [[560, 1], [502, 400], [462, 3250], [422, 15800], [378, 54000], [328, 148000], [278, 332000], [228, 608000], [180, 1030000]]
+      },
+      DIL: {
+        2024: [[560, 1], [525, 950], [490, 4600], [450, 13500], [400, 31000], [340, 64000], [280, 112000], [200, 175000]],
+        2025: [[560, 1], [522, 900], [488, 4400], [448, 13000], [398, 30000], [338, 62000], [278, 109000], [200, 170000]],
+        2026: [[560, 1], [524, 920], [489, 4500], [449, 13200], [399, 30500], [339, 63000], [279, 110500], [200, 172000]]
+      },
+      LGS: {
+        2024: [[500, 0.03], [490, 0.28], [475, 1.15], [455, 3.20], [430, 6.80], [400, 13.50], [360, 26.00], [310, 46.50], [250, 74.00], [190, 96.50]],
+        2025: [[500, 0.04], [490, 0.35], [475, 1.40], [455, 3.85], [430, 7.90], [400, 15.20], [360, 28.40], [310, 49.00], [250, 76.00], [190, 97.00]],
+        2026: [[500, 0.04], [490, 0.32], [475, 1.30], [455, 3.60], [430, 7.40], [400, 14.40], [360, 27.20], [310, 47.80], [250, 75.00], [190, 96.80]]
+      }
     };
 
     const auth = getAuth(initializeApp(FIREBASE_CONFIG));
@@ -1615,7 +1710,7 @@
         .map((it) => `
           <div class="archive-row">
             <div>
-              <strong>${it.exam} (${it.level \vert{}\vert{} "Karışık"})</strong> • ${it.date}
+              <strong>${it.exam} (${it.level || "Karışık"})</strong> • ${it.date}
               <div class="helper-note">${it.source || "Soru Havuzu"}</div>
             </div>
             <div style="text-align:right; font-weight:700;">
@@ -1713,7 +1808,7 @@
         fb.className = "auth-feedback ok";
         fb.textContent = "Giriş başarılı.";
         document.getElementById("auth-modal").classList.remove("active");
-      } catch (err) {
+      } catch (_) {
         fb.className = "auth-feedback err";
         fb.textContent = "Giriş veya kayıt tamamlanamadı. Bilgilerini kontrol et.";
       }
@@ -1734,13 +1829,76 @@
         tab.classList.toggle("active", tab.dataset.target === pageId);
       });
       if (!btnEl) {
-        const matchTab = document.querySelector(`.nav-tab[data-target="${pageId}"]`); if (matchTab) matchTab.classList.add("active"); } applySessionState(); if (pageId === "page-challenge" && !currentTenQuestions.length) { window.startTenQuestionChallenge(); } if (pageId === "page-calc") { window.selectCalcMode(activeCalcMode); } window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" }); };  /* Challenge Salonu İşlemleri */ window.selectChallengeExam = (exam) => { activeChallengeExam = exam; document.getElementById("chip-yks").classList.toggle("active", exam === "YKS"); document.getElementById("chip-lgs").classList.toggle("active", exam === "LGS"); window.startTenQuestionChallenge(); };  window.selectChallengeLevel = (lvl) => { activeChallengeLevel = lvl; document.querySelectorAll(".lvl-chip").forEach((el) => { el.classList.toggle("active", el.dataset.lvl === lvl); }); window.startTenQuestionChallenge(); };  async function extractQuestionsFromFolderPdfs(folderName, examLabel) { const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(folderName)}?ref=${BRANCH}`; const res = await fetch(apiUrl); if (!res.ok) return []; const files = await res.json(); const pdfs = (Array.isArray(files) ? files : []).filter((f) => f.type === "file" && /\.pdf$/i.test(f.name)); if (!pdfs.length) return [];  const pickedFile = pdfs[Math.floor(Math.random() * pdfs.length)]; const pdfUrl = `${encodeURIComponent(folderName)}/${encodeURIComponent(pickedFile.name)}`; const doc = await pdfjsLib.getDocument(pdfUrl).promise; let textChunks = []; const maxPages = Math.min(doc.numPages, 3);  for (let p = 1; p <= maxPages; p++) { const page = await doc.getPage(p); const content = await page.getTextContent(); const line = content.items.map((it) => it.str).join(" ").replace(/\s+/g, " ").trim(); if (line.length > 35) textChunks.push(line); }  const combined = textChunks.join(" "); const sentences = combined .split(/[.!?]+/) .map((s) => s.trim()) .filter((s) => s.length >= 45 && s.length <= 165);  const docTitle = pickedFile.name.replace(/\.pdf$/i, "").replace(/_/g, " "); const generated = [];  for (let i = 0; i < Math.min(2, sentences.length); i++) { const targetStmt = sentences[i]; const distractors = sentences.filter((_, idx) => idx !== i).slice(0, 3); while (distractors.length < 3) { distractors.push(`${docTitle} fasikülünde yer almayan farklı bir konu ifadesi.`);
+        const matchTab = document.querySelector(`.nav-tab[data-target="${pageId}"]`);
+        if (matchTab) matchTab.classList.add("active");
+      }
+      applySessionState();
+      if (pageId === "page-challenge" && !currentTenQuestions.length) {
+        window.startTenQuestionChallenge();
+      }
+      if (pageId === "page-calc") {
+        window.selectCalcMode(activeCalcMode);
+      }
+      window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" });
+    };
+
+    window.selectChallengeExam = (exam) => {
+      activeChallengeExam = exam;
+      document.getElementById("chip-yks").classList.toggle("active", exam === "YKS");
+      document.getElementById("chip-lgs").classList.toggle("active", exam === "LGS");
+      window.startTenQuestionChallenge();
+    };
+
+    window.selectChallengeLevel = (lvl) => {
+      activeChallengeLevel = lvl;
+      document.querySelectorAll(".lvl-chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.lvl === lvl);
+      });
+      window.startTenQuestionChallenge();
+    };
+
+    async function extractQuestionsFromFolderPdfs(folderName, examLabel) {
+      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(folderName)}?ref=${BRANCH}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) return [];
+      const files = await res.json();
+      const pdfs = (Array.isArray(files) ? files : []).filter((f) => f.type === "file" && /\.pdf$/i.test(f.name));
+      if (!pdfs.length) return [];
+
+      const pickedFile = pdfs[Math.floor(Math.random() * pdfs.length)];
+      const pdfUrl = `${encodeURIComponent(folderName)}/${encodeURIComponent(pickedFile.name)}`;
+      const doc = await pdfjsLib.getDocument(pdfUrl).promise;
+      const textChunks = [];
+      const maxPages = Math.min(doc.numPages, 3);
+
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await doc.getPage(p);
+        const content = await page.getTextContent();
+        const line = content.items.map((it) => it.str).join(" ").replace(/\s+/g, " ").trim();
+        if (line.length > 35) textChunks.push(line);
+      }
+
+      const sentences = textChunks
+        .join(" ")
+        .split(/[.!?]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 45 && s.length <= 165);
+
+      const docTitle = pickedFile.name.replace(/\.pdf$/i, "").replace(/_/g, " ");
+      const generated = [];
+
+      for (let i = 0; i < Math.min(2, sentences.length); i++) {
+        const targetStmt = sentences[i];
+        const distractors = sentences.filter((_, idx) => idx !== i).slice(0, 3);
+        while (distractors.length < 3) {
+          distractors.push(`${docTitle} fasikülünde yer almayan farklı bir konu ifadesi.`);
         }
         const opts = [targetStmt, ...distractors].sort(() => Math.random() - 0.5);
         generated.push({
           exam: examLabel,
           level: activeChallengeLevel,
-          topic: `${docTitle} (PDF)`, question: `"${docTitle}" notundaki aşağıdaki ifadelerden hangisi PDF içeriğinde geçmektedir?`,
+          topic: `${docTitle} (PDF)`,
+          question: `"${docTitle}" notundaki aşağıdaki ifadelerden hangisi PDF içeriğinde geçmektedir?`,
           options: opts,
           answerIndex: opts.indexOf(targetStmt),
           explanation: `Kaynak not: "${targetStmt}"`
@@ -1774,8 +1932,660 @@
       const restBank = fullBank.filter((q) => !levelFiltered.includes(q)).sort(() => Math.random() - 0.5);
       const prioritized = [...levelFiltered].sort(() => Math.random() - 0.5);
 
-      const merged = [...prioritized, ...pdfQuestions, ...restBank].slice(0, 10);
-      currentTenQuestions = merged;
+      currentTenQuestions = [...prioritized, ...pdfQuestions, ...restBank].slice(0, 10);
 
-      sourceBadge.textContent = `${activeChallengeExam} •${activeChallengeLevel}`;
-      statusNote.textContent = `${activeChallengeExam} (${activeChallengeLevel}) için 10 soru hazırlandı. Ş
+      sourceBadge.textContent = `${activeChallengeExam} • ${activeChallengeLevel}`;
+      statusNote.textContent = `${activeChallengeExam} (${activeChallengeLevel}) için 10 soru hazırlandı. Şıklarını işaretleyip testi bitirebilirsin.`;
+
+      const letters = ["A", "B", "C", "D"];
+      listEl.innerHTML = currentTenQuestions
+        .map((q, qIdx) => `
+          <div class="quiz-q-card">
+            <div class="quiz-q-head">
+              <span>Soru ${qIdx + 1} / 10 • ${q.topic || activeChallengeExam}</span>
+              <span>${q.level || activeChallengeLevel}</span>
+            </div>
+            <p class="question-text" style="margin-bottom:10px;">${q.question}</p>
+            <div class="options-grid">
+              ${q.options.map((opt, oIdx) => `
+                <button
+                  type="button"
+                  class="opt-btn"
+                  data-q="${qIdx}"
+                  data-o="${oIdx}"
+                  onclick="pickChallengeOption(${qIdx}, ${oIdx})"
+                >
+                  <strong>${letters[oIdx] || oIdx + 1})</strong> ${opt}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `)
+        .join("");
+    };
+
+    window.pickChallengeOption = (qIdx, oIdx) => {
+      userAnswers[qIdx] = oIdx;
+      const cardBtns = document.querySelectorAll(`.opt-btn[data-q="${qIdx}"]`);
+      cardBtns.forEach((btn) => {
+        btn.classList.toggle("correct", Number(btn.dataset.o) === oIdx);
+      });
+    };
+
+    window.finishChallengeTest = () => {
+      if (!currentTenQuestions.length) return;
+      let correct = 0;
+      let wrong = 0;
+
+      currentTenQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const btns = document.querySelectorAll(`.opt-btn[data-q="${idx}"]`);
+        btns.forEach((b) => b.classList.remove("correct", "wrong"));
+
+        if (chosen === undefined) {
+          wrong += 1;
+        } else if (chosen === q.answerIndex) {
+          correct += 1;
+        } else {
+          wrong += 1;
+          const wrongBtn = document.querySelector(`.opt-btn[data-q="${idx}"][data-o="${chosen}"]`);
+          if (wrongBtn) wrongBtn.classList.add("wrong");
+        }
+        const rightBtn = document.querySelector(`.opt-btn[data-q="${idx}"][data-o="${q.answerIndex}"]`);
+        if (rightBtn) rightBtn.classList.add("correct");
+      });
+
+      const score = Math.max(0, correct * 10 - Math.floor(wrong / 3) * 3);
+      const resBox = document.getElementById("challenge-result-box");
+      resBox.classList.add("open");
+      resBox.innerHTML = `
+        <strong>Test Tamamlandı (${activeChallengeExam} • ${activeChallengeLevel}):</strong> ${correct} Doğru, ${wrong} Yanlış — Puan: <strong>${score}</strong>. Skorun arşivine kaydedildi.
+      `;
+
+      saveScoreEntry({
+        exam: activeChallengeExam,
+        level: activeChallengeLevel,
+        correct,
+        wrong,
+        score,
+        source: "Müfredat & PDF Havuzu",
+        date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+      });
+    };
+
+    function interpolateLogMetric(score, anchors) {
+      if (score >= anchors[0][0]) return anchors[0][1];
+      const last = anchors[anchors.length - 1];
+      if (score <= last[0]) return last[1];
+
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const [s1, v1] = anchors[i];
+        const [s2, v2] = anchors[i + 1];
+        if (score <= s1 && score >= s2) {
+          const t = (s1 - score) / (s1 - s2);
+          return Math.exp(Math.log(v1) + t * (Math.log(v2) - Math.log(v1)));
+        }
+      }
+      return last[1];
+    }
+
+    window.selectCalcMode = (mode) => {
+      activeCalcMode = mode;
+      document.querySelectorAll("[data-calc]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.calc === mode);
+      });
+
+      const isLgs = mode === "LGS";
+      document.getElementById("calc-rule-pill").textContent = isLgs
+        ? "LGS: 3 Yanlış 1 Doğruyu Götürür"
+        : "YKS: 4 Yanlış 1 Doğruyu Götürür";
+      document.getElementById("obp-row").style.display = isLgs ? "none" : "flex";
+      document.getElementById("calc-summary-pill").textContent = mode;
+
+      const fields = CALC_SCHEMA[mode] || [];
+      document.getElementById("calc-inputs-area").innerHTML = `
+        <table class="calc-table">
+          <thead>
+            <tr>
+              <th>Ders / Test</th>
+              <th>Soru</th>
+              <th>Doğru</th>
+              <th>Yanlış</th>
+              <th>Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${fields.map((f) => `
+              <tr>
+                <td><strong>${f.name}</strong></td>
+                <td>${f.max}</td>
+                <td><input type="number" class="num-input" id="d_${f.id}" min="0" max="${f.max}" value="0" oninput="recalculateScores()" /></td>
+                <td><input type="number" class="num-input" id="y_${f.id}" min="0" max="${f.max}" value="0" oninput="recalculateScores()" /></td>
+                <td><span class="net-badge" id="net_${f.id}">0.00</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      window.recalculateScores();
+    };
+
+    window.resetCalcInputs = () => {
+      (CALC_SCHEMA[activeCalcMode] || []).forEach((f) => {
+        const dEl = document.getElementById(`d_${f.id}`);
+        const yEl = document.getElementById(`y_${f.id}`);
+        if (dEl) dEl.value = 0;
+        if (yEl) yEl.value = 0;
+      });
+      window.recalculateScores();
+    };
+
+    window.recalculateScores = () => {
+      const fields = CALC_SCHEMA[activeCalcMode] || [];
+      const isLgs = activeCalcMode === "LGS";
+      const penaltyDiv = isLgs ? 3 : 4;
+      const nets = {};
+      let totalNet = 0;
+
+      fields.forEach((f) => {
+        const dEl = document.getElementById(`d_${f.id}`);
+        const yEl = document.getElementById(`y_${f.id}`);
+        const d = Math.max(0, Math.min(f.max, Number(dEl?.value || 0)));
+        const y = Math.max(0, Math.min(f.max - d, Number(yEl?.value || 0)));
+        if (dEl && Number(dEl.value) !== d) dEl.value = d;
+        if (yEl && Number(yEl.value) !== y) yEl.value = y;
+
+        const net = d - y / penaltyDiv;
+        nets[f.id] = net;
+        totalNet += net;
+        const badge = document.getElementById(`net_${f.id}`);
+        if (badge) badge.textContent = net.toFixed(2);
+      });
+
+      const diploma = Math.max(50, Math.min(100, Number(document.getElementById("calc-diploma")?.value || 85)));
+      const placedPrev = Boolean(document.getElementById("calc-placed-prev")?.checked);
+      const obpAdd = isLgs ? 0 : diploma * 5 * (placedPrev ? 0.06 : 0.12);
+
+      document.getElementById("calc-results-area").innerHTML = `
+        <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
+          <div class="stat-box">
+            <div class="stat-num">${totalNet.toFixed(2)}</div>
+            <div class="stat-lbl">Toplam Net</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">${isLgs ? "OBP Yok" : "+" + obpAdd.toFixed(2)}</div>
+            <div class="stat-lbl">${isLgs ? "Merkezi Sınav Puanı" : "OBP Katkısı"}</div>
+          </div>
+        </div>
+        ${[2024, 2025, 2026].map((yr) => {
+          const model = COEFFS_3Y[activeCalcMode][yr];
+          let weighted = model.base;
+          Object.entries(model.w).forEach(([k, coeff]) => {
+            weighted += (nets[k] || 0) * coeff;
+          });
+
+          if (isLgs) {
+            const lgsScore = Math.max(100, Math.min(500, weighted));
+            const pct = interpolateLogMetric(lgsScore, RANK_ANCHORS.LGS[yr]);
+            const estRank = Math.max(1, Math.round((pct / 100) * 1020000));
+            return `
+              <div class="year-card">
+                <div class="year-card-head">
+                  <span class="year-title">${yr} LGS Verisine Göre</span>
+                  <span class="pill green">MEB Katsayı</span>
+                </div>
+                <div class="year-metrics">
+                  <div class="metric-box">
+                    <div class="helper-note">LGS Puanı (MSP)</div>
+                    <div class="metric-val">${lgsScore.toFixed(3)}</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="helper-note">Yüzdelik Dilim / Sıra</div>
+                    <div class="metric-val">%${pct.toFixed(2)} <span style="font-size:12px; color:var(--muted);">(~${estRank.toLocaleString("tr-TR")})</span></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          const rawScore = Math.max(100, Math.min(500, weighted));
+          const placeScore = Math.max(100, Math.min(560, rawScore + obpAdd));
+          const estRank = Math.max(1, Math.round(interpolateLogMetric(placeScore, RANK_ANCHORS[activeCalcMode][yr])));
+
+          return `
+            <div class="year-card">
+              <div class="year-card-head">
+                <span class="year-title">${yr} YKS Verisine Göre</span>
+                <span class="pill">Ham: ${rawScore.toFixed(3)}</span>
+              </div>
+              <div class="year-metrics">
+                <div class="metric-box">
+                  <div class="helper-note">Yerleştirme Puanı</div>
+                  <div class="metric-val">${placeScore.toFixed(3)}</div>
+                </div>
+                <div class="metric-box">
+                  <div class="helper-note">Tahmini Sıralama</div>
+                  <div class="metric-val">${estRank.toLocaleString("tr-TR")}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    };
+
+    function getDayOfYear(date = new Date()) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000);
+      return Math.floor(diff / 86400000);
+    }
+
+    function formatTitle(filename, index) {
+      const base = decodeURIComponent(filename.replace(/\.pdf$/i, ""));
+      const cleaned = base.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+      const match = cleaned.match(/^(\d{1,3})\s*(.*)$/);
+      const num = match ? match[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
+      return { num, title: cleaned };
+    }
+
+    function renderQuestion(questions) {
+      const container = document.getElementById("question-container");
+      const badge = document.getElementById("day-badge");
+
+      const examPool = (questions || []).filter((q) => {
+        const label = `${q.exam || ""} ${q.tag || ""}`.toLocaleUpperCase("tr");
+        return label.includes("LGS") || label.includes("YKS");
+      });
+
+      if (!examPool.length) {
+        container.innerHTML = `<p class="status">LGS / YKS soru havuzu henüz eklenmemiş.</p>`;
+        return;
+      }
+
+      const q = examPool[getDayOfYear() % examPool.length];
+      const todayLabel = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+      badge.textContent = `${todayLabel} • ${q.tag || q.topic || q.exam || "LGS & YKS"}`;
+
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = `
+        <p class="question-text">${q.question}</p>
+        <div class="options-grid">
+          ${q.options.map((opt, i) => `
+            <button type="button" class="opt-btn" data-opt-index="${i}">
+              <strong>${letters[i] || i + 1})</strong> ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div class="solution-box" id="q-solution">
+          <strong>Çözüm Notu:</strong> ${q.explanation || ""}
+        </div>
+      `;
+
+      container.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = Number(btn.dataset.optIndex);
+          container.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+          if (chosen === q.answerIndex) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+            container.querySelector(`.opt-btn[data-opt-index="${q.answerIndex}"]`)?.classList.add("correct");
+          }
+          document.getElementById("q-solution").classList.add("open");
+        });
+      });
+    }
+
+    function getLocalPosts() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function setLocalPosts(posts) {
+      localStorage.setItem(LOCAL_POSTS_KEY, JSON.stringify(posts));
+    }
+
+    function getDeletedRemoteKeys() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(DELETED_REMOTE_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function setDeletedRemoteKeys(keys) {
+      localStorage.setItem(DELETED_REMOTE_KEY, JSON.stringify(keys));
+    }
+
+    function getEditedRemoteMap() {
+      try {
+        return JSON.parse(localStorage.getItem(EDITED_REMOTE_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function setEditedRemoteMap(map) {
+      localStorage.setItem(EDITED_REMOTE_KEY, JSON.stringify(map));
+    }
+
+    function getRemoteKey(post, idx) {
+      return `remote_${idx}_${post.title || ""}_${post.date || ""}`;
+    }
+
+    function getCombinedPosts(remotePosts = []) {
+      const deleted = new Set(getDeletedRemoteKeys());
+      const editedMap = getEditedRemoteMap();
+
+      const localTagged = getLocalPosts().map((p, idx) => ({
+        ...p,
+        _storeType: "local",
+        _storeKey: p._id || `local_${idx}`
+      }));
+
+      const remoteTagged = (Array.isArray(remotePosts) ? remotePosts : [])
+        .map((p, idx) => {
+          const rKey = getRemoteKey(p, idx);
+          if (deleted.has(rKey)) return null;
+          return {
+            ...p,
+            ...(editedMap[rKey] || {}),
+            _storeType: "remote",
+            _storeKey: rKey
+          };
+        })
+        .filter(Boolean);
+
+      return [...localTagged, ...remoteTagged];
+    }
+
+    function getPostImages(post) {
+      if (Array.isArray(post.images) && post.images.length) return post.images;
+      if (post.image) return [post.image];
+      return [];
+    }
+
+    function renderPosts(posts) {
+      currentRenderedPosts = posts || [];
+      const listEl = document.getElementById("blog-post-list");
+
+      if (!currentRenderedPosts.length) {
+        listEl.innerHTML = `<p class="status">Henüz paylaşım eklenmemiş.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = currentRenderedPosts.map((post, i) => {
+        const imgs = getPostImages(post);
+        return `
+          <article class="post-card">
+            <div class="post-top">
+              <span class="post-date">${post.date || ""}</span>
+              <div class="admin-post-actions">
+                <button type="button" class="secondary-btn" onclick="startEditPost(${i})">Düzenle</button>
+                <button type="button" class="danger-btn" onclick="deletePostByIndex(${i})">Sil</button>
+              </div>
+            </div>
+            <h3 class="post-title">${post.title || ""}</h3>
+            <p class="post-body">${post.body || ""}</p>
+            ${imgs.length ? `
+              <div class="post-gallery">
+                ${imgs.map((src) => `<img class="post-img" src="${src}" alt="${post.title || "Paylaşım görseli"}" onerror="this.style.display='none'" />`).join("")}
+              </div>
+            ` : ""}
+            ${post.linkedinUrl ? `<div><a class="post-link" href="${post.linkedinUrl}" target="_blank" rel="noopener">Bağlantıyı aç →</a></div>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function refreshPostsView() {
+      renderPosts(getCombinedPosts(window.__feedConfig?.posts || FALLBACK_FEED.posts));
+    }
+
+    window.previewPostPhotos = (input) => {
+      const grid = document.getElementById("post-photo-preview-grid");
+      grid.innerHTML = "";
+      currentPhotoDataUrls = [];
+      Array.from(input.files || []).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = String(ev.target?.result || "");
+          currentPhotoDataUrls.push(dataUrl);
+          const img = document.createElement("img");
+          img.className = "preview-thumb";
+          img.src = dataUrl;
+          img.alt = "Yüklenen fotoğraf önizlemesi";
+          grid.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+
+    window.startEditPost = (index) => {
+      if (!isAdminUser(currentUser)) return;
+      const target = currentRenderedPosts[index];
+      if (!target) return;
+
+      editingPostKey = { type: target._storeType, key: target._storeKey, existingImages: getPostImages(target) };
+      document.getElementById("composer-heading").textContent = "Paylaşımı Düzenle (Yalnızca Yönetici)";
+      document.getElementById("post-title").value = target.title || "";
+      document.getElementById("post-body").value = target.body || "";
+      document.getElementById("post-url").value = target.linkedinUrl || "";
+      document.getElementById("post-submit-btn").textContent = "Değişiklikleri Kaydet";
+      document.getElementById("cancel-edit-btn").style.display = "inline-flex";
+      currentPhotoDataUrls = [];
+      document.getElementById("post-photo-preview-grid").innerHTML = "";
+      document.getElementById("post-title").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.cancelPostEdit = () => {
+      editingPostKey = null;
+      document.getElementById("composer-heading").textContent = "Post Yükleme Alanı (Yalnızca Yönetici)";
+      document.getElementById("post-title").value = "";
+      document.getElementById("post-body").value = "";
+      document.getElementById("post-url").value = "";
+      document.getElementById("post-photo-file").value = "";
+      document.getElementById("post-photo-preview-grid").innerHTML = "";
+      document.getElementById("post-submit-btn").textContent = "Akışta Yayınla";
+      document.getElementById("cancel-edit-btn").style.display = "none";
+      currentPhotoDataUrls = [];
+    };
+
+    window.deletePostByIndex = (index) => {
+      if (!isAdminUser(currentUser)) return;
+      const target = currentRenderedPosts[index];
+      if (!target) return;
+
+      if (target._storeType === "local") {
+        setLocalPosts(getLocalPosts().filter((p, idx) => (p._id || `local_${idx}`) !== target._storeKey));
+      } else {
+        const deleted = new Set(getDeletedRemoteKeys());
+        deleted.add(target._storeKey);
+        setDeletedRemoteKeys(Array.from(deleted));
+      }
+
+      if (editingPostKey && editingPostKey.key === target._storeKey) {
+        window.cancelPostEdit();
+      }
+      refreshPostsView();
+    };
+
+    window.savePostForm = (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+
+      const title = document.getElementById("post-title").value.trim();
+      const body = document.getElementById("post-body").value.trim();
+      const linkedinUrl = document.getElementById("post-url").value.trim();
+
+      if (editingPostKey) {
+        const nextImages = currentPhotoDataUrls.length ? [...currentPhotoDataUrls] : editingPostKey.existingImages;
+        try {
+          if (editingPostKey.type === "local") {
+            setLocalPosts(
+              getLocalPosts().map((p, idx) =>
+                (p._id || `local_${idx}`) === editingPostKey.key
+                  ? { ...p, title, body, linkedinUrl, images: nextImages }
+                  : p
+              )
+            );
+          } else {
+            const map = getEditedRemoteMap();
+            map[editingPostKey.key] = { title, body, linkedinUrl, images: nextImages };
+            setEditedRemoteMap(map);
+          }
+        } catch (_) {
+          alert("Fotoğraf boyutları tarayıcı hafızası sınırını aştı.");
+          return;
+        }
+        window.cancelPostEdit();
+        refreshPostsView();
+        return;
+      }
+
+      const newPost = {
+        _id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }),
+        title,
+        body,
+        images: [...currentPhotoDataUrls],
+        linkedinUrl
+      };
+
+      try {
+        setLocalPosts([newPost, ...getLocalPosts()]);
+      } catch (_) {
+        alert("Fotoğraf boyutları tarayıcı hafızası sınırını aştı; daha az veya daha küçük görsel seç.");
+        return;
+      }
+
+      window.cancelPostEdit();
+      refreshPostsView();
+    };
+
+    window.clearLocalPosts = () => {
+      if (!isAdminUser(currentUser)) return;
+      localStorage.removeItem(LOCAL_POSTS_KEY);
+      localStorage.removeItem(DELETED_REMOTE_KEY);
+      localStorage.removeItem(EDITED_REMOTE_KEY);
+      window.cancelPostEdit();
+      refreshPostsView();
+    };
+
+    window.toggleJsonExport = () => {
+      if (!isAdminUser(currentUser)) return;
+      const box = document.getElementById("json-export-box");
+      const out = document.getElementById("json-export-output");
+      const mergedPosts = getCombinedPosts(window.__feedConfig?.posts || FALLBACK_FEED.posts).map(
+        ({ _storeType, _storeKey, _id, ...rest }) => rest
+      );
+
+      out.value = JSON.stringify(
+        {
+          questions: window.__feedConfig?.questions || FALLBACK_FEED.questions,
+          posts: mergedPosts
+        },
+        null,
+        2
+      );
+      box.classList.toggle("open");
+    };
+
+    window.copyExportedJson = () => {
+      const out = document.getElementById("json-export-output");
+      out.select();
+      navigator.clipboard?.writeText(out.value);
+    };
+
+    async function loadFolder(column) {
+      const folder = column.dataset.folder.replace(/^\/+|\/+$/g, "");
+      const listEl = column.querySelector(".item-list");
+      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(folder)}?ref=${BRANCH}`;
+
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const files = await res.json();
+
+        const pdfs = (Array.isArray(files) ? files : [])
+          .filter((item) => item.type === "file" && /\.pdf$/i.test(item.name))
+          .sort((a, b) => a.name.localeCompare(b.name, "tr", { numeric: true }));
+
+        if (!pdfs.length) {
+          listEl.innerHTML = `<p class="status">Bu klasörde henüz PDF bulunmuyor.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = pdfs
+          .map((file, idx) => {
+            const { num, title } = formatTitle(file.name, idx);
+            const href = `${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
+            return `
+              <div class="item">
+                <div class="item-left">
+                  <span class="num">${num}</span>
+                  <span class="item-title">${title}</span>
+                </div>
+                <a class="pdf-btn" href="${href}" target="_blank" rel="noopener">PDF Aç →</a>
+              </div>
+            `;
+          })
+          .join("");
+      } catch (_) {
+        listEl.innerHTML = `<p class="status">Klasör çekilemedi (${folder}).</p>`;
+      }
+    }
+
+    window.filterList = (input) => {
+      const q = input.value.toLocaleLowerCase("tr").trim();
+      input.nextElementSibling.querySelectorAll(".item").forEach((item) => {
+        const text = item.querySelector(".item-title").textContent.toLocaleLowerCase("tr");
+        item.style.display = text.includes(q) ? "" : "none";
+      });
+    };
+
+    window.sendQuestionMail = (e) => {
+      e.preventDefault();
+      const level = document.getElementById("q-level").value;
+      const topic = document.getElementById("q-topic").value.trim();
+      const detail = document.getElementById("q-detail").value.trim();
+      const subject = encodeURIComponent(`[Soru Hattı - ${level}] ${topic}`);
+      const body = encodeURIComponent(`Seviye: ${level}\nKonu: ${topic}\n\nSoru / Takıldığım Yer:\n${detail}`);
+      window.location.href = `mailto:erenunlu.matgeo@gmail.com?subject=${subject}&body=${body}`;
+    };
+
+    async function initFeed() {
+      let config = FALLBACK_FEED;
+      try {
+        const res = await fetch(`${FEED_URL}?v=${Date.now()}`);
+        if (res.ok) {
+          const json = await res.json();
+          config = {
+            questions: json.questions?.length ? json.questions : FALLBACK_FEED.questions,
+            posts: Array.isArray(json.posts) ? json.posts : FALLBACK_FEED.posts
+          };
+        }
+      } catch (_) {}
+
+      window.__feedConfig = config;
+      renderQuestion(config.questions);
+      refreshPostsView();
+      applySessionState();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      applySessionState();
+    });
+
+    initFeed();
+    document.querySelectorAll(".column").forEach(loadFolder);
+  </script>
+</body>
+</html>
