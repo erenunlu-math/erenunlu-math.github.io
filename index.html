@@ -1135,6 +1135,195 @@
         font-size: 22px;
       }
     }
+    .academic-wrap,
+    .tracker-wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .research-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .research-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--mavi);
+    }
+
+    .theorem-box {
+      border-left: 4px solid var(--mor);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .theorem-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--mor);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mavi), var(--yesil));
+      transition: width 0.25s ease;
+    }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topic-status-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .admin-only-box {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #94a3b8;
+    }
+
+    body.is-admin .admin-only-box {
+      display: block;
+    }
+
+    .site-footer {
+      max-width: 1480px;
+      margin: 12px auto 28px;
+      padding: 18px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--mavi);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --mavi-acik: rgba(56, 189, 248, 0.14);
+      --yesil-acik: rgba(16, 185, 129, 0.15);
+      --mor-acik: rgba(167, 139, 250, 0.16);
+    }
+
+    body.dark .subnav,
+    body.dark .panel,
+    body.dark .column,
+    body.dark .post-card,
+    body.dark .item,
+    body.dark .gate-card,
+    body.dark .archive-row,
+    body.dark .metric-box,
+    body.dark .topic-row,
+    body.dark .site-footer {
+      background: var(--card);
+      border-color: var(--border);
+    }
+
+    body.dark .input-field,
+    body.dark .textarea-field,
+    body.dark .select-field,
+    body.dark .search-box,
+    body.dark .opt-btn,
+    body.dark .quiz-q-card,
+    body.dark .year-card,
+    body.dark .stat-box,
+    body.dark .research-card,
+    body.dark .theorem-box,
+    body.dark .topic-status-select,
+    body.dark .num-input {
+      background: #0f172a;
+      color: var(--text);
+      border-color: #334155;
+    }
+
+    body.dark .post-body {
+      color: #cbd5e1;
+    }
+
+    body.dark .progress-track {
+      background: #1e293b;
+    }
+
+    @media (max-width: 1150px) {
+      .academic-wrap,
+      .tracker-wrap {
+        grid-template-columns: 1fr;
+        max-width: 820px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1180,6 +1369,12 @@
       </button>
       <button type="button" class="nav-tab" data-target="page-calc" onclick="switchPage('page-calc', this)">
         Net Hesaplayıcı
+      </button>
+      <button type="button" class="nav-tab" data-target="page-academic" onclick="switchPage('page-academic', this)">
+        Akademik Matematik
+      </button>
+      <button type="button" class="nav-tab" data-target="page-tracker" onclick="switchPage('page-tracker', this)">
+        Konu Takibi
       </button>
     </div>
   </nav>
@@ -1328,6 +1523,40 @@
           <button type="button" class="primary-btn" onclick="finishChallengeTest()">Testi Bitir ve Skoru Kaydet ✓</button>
         </div>
         <div class="solution-box" id="challenge-result-box"></div>
+        <div class="admin-only-box">
+          <h3 class="composer-title" style="margin-bottom: 8px;">Soru Havuzuna Hızlı Soru Ekle (Yönetici)</h3>
+          <form class="form-stack" onsubmit="addQuestionToBank(event)">
+            <div class="control-bar" style="margin-bottom: 0;">
+              <select class="select-field" id="new-q-exam" style="max-width: 140px;">
+                <option value="YKS">YKS</option>
+                <option value="LGS">LGS</option>
+              </select>
+              <select class="select-field" id="new-q-level" style="max-width: 150px;">
+                <option value="Kolay">Kolay</option>
+                <option value="Orta">Orta</option>
+                <option value="Zor">Zor</option>
+              </select>
+              <input class="input-field" id="new-q-topic" type="text" placeholder="Konu (ör. AYT Diziler)" required />
+            </div>
+            <textarea class="textarea-field" id="new-q-text" placeholder="Soru metni..." required></textarea>
+            <div class="options-grid" style="margin-bottom: 0;">
+              <input class="input-field" id="new-q-opt0" type="text" placeholder="A şıkkı" required />
+              <input class="input-field" id="new-q-opt1" type="text" placeholder="B şıkkı" required />
+              <input class="input-field" id="new-q-opt2" type="text" placeholder="C şıkkı" required />
+              <input class="input-field" id="new-q-opt3" type="text" placeholder="D şıkkı" required />
+            </div>
+            <div class="control-bar" style="margin-bottom: 0;">
+              <select class="select-field" id="new-q-ans" style="max-width: 180px;">
+                <option value="0">Doğru Şık: A</option>
+                <option value="1">Doğru Şık: B</option>
+                <option value="2">Doğru Şık: C</option>
+                <option value="3">Doğru Şık: D</option>
+              </select>
+              <input class="input-field" id="new-q-exp" type="text" placeholder="Kısa çözüm notu" required />
+            </div>
+            <button type="submit" class="primary-btn">Havuz ve JSON'a Ekle +</button>
+          </form>
+        </div>
       </main>
 
       <aside class="panel">
@@ -1410,7 +1639,123 @@
       </aside>
     </div>
   </div>
+<div id="page-academic" class="page-section">
+    <div class="academic-wrap">
+      <main class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Akademik Matematik • Araştırma &amp; İnceleme Eksenleri</h2>
+          <span class="pill purple">İleri Okuma</span>
+        </div>
+        <p class="helper-note" style="margin-bottom: 12px;">
+          Ders notlarındaki PDF arşivinden ayrı olarak; yapısal merak, tekrarlı ilişkiler ve cebirsel çerçeveler üzerine derlenen temel araştırma notları.
+        </p>
+        <div class="research-grid">
+          <article class="research-card">
+            <span class="pill">Sayılar Teorisi</span>
+            <h3>Homojen Olmayan Tekrarlı Diziler</h3>
+            <p class="helper-note">
+              Sabit terim kaymalı lineer tekrarlı dizilerde karakteristik polinom kökleri ile kanonik temsil ve tekillik/benzersizlik koşullarının incelenmesi.
+            </p>
+          </article>
+          <article class="research-card">
+            <span class="pill green">Cebirsel Yapılar</span>
+            <h3>Kuaterniyon Cebiri ve Diziler</h3>
+            <p class="helper-note">
+              Hamilton kuaterniyonları üzerinde tanımlanan skaler-vektör ayrışımı, norm özdeşlikleri ve özel tamsayı dizilerine bağlı cebirsel bağıntılar.
+            </p>
+          </article>
+          <article class="research-card">
+            <span class="pill purple">Kombinatorik</span>
+            <h3>Kafes Yolları ve Çokbiçimli Sayılar</h3>
+            <p class="helper-note">
+              Izgara yürüyüşleri, çift periyodiklik özellikleri ve üreteç fonksiyonlar üzerinden kapalı form ile asimptotik büyüme analizleri.
+            </p>
+          </article>
+        </div>
+      </main>
 
+      <aside class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Teorem &amp; Gözlem Notları</h2>
+          <span class="pill">Özlü Notlar</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title">Gözlem • Üreteç Fonksiyon ve Tekrar</div>
+          <p class="helper-note">
+            $a_n = c_1 a_{n-1} + c_2 a_{n-2} + k$ biçimindeki ilişkilerde sabit $k$ terimi, üreteç fonksiyonun paydasına $(1-x)$ çarpanı ekleyerek homojen mertebeyi bir artırır.
+          </p>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title">Gözlem • Kuaterniyon Norm Çarpımsallığı</div>
+          <p class="helper-note">
+            Gerçel kuaterniyon cebirinde $N(q_1 q_2) = N(q_1)N(q_2)$ eşitliği, çarpımın norm altında korunmasını sağlayarak modüler ve cebirsel kimliklerde sadeleştirme imkânı verir.
+          </p>
+        </div>
+        <button type="button" class="secondary-btn" onclick="handleNotesTabClick()">
+          PDF Fasikül Arşivine Git →
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <div id="page-tracker" class="page-section">
+    <div class="tracker-wrap">
+      <main class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Konu Takip &amp; Çalışma Listesi</h2>
+          <span class="pill green" id="tracker-percent-pill">%0 Tamamlandı</span>
+        </div>
+
+        <div class="control-bar">
+          <button type="button" class="exam-chip active" id="trk-chip-yks" onclick="selectTrackerExam('YKS')">YKS Konuları</button>
+          <button type="button" class="exam-chip" id="trk-chip-lgs" onclick="selectTrackerExam('LGS')">LGS Konuları</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="tracker-progress-fill"></div>
+        </div>
+
+        <div id="tracker-topics-list"></div>
+      </main>
+
+      <aside class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Çalışma Özeti</h2>
+          <span class="pill purple">Yerel Kayıt</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="trk-done-count">0</div>
+            <div class="stat-lbl">Tamamlanan</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="trk-work-count">0</div>
+            <div class="stat-lbl">Çalışılan</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="trk-total-count">0</div>
+            <div class="stat-lbl">Toplam Konu</div>
+          </div>
+        </div>
+        <p class="helper-note" style="margin-bottom: 12px;">
+          Konu durumların bu tarayıcıda otomatik saklanır. Düzenli tekrar için "Tekrar Lazım" seçili konuları önce bitirebilirsin.
+        </p>
+        <button type="button" class="secondary-btn" onclick="resetTrackerExam()">Bu Sınavın Listesini Sıfırla</button>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Eren ÜNLÜ</strong> • Matematik Notları, Challenge Salonu &amp; Net Hesaplayıcı
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/erenunlu-math" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://orcid.org/0009-0000-9857-8203" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.youtube.com/@Eren%C3%9CNL%C3%9C-MatematikGeometri" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:erenunlu.matgeo@gmail.com">E-posta</a>
+    </div>
+  </footer>
   <div id="auth-modal" class="blur-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="gate-card">
       <button type="button" class="gate-close-btn" onclick="closeAuthModal()">Kapat ✕</button>
@@ -1437,7 +1782,7 @@
       </form>
     </div>
   </div>
-  <script type="module">
+ <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -1467,6 +1812,9 @@
     const DELETED_REMOTE_KEY = "erenunlu_deleted_remote_posts_v1";
     const EDITED_REMOTE_KEY = "erenunlu_edited_remote_posts_v1";
     const SCORE_ARCHIVE_KEY = "erenunlu_challenge_archive_v1";
+    const TRACKER_KEY = "erenunlu_topic_tracker_v1";
+    const DARK_MODE_KEY = "erenunlu_dark_mode_v1";
+    const CUSTOM_BANK_KEY = "erenunlu_custom_questions_v1";
 
     const EXAM_QUESTION_BANK = {
       YKS: [
@@ -1508,6 +1856,25 @@
         { exam: "LGS", level: "Zor", topic: "Cebirsel İfadeler", question: "x + y = 10 ve x · y = 21 olduğuna göre x² + y² toplamı kaçtır?", options: ["58", "79", "100", "42"], answerIndex: 0, explanation: "(x + y)² - 2xy = 100 - 42 = 58." },
         { exam: "LGS", level: "Zor", topic: "Olasılık & Veri", question: "1'den 30'a kadar numaralandırılmış kartlardan rastgele çekilen bir kartın tam kare sayı olma olasılığı kaçtır?", options: ["1/6", "1/5", "1/10", "2/15"], answerIndex: 0, explanation: "Tam kareler {1, 4, 9, 16, 25} ⇒ 5/30 = 1/6." },
         { exam: "LGS", level: "Zor", topic: "Pisagor Bağıntısı", question: "Dik kenarları 9 cm ve 12 cm olan dik üçgenin hipotenüse ait yüksekliği kaç cm'dir?", options: ["6,4", "7,2", "7,5", "8"], answerIndex: 1, explanation: "Hipotenüs 15 cm; (9·12)/2 = (15·h)/2 ⇒ h = 7,2 cm." }
+      ]
+    };
+
+    const SYLLABUS_TOPICS = {
+      YKS: [
+        "Temel Kavramlar & Sayı Basamakları",
+        "Üslü ve Köklü İfadeler",
+        "Fonksiyonlar, Polinomlar & Logaritma",
+        "Trigonometri",
+        "Diziler & Karmaşık Sayılar",
+        "Limit, Süreklilik, Türev ve İntegral"
+      ],
+      LGS: [
+        "Çarpanlar ve Katlar (EBOB - EKOK)",
+        "Üslü İfadeler",
+        "Kareköklü İfadeler",
+        "Veri Analizi & Basit Olayların Olma Olasılığı",
+        "Cebirsel İfadeler & Özdeşlikler",
+        "Doğrusal Denklemler, Eşitsizlikler & Geometrik Şekiller"
       ]
     };
 
@@ -1651,17 +2018,142 @@
     let currentTenQuestions = [];
     let userAnswers = {};
     let activeCalcMode = "TYT";
+    let activeTrackerExam = "YKS";
 
     function isAdminUser(user) {
       return Boolean(user && user.uid === ADMIN_UID);
     }
 
-    function canManagePosts() {
-      return true;
+    function applyDarkMode(isDark) {
+      document.body.classList.toggle("dark", Boolean(isDark));
+      try {
+        localStorage.setItem(DARK_MODE_KEY, isDark ? "1" : "0");
+      } catch (_) {}
+      renderAuthPills();
     }
 
+    window.toggleDarkMode = () => {
+      applyDarkMode(!document.body.classList.contains("dark"));
+    };
+
+    function getCustomQuestions() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CUSTOM_BANK_KEY) || "{}");
+        return {
+          YKS: Array.isArray(parsed.YKS) ? parsed.YKS : [],
+          LGS: Array.isArray(parsed.LGS) ? parsed.LGS : []
+        };
+      } catch (_) {
+        return { YKS: [], LGS: [] };
+      }
+    }
+
+    function getCombinedBank(exam) {
+      const custom = getCustomQuestions()[exam] || [];
+      return [...custom, ...(EXAM_QUESTION_BANK[exam] || [])];
+    }
+
+    window.addQuestionToBank = (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+
+      const exam = document.getElementById("new-q-exam").value;
+      const level = document.getElementById("new-q-level").value;
+      const topic = document.getElementById("new-q-topic").value.trim();
+      const question = document.getElementById("new-q-text").value.trim();
+      const options = [
+        document.getElementById("new-q-opt0").value.trim(),
+        document.getElementById("new-q-opt1").value.trim(),
+        document.getElementById("new-q-opt2").value.trim(),
+        document.getElementById("new-q-opt3").value.trim()
+      ];
+      const answerIndex = Number(document.getElementById("new-q-ans").value);
+      const explanation = document.getElementById("new-q-exp").value.trim();
+
+      if (!topic || !question || options.some((o) => !o)) return;
+
+      const newQ = { exam, level, topic, question, options, answerIndex, explanation };
+      const allCustom = getCustomQuestions();
+      allCustom[exam] = [newQ, ...(allCustom[exam] || [])];
+      localStorage.setItem(CUSTOM_BANK_KEY, JSON.stringify(allCustom));
+
+      if (window.__feedConfig) {
+        window.__feedConfig.questions = [newQ, ...(window.__feedConfig.questions || [])];
+        renderQuestion(window.__feedConfig.questions);
+      }
+
+      e.target.reset();
+      if (activeChallengeExam === exam) {
+        window.startTenQuestionChallenge();
+      }
+    };
+
+    function loadTrackerState() {
+      try {
+        return JSON.parse(localStorage.getItem(TRACKER_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function renderTracker() {
+      const state = loadTrackerState();
+      const examMap = state[activeTrackerExam] || {};
+      const topics = SYLLABUS_TOPICS[activeTrackerExam] || [];
+      const listEl = document.getElementById("tracker-topics-list");
+
+      let doneCount = 0;
+      let workCount = 0;
+
+      listEl.innerHTML = topics.map((t, idx) => {
+        const status = examMap[idx] || "Başlanmadı";
+        if (status === "Tamamlandı") doneCount += 1;
+        else if (status === "Çalışılıyor" || status === "Tekrar Lazım") workCount += 1;
+
+        return `
+          <div class="topic-row">
+            <strong>${t}</strong>
+            <select class="topic-status-select" onchange="updateTopicStatus(${idx}, this.value)">
+              <option value="Başlanmadı" ${status === "Başlanmadı" ? "selected" : ""}>Başlanmadı</option>
+              <option value="Çalışılıyor" ${status === "Çalışılıyor" ? "selected" : ""}>Çalışılıyor</option>
+              <option value="Tekrar Lazım" ${status === "Tekrar Lazım" ? "selected" : ""}>Tekrar Lazım</option>
+              <option value="Tamamlandı" ${status === "Tamamlandı" ? "selected" : ""}>Tamamlandı</option>
+            </select>
+          </div>
+        `;
+      }).join("");
+
+      const pct = topics.length ? Math.round((doneCount / topics.length) * 100) : 0;
+      document.getElementById("tracker-percent-pill").textContent = `%${pct} Tamamlandı`;
+      document.getElementById("tracker-progress-fill").style.width = `${pct}%`;
+      document.getElementById("trk-done-count").textContent = String(doneCount);
+      document.getElementById("trk-work-count").textContent = String(workCount);
+      document.getElementById("trk-total-count").textContent = String(topics.length);
+    }
+
+    window.selectTrackerExam = (exam) => {
+      activeTrackerExam = exam;
+      document.getElementById("trk-chip-yks").classList.toggle("active", exam === "YKS");
+      document.getElementById("trk-chip-lgs").classList.toggle("active", exam === "LGS");
+      renderTracker();
+    };
+
+    window.updateTopicStatus = (idx, val) => {
+      const state = loadTrackerState();
+      state[activeTrackerExam] = { ...(state[activeTrackerExam] || {}), [idx]: val };
+      localStorage.setItem(TRACKER_KEY, JSON.stringify(state));
+      renderTracker();
+    };
+
+    window.resetTrackerExam = () => {
+      const state = loadTrackerState();
+      delete state[activeTrackerExam];
+      localStorage.setItem(TRACKER_KEY, JSON.stringify(state));
+      renderTracker();
+    };
+
     function compressImageFile(file, maxWidth = 960, quality = 0.72) {
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
@@ -1677,7 +2169,6 @@
           img.onerror = () => resolve(String(ev.target?.result || ""));
           img.src = String(ev.target?.result || "");
         };
-        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
@@ -1749,6 +2240,28 @@
         .join("");
     }
 
+    function renderAuthPills() {
+      const adminFlag = isAdminUser(currentUser);
+      const isDark = document.body.classList.contains("dark");
+      const themeBtn = `<button type="button" class="black-pill-btn" onclick="toggleDarkMode()">${isDark ? "Açık Mod" : "Karanlık Mod"}</button>`;
+      const pillsContainer = document.getElementById("top-auth-pills");
+
+      if (!currentUser) {
+        pillsContainer.innerHTML = `
+          ${themeBtn}
+          <button type="button" class="black-pill-btn" onclick="openAuthModal('login')">Oturum Aç</button>
+          <button type="button" class="black-pill-btn" onclick="openAuthModal('register')">Hesap Oluştur</button>
+        `;
+      } else {
+        const displayName = adminFlag ? "Yönetici" : (currentUser.displayName || currentUser.email || "Üye");
+        pillsContainer.innerHTML = `
+          ${themeBtn}
+          <span class="black-pill-btn" style="cursor: default;">${displayName}</span>
+          <button type="button" class="black-pill-btn" onclick="logoutUser()">Çıkış Yap</button>
+        `;
+      }
+    }
+
     function applySessionState() {
       const adminFlag = isAdminUser(currentUser);
       const memberFlag = Boolean(currentUser);
@@ -1757,19 +2270,11 @@
       document.body.classList.toggle("is-admin", adminFlag);
       document.body.classList.toggle("notes-locked", notesActive && !memberFlag);
 
-      const pillsContainer = document.getElementById("top-auth-pills");
-      if (!currentUser) {
-        pillsContainer.innerHTML = `
-          <button type="button" class="black-pill-btn" onclick="openAuthModal('login')">Oturum Aç</button>
-          <button type="button" class="black-pill-btn" onclick="openAuthModal('register')">Hesap Oluştur</button>
-        `;
-      } else {
-        const displayName = adminFlag ? "Yönetici" : (currentUser.displayName || currentUser.email || "Üye");
-        pillsContainer.innerHTML = `
-          <span class="black-pill-btn" style="cursor: default;">${displayName}</span>
-          <button type="button" class="black-pill-btn" onclick="logoutUser()">Çıkış Yap</button>
-        `;
+      if (!adminFlag && editingPostKey) {
+        window.cancelPostEdit();
       }
+
+      renderAuthPills();
 
       const overlay = document.getElementById("auth-modal");
       if (notesActive && !memberFlag) {
@@ -1861,6 +2366,9 @@
       if (pageId === "page-calc") {
         window.selectCalcMode(activeCalcMode);
       }
+      if (pageId === "page-tracker") {
+        renderTracker();
+      }
       window.scrollTo({ top: document.querySelector(".subnav-wrap").offsetTop - 8, behavior: "smooth" });
     };
 
@@ -1946,7 +2454,7 @@
         pdfQuestions = await extractQuestionsFromFolderPdfs(folder, activeChallengeExam);
       } catch (_) {}
 
-      const fullBank = EXAM_QUESTION_BANK[activeChallengeExam] || [];
+      const fullBank = getCombinedBank(activeChallengeExam);
       const levelFiltered = activeChallengeLevel === "Karışık"
         ? fullBank
         : fullBank.filter((q) => q.level === activeChallengeLevel);
@@ -2387,12 +2895,12 @@
     };
 
     window.startEditPost = (index) => {
-      if (!canManagePosts()) return;
+      if (!isAdminUser(currentUser)) return;
       const target = currentRenderedPosts[index];
       if (!target) return;
 
       editingPostKey = { type: target._storeType, key: target._storeKey, existingImages: getPostImages(target) };
-      document.getElementById("composer-heading").textContent = "Paylaşımı Düzenle";
+      document.getElementById("composer-heading").textContent = "Paylaşımı Düzenle (Yalnızca Yönetici)";
       document.getElementById("post-title").value = target.title || "";
       document.getElementById("post-body").value = target.body || "";
       document.getElementById("post-url").value = target.linkedinUrl || "";
@@ -2405,7 +2913,7 @@
 
     window.cancelPostEdit = () => {
       editingPostKey = null;
-      document.getElementById("composer-heading").textContent = "Post Yükleme Alanı";
+      document.getElementById("composer-heading").textContent = "Post Yükleme Alanı (Yalnızca Yönetici)";
       document.getElementById("post-title").value = "";
       document.getElementById("post-body").value = "";
       document.getElementById("post-url").value = "";
@@ -2417,7 +2925,7 @@
     };
 
     window.deletePostByIndex = (index) => {
-      if (!canManagePosts()) return;
+      if (!isAdminUser(currentUser)) return;
       const target = currentRenderedPosts[index];
       if (!target) return;
 
@@ -2437,12 +2945,11 @@
 
     window.savePostForm = (e) => {
       e.preventDefault();
-      if (!canManagePosts()) return;
+      if (!isAdminUser(currentUser)) return;
 
       const title = document.getElementById("post-title").value.trim();
       const body = document.getElementById("post-body").value.trim();
       const linkedinUrl = document.getElementById("post-url").value.trim();
-
       if (!title || !body) return;
 
       if (editingPostKey) {
@@ -2491,7 +2998,7 @@
     };
 
     window.clearLocalPosts = () => {
-      if (!canManagePosts()) return;
+      if (!isAdminUser(currentUser)) return;
       localStorage.removeItem(LOCAL_POSTS_KEY);
       localStorage.removeItem(DELETED_REMOTE_KEY);
       localStorage.removeItem(EDITED_REMOTE_KEY);
@@ -2500,16 +3007,22 @@
     };
 
     window.toggleJsonExport = () => {
-      if (!canManagePosts()) return;
+      if (!isAdminUser(currentUser)) return;
       const box = document.getElementById("json-export-box");
       const out = document.getElementById("json-export-output");
       const mergedPosts = getCombinedPosts(window.__feedConfig?.posts || FALLBACK_FEED.posts).map(
         ({ _storeType, _storeKey, _id, ...rest }) => rest
       );
+      const custom = getCustomQuestions();
+      const mergedQuestions = [
+        ...(custom.YKS || []),
+        ...(custom.LGS || []),
+        ...(window.__feedConfig?.questions || FALLBACK_FEED.questions)
+      ];
 
       out.value = JSON.stringify(
         {
-          questions: window.__feedConfig?.questions || FALLBACK_FEED.questions,
+          questions: mergedQuestions,
           posts: mergedPosts
         },
         null,
@@ -2622,11 +3135,20 @@
         }
       } catch (_) {}
 
+      const custom = getCustomQuestions();
+      config.questions = [...(custom.YKS || []), ...(custom.LGS || []), ...(config.questions || [])];
+
       window.__feedConfig = config;
       renderQuestion(config.questions);
       refreshPostsView();
       applySessionState();
     }
+
+    try {
+      if (localStorage.getItem(DARK_MODE_KEY) === "1") {
+        document.body.classList.add("dark");
+      }
+    } catch (_) {}
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
@@ -2634,6 +3156,7 @@
     });
 
     initFeed();
+    renderTracker();
     document.querySelectorAll(".column").forEach(loadFolder);
   </script>
 </body>
