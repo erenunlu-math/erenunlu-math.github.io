@@ -1374,6 +1374,20 @@
     body.dark #page-homework .hw-timer{color:#38bdf8}
     @media(max-width:900px){#page-homework .hw-editor,#page-homework .hw-question-layout{grid-template-columns:1fr}#page-homework .hw-question-layout>.hw-subpanel{order:-1}}
     @media(max-width:550px){#page-homework .hw-wrap{padding:0 12px 30px}#page-homework .hw-wrap>.panel{padding:15px}#page-homework .hw-grid{grid-template-columns:1fr}#page-homework .hw-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#page-homework .hw-head h2{font-size:19px}}
+
+    /* Otomatik PDF aktarımı ve önizleme — sadece Dijital Ödev Merkezi */
+    #page-homework .hw-auto-tools{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--mavi-acik)}
+    #page-homework .hw-auto-tools .hw-actions{align-items:end}
+    #page-homework .hw-auto-tools label{flex:1;min-width:150px}
+    #page-homework .hw-draft-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}
+    #page-homework .hw-draft-card .hw-row{border:none;border-radius:0}
+    #page-homework .hw-auto-preview{border-top:1px solid var(--border);padding:10px 14px}
+    #page-homework .hw-auto-preview summary{font-size:13px;font-weight:700;color:var(--text);cursor:pointer;padding:5px 0}
+    #page-homework .hw-auto-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+    #page-homework .hw-auto-preview-grid img{max-height:780px;width:auto;max-width:100%;object-fit:contain;display:block;background:white;border:1px solid var(--border);border-radius:9px;margin-top:6px}
+    #page-homework .hw-auto-warning{color:#b91c1c;font-weight:700;font-size:12px}
+    body.dark #page-homework .hw-auto-warning{color:#fca5a5}
+    @media(max-width:700px){#page-homework .hw-auto-preview-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -1583,10 +1597,10 @@
         <div class="hw-grid"><label>Kategori<select class="select-field" id="hw-category"><option>LGS</option><option>TYT</option><option>AYT</option><option>Ortaokul</option><option>Lise</option><option>Diğer</option></select></label><label>Şık sayısı<select class="select-field" id="hw-choice-count"><option value="4">4 şık (A–D)</option><option value="5">5 şık (A–E)</option></select></label></div>
         <label style="margin-top:12px">Ödev başlığı<input id="hw-title" class="input-field" maxlength="160" placeholder="Ödev 1: Çarpanlar ve Katlar Çalışma Kağıdı" /></label>
         <div class="hw-editor">
-          <div class="hw-subpanel"><h3>PDF Sayfası</h3><label>Çalışma kağıdı (PDF)<input type="file" id="hw-pdf-file" accept="application/pdf,.pdf" class="input-field" /></label><div class="hw-actions"><button class="secondary-btn" type="button" id="hw-pdf-prev" disabled>← Sayfa</button><span id="hw-pdf-count" class="hw-muted">PDF seçilmedi</span><button class="secondary-btn" type="button" id="hw-pdf-next" disabled>Sayfa →</button></div><div class="hw-pdf-stage" id="hw-pdf-stage" hidden><div class="hw-pdf-sheet"><canvas id="hw-pdf-canvas"></canvas><div id="hw-crop-box" hidden></div></div></div><p class="hw-muted">Soru metni, şekli ve şıklarının tamamını kapsayacak şekilde sürükleyip bırak.</p><p id="hw-pdf-msg" class="hw-msg" role="status"></p></div>
+          <div class="hw-subpanel"><h3>PDF Sayfası</h3><label>Çalışma kağıdı (PDF)<input type="file" id="hw-pdf-file" accept="application/pdf,.pdf" class="input-field" /></label><div class="hw-actions"><button class="secondary-btn" type="button" id="hw-pdf-prev" disabled>← Sayfa</button><span id="hw-pdf-count" class="hw-muted">PDF seçilmedi</span><button class="secondary-btn" type="button" id="hw-pdf-next" disabled>Sayfa →</button></div><div class="hw-auto-tools"><div class="hw-actions"><button class="primary-btn" type="button" id="hw-auto-import" disabled>Otomatik PDF Aktar</button><label>Kırpma türü<select class="select-field" id="hw-crop-kind"><option value="question">Soru görseli (manuel)</option><option value="solution">Çözüm görseli (manuel)</option></select></label></div><p class="hw-muted">PDF'deki numaralı soru ve çözüm kutularını algıla, sayfaya bölünen parçaları birleştir veya manuel kırpmaya devam et.</p><p class="hw-msg" id="hw-auto-msg" role="status"></p></div><div class="hw-pdf-stage" id="hw-pdf-stage" hidden><div class="hw-pdf-sheet"><canvas id="hw-pdf-canvas"></canvas><div id="hw-crop-box" hidden></div></div></div><p class="hw-muted">Soru metni, şekli ve şıklarının tamamını kapsayacak şekilde sürükleyip bırak.</p><p id="hw-pdf-msg" class="hw-msg" role="status"></p></div>
           <div class="hw-subpanel"><h3 id="hw-editor-title">Soru 1</h3><p id="hw-crop-empty" class="hw-muted">Önce PDF üzerinde bir soru alanı seç.</p><img id="hw-crop-preview" class="hw-image" alt="Kırpılan soru" hidden /><label>Doğru cevap<select class="select-field" id="hw-answer"></select></label><label>Çözüm metni<textarea class="textarea-field" id="hw-solution-text" maxlength="8000" placeholder="Çözümü yaz (veya aşağıdan görsel ekle)."></textarea></label><label>Çözüm görseli (isteğe bağlı)<input type="file" class="input-field" id="hw-solution-file" accept="image/png,image/jpeg,image/webp" /></label><img id="hw-solution-preview" class="hw-solution-image" alt="Çözüm önizleme" hidden /><div class="hw-actions"><button class="primary-btn" type="button" id="hw-add-question">Soruyu Kaydet</button><button class="secondary-btn" type="button" id="hw-reset-editor">Temizle</button></div><p id="hw-editor-msg" class="hw-msg" role="status"></p></div>
         </div>
-        <div class="hw-subpanel" style="margin-top:16px"><div class="hw-head" style="margin:0"><h3>Eklenen Sorular</h3><span class="pill" id="hw-draft-count">0 soru</span></div><div id="hw-draft-list" class="hw-list"></div><div class="hw-actions"><button class="primary-btn" type="button" id="hw-publish">Ödevi Yayımla</button></div><p class="hw-msg" id="hw-publish-msg" role="status"></p></div>
+        <div class="hw-subpanel" style="margin-top:16px"><div class="hw-head" style="margin:0"><h3>Eklenen Sorular</h3><div class="hw-actions"><span class="pill" id="hw-draft-count">0 soru</span><button type="button" id="hw-expand-previews" class="secondary-btn" hidden>Tüm Önizlemeleri Aç</button></div></div><div id="hw-draft-list" class="hw-list"></div><div class="hw-actions"><button class="primary-btn" type="button" id="hw-publish">Ödevi Yayımla</button></div><p class="hw-msg" id="hw-publish-msg" role="status"></p></div>
       </main>
       <main class="panel" id="hw-report-view" hidden>
         <div class="hw-head"><div><h2 id="hw-report-title"></h2><p>Öğrenci bazlı oturum sonuçları ve soru analizleri</p></div><div class="hw-actions"><button class="secondary-btn" type="button" id="hw-report-refresh">Yenile</button><button class="primary-btn" type="button" id="hw-export">Excel CSV İndir</button><button class="secondary-btn hw-back" type="button">Ödevlere Dön</button></div></div>
@@ -3266,7 +3280,7 @@
     const hwChildren = (id,sub) => collection(hwDb,"homeworkAssignments",id,sub);
     const hwQuestionDoc = (id,sub,n) => doc(hwChildren(id,sub),String(n));
     const hwState = { view:"", uid:null, epoch:0, assignment:null, attempt:null, questions:[], solutions:[], pos:0, busy:false, starting:false, timer:null, reportRows:[] };
-    const hwDraft = {questions:[], crop:"", solutionImage:"", edit:-1, pdf:null, page:1, pageBusy:false, publishing:false, drag:null, pendingId:null};
+    const hwDraft = {questions:[], crop:"", solutionImage:"", edit:-1, pdf:null, page:1, pageBusy:false, publishing:false, importing:false, drag:null, pendingId:null};
     function hwShow(view){ hwViews.forEach(id=>hw$(id).hidden=id!==view); hwState.view=view; }
     function hwMsg(id,message="",kind=""){ const el=hw$(id);el.textContent=message;el.classList.toggle("is-error",kind==="error");el.classList.toggle("is-ok",kind==="ok"); }
     function hwError(err){ console.error("Dijital Ödev Merkezi:",err);if(err?.code==="permission-denied")return "Erişim reddedildi. Firebase Firestore kurallarını ve oturumunu kontrol et.";if(err?.code==="unavailable"||err?.code==="deadline-exceeded")return "Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.";if(err?.code==="not-found")return "Kayıt bulunamadı.";return err?.message||"İşlem tamamlanamadı. Tekrar dene."; }
@@ -3290,8 +3304,8 @@
       if(!uid){hwShow("hw-gate");return;}
       if(!hwState.view||hwState.view==="hw-gate")void hwLoadList();
     }
-    function hwGuardLeave(){ if(hwActive()||hwState.starting){alert("Ödev devam ediyor. Önce ödevini bitirip kaydetmelisin.");return false;}if(hwDraft.publishing){alert("Ödev yayımlanıyor. İşlemin bitmesini bekle.");return false;}return true; }
-    window.addEventListener("beforeunload",e=>{if(hwActive()||hwState.starting||hwDraft.publishing||hwDraft.questions.length||hwDraft.crop){e.preventDefault();e.returnValue="";}});
+    function hwGuardLeave(){ if(hwDraft.importing){alert("PDF otomatik aktarılıyor. İşlemin bitmesini bekle.");return false;}if(hwActive()||hwState.starting){alert("Ödev devam ediyor. Önce ödevini bitirip kaydetmelisin.");return false;}if(hwDraft.publishing){alert("Ödev yayımlanıyor. İşlemin bitmesini bekle.");return false;}return true; }
+    window.addEventListener("beforeunload",e=>{if(hwActive()||hwState.starting||hwDraft.publishing||hwDraft.importing||hwDraft.questions.length||hwDraft.crop){e.preventDefault();e.returnValue="";}});
     async function hwLoadList(){
       if(!currentUser){hwShow("hw-gate");return;}
       if(hwActive()){hwShow("hw-quiz-view");return;}
@@ -3353,21 +3367,34 @@
     function hwDataImage(canvas){let c=canvas;for(let k=0;k<9;k++){for(const q of [.94,.86,.76]){const data=c.toDataURL("image/jpeg",q);if(data.length<820000)return data;}const smaller=document.createElement("canvas");smaller.width=Math.max(1,Math.round(c.width*.84));smaller.height=Math.max(1,Math.round(c.height*.84));const ctx=smaller.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,smaller.width,smaller.height);ctx.drawImage(c,0,0,smaller.width,smaller.height);c=smaller;}throw Error("Görsel çok büyük. Daha dar bir alan seç.");}
     function hwImagePreview(id,data){const e=hw$(id);e.hidden=!data;if(data)e.src=data;else e.removeAttribute("src");}
     function hwSetAnswers(){const prev=hw$("hw-answer").value;hw$("hw-answer").replaceChildren(new Option("Doğru cevabı seç",""),...hwLetters(Number(hw$("hw-choice-count").value)).map(x=>new Option(x,x)));hw$("hw-answer").value=prev;}
-    function hwEditorReset(){hwDraft.crop="";hwDraft.solutionImage="";hwDraft.edit=-1;hw$("hw-crop-box").hidden=true;hwImagePreview("hw-crop-preview","");hwImagePreview("hw-solution-preview","");hw$("hw-crop-empty").hidden=false;hw$("hw-answer").value="";hw$("hw-solution-text").value="";hw$("hw-solution-file").value="";hw$("hw-editor-title").textContent=`Soru ${hwDraft.questions.length+1}`;hw$("hw-add-question").textContent="Soruyu Kaydet";hwMsg("hw-editor-msg");}
-    function hwResetDraft(full=false){hwDraft.questions=[];hwDraft.pendingId=null;hwEditorReset();hwRenderDraft();if(full){if(hwDraft.pdf)void hwDraft.pdf.destroy().catch(()=>{});hwDraft.pdf=null;hwDraft.page=1;hwDraft.drag=null;hwDraft.pageBusy=false;hwDraft.publishing=false;hw$("hw-title").value="";hw$("hw-category").value="LGS";hw$("hw-choice-count").value="4";hwSetAnswers();hw$("hw-pdf-file").value="";hw$("hw-pdf-stage").hidden=true;hw$("hw-pdf-count").textContent="PDF seçilmedi";hw$("hw-pdf-prev").disabled=true;hw$("hw-pdf-next").disabled=true;hwMsg("hw-pdf-msg");hwMsg("hw-publish-msg");}}
-    function hwRenderDraft(){hw$("hw-draft-count").textContent=`${hwDraft.questions.length} soru`;hw$("hw-choice-count").disabled=hwDraft.questions.length>0||hwDraft.publishing;const list=hw$("hw-draft-list");list.replaceChildren();for(const [i,q] of hwDraft.questions.entries()){const r=hwEl("div",undefined,"hw-row");const img=hwEl("img");img.src=q.image;img.alt=`Soru ${i+1}`;img.style.cssText="width:96px;max-height:78px;object-fit:contain;background:white;border-radius:8px";const detail=hwEl("div");detail.append(hwEl("strong",`Soru ${i+1} · ${q.answer}`),hwEl("span",q.explanation?"Çözüm metni eklendi":"Çözüm görseli eklendi","hw-muted"));const actions=hwEl("div",undefined,"hw-actions");actions.append(hwButton("Düzenle",()=>{if(hwDraft.publishing)return;hwDraft.edit=i;hwDraft.crop=q.image;hwDraft.solutionImage=q.solutionImage;hwImagePreview("hw-crop-preview",q.image);hwImagePreview("hw-solution-preview",q.solutionImage);hw$("hw-crop-empty").hidden=true;hw$("hw-editor-title").textContent=`Soru ${i+1} · Düzenle`;hw$("hw-answer").value=q.answer;hw$("hw-solution-text").value=q.explanation;hw$("hw-solution-file").value="";hw$("hw-add-question").textContent="Değişiklikleri Kaydet";hwMsg("hw-editor-msg");hw$("hw-editor-title").scrollIntoView({behavior:"smooth",block:"center"});}),hwButton("Sil",()=>{if(!hwDraft.publishing&&confirm(`Soru ${i+1} silinsin mi?`)){hwDraft.questions.splice(i,1);hwEditorReset();hwRenderDraft();}},"danger-btn"));r.append(img,detail,actions);list.append(r);}hw$("hw-publish").disabled=hwDraft.publishing||!hwDraft.questions.length;}
-    async function hwRenderPdf(){if(!hwDraft.pdf||hwDraft.pageBusy)return;const pdf=hwDraft.pdf, pageIndex=hwDraft.page,epoch=hwState.epoch;hwDraft.pageBusy=true;hw$("hw-pdf-prev").disabled=true;hw$("hw-pdf-next").disabled=true;hw$("hw-crop-box").hidden=true;hwMsg("hw-pdf-msg","Sayfa yükleniyor…");try{const page=await pdf.getPage(pageIndex);const unit=page.getViewport({scale:1});const scale=Math.min(2.8,1800/unit.width,2600/unit.height);const viewport=page.getViewport({scale});if(epoch!==hwState.epoch||pdf!==hwDraft.pdf)return;const c=hw$("hw-pdf-canvas");c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);await page.render({canvasContext:c.getContext("2d"),viewport,background:"white"}).promise;if(epoch!==hwState.epoch||pdf!==hwDraft.pdf)return;hw$("hw-pdf-stage").hidden=false;hw$("hw-pdf-count").textContent=`Sayfa ${pageIndex} / ${pdf.numPages}`;hwMsg("hw-pdf-msg");}catch(err){if(epoch===hwState.epoch)hwMsg("hw-pdf-msg",hwError(err),"error");}finally{if(pdf===hwDraft.pdf){hwDraft.pageBusy=false;hw$("hw-pdf-prev").disabled=pageIndex<=1;hw$("hw-pdf-next").disabled=pageIndex>=pdf.numPages;}}}
-    hw$("hw-pdf-file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!isAdminUser(currentUser)||!file||hwDraft.publishing||hwDraft.pageBusy)return;const epoch=hwState.epoch;hwMsg("hw-pdf-msg","PDF açılıyor…");hwDraft.pageBusy=true;try{const data=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data}).promise;if(epoch!==hwState.epoch){await pdf.destroy();return;}if(hwDraft.pdf)await hwDraft.pdf.destroy();hwDraft.pdf=pdf;hwDraft.page=1;hwDraft.pageBusy=false;await hwRenderPdf();}catch(err){hwDraft.pageBusy=false;if(epoch===hwState.epoch)hwMsg("hw-pdf-msg",hwError(err),"error");}});
+    function hwEditorReset(){hw$("hw-crop-kind").value="question";hwDraft.crop="";hwDraft.solutionImage="";hwDraft.edit=-1;hw$("hw-crop-box").hidden=true;hwImagePreview("hw-crop-preview","");hwImagePreview("hw-solution-preview","");hw$("hw-crop-empty").hidden=false;hw$("hw-answer").value="";hw$("hw-solution-text").value="";hw$("hw-solution-file").value="";hw$("hw-editor-title").textContent=`Soru ${hwDraft.questions.length+1}`;hw$("hw-add-question").textContent="Soruyu Kaydet";hwMsg("hw-editor-msg");}
+    function hwResetDraft(full=false){hwDraft.questions=[];hwDraft.pendingId=null;hwEditorReset();hwRenderDraft();if(full){if(hwDraft.pdf)void hwDraft.pdf.destroy().catch(()=>{});hwDraft.pdf=null;hwDraft.page=1;hwDraft.drag=null;hwDraft.pageBusy=false;hwDraft.publishing=false;hwDraft.importing=false;hw$("hw-auto-import").disabled=true;hw$("hw-pdf-file").disabled=false;hw$("hw-add-question").disabled=false;hw$("hw-reset-editor").disabled=false;hwMsg("hw-auto-msg");hw$("hw-title").value="";hw$("hw-category").value="LGS";hw$("hw-choice-count").value="4";hwSetAnswers();hw$("hw-pdf-file").value="";hw$("hw-pdf-stage").hidden=true;hw$("hw-pdf-count").textContent="PDF seçilmedi";hw$("hw-pdf-prev").disabled=true;hw$("hw-pdf-next").disabled=true;hwMsg("hw-pdf-msg");hwMsg("hw-publish-msg");}}
+    function hwRenderDraft(){
+      hw$("hw-draft-count").textContent=`${hwDraft.questions.length} soru`;
+      hw$("hw-choice-count").disabled=hwDraft.questions.length>0||hwDraft.publishing||hwDraft.importing;
+      const list=hw$("hw-draft-list");list.replaceChildren();hw$("hw-expand-previews").hidden=!hwDraft.questions.length;hw$("hw-expand-previews").textContent="Tüm Önizlemeleri Aç";
+      for(const [i,q] of hwDraft.questions.entries()){
+        const card=hwEl("article",undefined,"hw-draft-card"),r=hwEl("div",undefined,"hw-row");
+        const img=hwEl("img");img.src=q.image;img.alt=`Soru ${i+1}`;img.style.cssText="width:96px;max-height:78px;object-fit:contain;background:white;border-radius:8px";
+        const detail=hwEl("div");detail.append(hwEl("strong",`Soru ${i+1} · ${q.answer||"Cevap seçilmedi"}`));if(q.autoSource)detail.append(hwEl("div",q.autoSource,"hw-muted"));detail.append(hwEl("span",q.explanation||q.solutionImage?"Çözüm eklendi":"Çözüm eksik",q.explanation||q.solutionImage?"hw-muted":"hw-auto-warning"));if(!q.answer)detail.append(hwEl("div","Doğru cevabı kontrol et.","hw-auto-warning"));
+        const actions=hwEl("div",undefined,"hw-actions");const editBtn=hwButton("Düzenle",()=>{if(hwDraft.publishing||hwDraft.importing)return;hwDraft.edit=i;hwDraft.crop=q.image;hwDraft.solutionImage=q.solutionImage;hwImagePreview("hw-crop-preview",q.image);hwImagePreview("hw-solution-preview",q.solutionImage);hw$("hw-crop-empty").hidden=true;hw$("hw-editor-title").textContent=`Soru ${i+1} · Düzenle`;hw$("hw-answer").value=q.answer;hw$("hw-solution-text").value=q.explanation;hw$("hw-solution-file").value="";hw$("hw-add-question").textContent="Değişiklikleri Kaydet";hw$("hw-crop-kind").value="question";hwMsg("hw-editor-msg");hw$("hw-editor-title").scrollIntoView({behavior:"smooth",block:"center"});});
+        const delBtn=hwButton("Sil",()=>{if(!hwDraft.publishing&&!hwDraft.importing&&confirm(`Soru ${i+1} silinsin mi?`)){hwDraft.questions.splice(i,1);hwEditorReset();hwRenderDraft();}},"danger-btn");editBtn.disabled=delBtn.disabled=hwDraft.publishing||hwDraft.importing;actions.append(editBtn,delBtn);r.append(img,detail,actions);card.append(r);
+        const preview=hwEl("details",undefined,"hw-auto-preview");preview.append(hwEl("summary","Soru ve çözüm önizlemesi"));const grid=hwEl("div",undefined,"hw-auto-preview-grid");const left=hwEl("div"),right=hwEl("div");left.append(hwEl("strong","Soru"));const qi=hwEl("img");qi.loading="lazy";qi.src=q.image;qi.alt=`Soru ${i+1} önizlemesi`;left.append(qi);right.append(hwEl("strong",`Çözüm · Doğru cevap: ${q.answer||"Belirsiz"}`));if(q.explanation)right.append(hwEl("p",q.explanation,"hw-review"));if(q.solutionImage){const si=hwEl("img");si.loading="lazy";si.src=q.solutionImage;si.alt=`Soru ${i+1} çözümü`;right.append(si);}else if(!q.explanation)right.append(hwEl("p","Çözüm eklenmedi.","hw-auto-warning"));grid.append(left,right);preview.append(grid);card.append(preview);list.append(card);
+      }
+      hw$("hw-publish").disabled=hwDraft.publishing||hwDraft.importing||!hwDraft.questions.length;
+    }
+    async function hwRenderPdf(){if(!hwDraft.pdf||hwDraft.pageBusy)return;const pdf=hwDraft.pdf, pageIndex=hwDraft.page,epoch=hwState.epoch;hwDraft.pageBusy=true;hw$("hw-pdf-prev").disabled=true;hw$("hw-pdf-next").disabled=true;hw$("hw-crop-box").hidden=true;hwMsg("hw-pdf-msg","Sayfa yükleniyor…");try{const page=await pdf.getPage(pageIndex);const unit=page.getViewport({scale:1});const scale=Math.min(2.8,1800/unit.width,2600/unit.height);const viewport=page.getViewport({scale});if(epoch!==hwState.epoch||pdf!==hwDraft.pdf)return;const c=hw$("hw-pdf-canvas");c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);await page.render({canvasContext:c.getContext("2d"),viewport,background:"white"}).promise;if(epoch!==hwState.epoch||pdf!==hwDraft.pdf)return;hw$("hw-pdf-stage").hidden=false;hw$("hw-auto-import").disabled=hwDraft.importing;hw$("hw-pdf-count").textContent=`Sayfa ${pageIndex} / ${pdf.numPages}`;hwMsg("hw-pdf-msg");}catch(err){if(epoch===hwState.epoch)hwMsg("hw-pdf-msg",hwError(err),"error");}finally{if(pdf===hwDraft.pdf){hwDraft.pageBusy=false;hw$("hw-pdf-prev").disabled=pageIndex<=1;hw$("hw-pdf-next").disabled=pageIndex>=pdf.numPages;}}}
+    hw$("hw-pdf-file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!isAdminUser(currentUser)||!file||hwDraft.publishing||hwDraft.importing||hwDraft.pageBusy)return;const epoch=hwState.epoch;hw$("hw-auto-import").disabled=true;hwMsg("hw-auto-msg");hwMsg("hw-pdf-msg","PDF açılıyor…");hwDraft.pageBusy=true;try{const data=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data}).promise;if(epoch!==hwState.epoch){await pdf.destroy();return;}if(hwDraft.pdf)await hwDraft.pdf.destroy();hwDraft.pdf=pdf;hwDraft.page=1;hwDraft.pageBusy=false;await hwRenderPdf();}catch(err){hwDraft.pageBusy=false;if(epoch===hwState.epoch)hwMsg("hw-pdf-msg",hwError(err),"error");}});
     const hwCanvas=hw$("hw-pdf-canvas");
     function hwPointer(e){const r=hwCanvas.getBoundingClientRect();return {x:Math.max(0,Math.min(r.width,e.clientX-r.left)),y:Math.max(0,Math.min(r.height,e.clientY-r.top)),w:r.width,h:r.height};}
     function hwDrawCrop(p){const start=hwDraft.drag;const x=Math.min(start.x,p.x),y=Math.min(start.y,p.y),w=Math.abs(p.x-start.x),h=Math.abs(p.y-start.y);const box=hw$("hw-crop-box");box.hidden=false;Object.assign(box.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});return {x,y,w,h};}
     hwCanvas.addEventListener("pointerdown",e=>{if(hwDraft.pageBusy||hwDraft.publishing||!isAdminUser(currentUser))return;e.preventDefault();hwDraft.drag=hwPointer(e);hwCanvas.setPointerCapture(e.pointerId);hwDrawCrop(hwDraft.drag);});
     hwCanvas.addEventListener("pointermove",e=>{if(hwDraft.drag)hwDrawCrop(hwPointer(e));});
     hwCanvas.addEventListener("pointercancel",()=>{hwDraft.drag=null;hw$("hw-crop-box").hidden=true;});
-    hwCanvas.addEventListener("pointerup",e=>{if(!hwDraft.drag)return;const p=hwPointer(e),r=hwDrawCrop(p);hwDraft.drag=null;if(r.w<8||r.h<8){hw$("hw-crop-box").hidden=true;return;}try{const ratioX=hwCanvas.width/p.w,ratioY=hwCanvas.height/p.h;const c=document.createElement("canvas");c.width=Math.max(1,Math.round(r.w*ratioX));c.height=Math.max(1,Math.round(r.h*ratioY));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(hwCanvas,r.x*ratioX,r.y*ratioY,r.w*ratioX,r.h*ratioY,0,0,c.width,c.height);hwDraft.crop=hwDataImage(c);hwImagePreview("hw-crop-preview",hwDraft.crop);hw$("hw-crop-empty").hidden=true;hwMsg("hw-editor-msg","Soru alanı seçildi.","ok");}catch(err){hwMsg("hw-editor-msg",hwError(err),"error");}});
-    hw$("hw-solution-file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file||!isAdminUser(currentUser)||hwDraft.publishing)return;const epoch=hwState.epoch;try{const bit=await createImageBitmap(file);const scale=Math.min(1,1800/bit.width,2200/bit.height);const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bit.width*scale));c.height=Math.max(1,Math.round(bit.height*scale));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bit,0,0,c.width,c.height);bit.close();if(epoch!==hwState.epoch)return;hwDraft.solutionImage=hwDataImage(c);hwImagePreview("hw-solution-preview",hwDraft.solutionImage);hwMsg("hw-editor-msg","Çözüm görseli eklendi.","ok");}catch(err){hwMsg("hw-editor-msg",hwError(err),"error");}});
-    function hwSaveDraftQuestion(){if(!isAdminUser(currentUser)||hwDraft.publishing)return;const answer=hw$("hw-answer").value,explanation=hw$("hw-solution-text").value.trim();if(!hwDraft.crop||!hwLetters(Number(hw$("hw-choice-count").value)).includes(answer)||(!explanation&&!hwDraft.solutionImage)){hwMsg("hw-editor-msg","Soru alanı, doğru cevap ve en az bir çözüm (metin veya görsel) ekle.","error");return;}if(hwDraft.edit<0&&hwDraft.questions.length>=100){hwMsg("hw-editor-msg","Bir ödev en fazla 100 soru içerebilir.","error");return;}const item={image:hwDraft.crop,answer,explanation,solutionImage:hwDraft.solutionImage};if(hwDraft.edit>=0)hwDraft.questions[hwDraft.edit]=item;else hwDraft.questions.push(item);hwEditorReset();hwRenderDraft();hwMsg("hw-editor-msg","Soru kaydedildi. Sıradaki soruyu kırpabilirsin.","ok");}
-    async function hwPublish(){if(!isAdminUser(currentUser)||hwDraft.publishing)return;const title=hw$("hw-title").value.trim(),category=hw$("hw-category").value,choiceCount=Number(hw$("hw-choice-count").value),questions=hwDraft.questions.slice();if(!title||!questions.length){hwMsg("hw-publish-msg","Başlık ve en az bir soru ekle.","error");return;}if(hwDraft.crop){hwMsg("hw-publish-msg","Önce editördeki soruyu kaydet veya temizle.","error");return;}if(!confirm(`${questions.length} soruluk ödev yayımlansın mı?`))return;hwDraft.publishing=true;hw$("hw-publish").disabled=true;const uid=currentUser.uid,epoch=hwState.epoch;
+    hwCanvas.addEventListener("pointerup",e=>{if(!hwDraft.drag)return;const p=hwPointer(e),r=hwDrawCrop(p);hwDraft.drag=null;if(r.w<8||r.h<8){hw$("hw-crop-box").hidden=true;return;}try{const ratioX=hwCanvas.width/p.w,ratioY=hwCanvas.height/p.h;const c=document.createElement("canvas");c.width=Math.max(1,Math.round(r.w*ratioX));c.height=Math.max(1,Math.round(r.h*ratioY));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(hwCanvas,r.x*ratioX,r.y*ratioY,r.w*ratioX,r.h*ratioY,0,0,c.width,c.height);const data=hwDataImage(c);if(hw$("hw-crop-kind").value==="solution"){hwDraft.solutionImage=data;hwImagePreview("hw-solution-preview",data);hwMsg("hw-editor-msg","Çözüm alanı seçildi.","ok");}else{hwDraft.crop=data;hwImagePreview("hw-crop-preview",data);hw$("hw-crop-empty").hidden=true;hwMsg("hw-editor-msg","Soru alanı seçildi.","ok");}}catch(err){hwMsg("hw-editor-msg",hwError(err),"error");}});
+    hw$("hw-solution-file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file||!isAdminUser(currentUser)||hwDraft.publishing||hwDraft.importing)return;const epoch=hwState.epoch;try{const bit=await createImageBitmap(file);const scale=Math.min(1,1800/bit.width,2200/bit.height);const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bit.width*scale));c.height=Math.max(1,Math.round(bit.height*scale));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bit,0,0,c.width,c.height);bit.close();if(epoch!==hwState.epoch)return;hwDraft.solutionImage=hwDataImage(c);hwImagePreview("hw-solution-preview",hwDraft.solutionImage);hwMsg("hw-editor-msg","Çözüm görseli eklendi.","ok");}catch(err){hwMsg("hw-editor-msg",hwError(err),"error");}});
+    function hwSaveDraftQuestion(){if(!isAdminUser(currentUser)||hwDraft.publishing||hwDraft.importing)return;const answer=hw$("hw-answer").value,explanation=hw$("hw-solution-text").value.trim();if(!hwDraft.crop||!hwLetters(Number(hw$("hw-choice-count").value)).includes(answer)||(!explanation&&!hwDraft.solutionImage)){hwMsg("hw-editor-msg","Soru alanı, doğru cevap ve en az bir çözüm (metin veya görsel) ekle.","error");return;}if(hwDraft.edit<0&&hwDraft.questions.length>=100){hwMsg("hw-editor-msg","Bir ödev en fazla 100 soru içerebilir.","error");return;}const item={...(hwDraft.edit>=0?hwDraft.questions[hwDraft.edit]:{}),image:hwDraft.crop,answer,explanation,solutionImage:hwDraft.solutionImage};if(hwDraft.edit>=0)hwDraft.questions[hwDraft.edit]=item;else hwDraft.questions.push(item);hwEditorReset();hwRenderDraft();hwMsg("hw-editor-msg","Soru kaydedildi. Sıradaki soruyu kırpabilirsin.","ok");}
+    async function hwPublish(){if(!isAdminUser(currentUser)||hwDraft.publishing||hwDraft.importing)return;const title=hw$("hw-title").value.trim(),category=hw$("hw-category").value,choiceCount=Number(hw$("hw-choice-count").value),questions=hwDraft.questions.slice();if(!title||!questions.length){hwMsg("hw-publish-msg","Başlık ve en az bir soru ekle.","error");return;}if(hwDraft.crop){hwMsg("hw-publish-msg","Önce editördeki soruyu kaydet veya temizle.","error");return;}const incomplete=questions.map((q,i)=>!q.image||!hwLetters(choiceCount).includes(q.answer)||(!q.explanation&&!q.solutionImage)?i+1:null).filter(Boolean);if(incomplete.length){hwMsg("hw-publish-msg","Eksik soru/cevap/çözüm bulunan sorular: "+incomplete.join(", ")+". Önce düzenle.","error");return;}if(!confirm(`${questions.length} soruluk ödev yayımlansın mı?${questions.some(q=>q.autoImported)?" Otomatik kırpılan soru, cevap ve çözüm önizlemelerini kontrol ettiğinden emin ol.":""}`))return;hwDraft.publishing=true;hw$("hw-publish").disabled=true;const uid=currentUser.uid,epoch=hwState.epoch;
       const ref=hwDraft.pendingId?hwAssignment(hwDraft.pendingId):doc(hwRoot);hwDraft.pendingId=ref.id;
       try{
         const existing=await getDocFromServer(ref);if(existing.exists()&&existing.data().status==="published"){hwResetDraft(true);await hwLoadList();return;}
@@ -3397,6 +3424,147 @@
     hw$("hw-choice-count").onchange=hwSetAnswers;hw$("hw-add-question").onclick=hwSaveDraftQuestion;hw$("hw-reset-editor").onclick=hwEditorReset;hw$("hw-publish").onclick=hwPublish;
     hw$("hw-report-refresh").onclick=()=>{if(hwState.assignment)void hwLoadReport(hwState.assignment);};hw$("hw-export").onclick=hwExport;
     window.handleHomeworkTabClick=()=>{window.switchPage("page-homework");if(!currentUser)window.openAuthModal("login");};
+
+    // Otomatik PDF aktarımı: metin etiketleri + PDF sayfa koordinatları + görsel kırpma.
+    // PDF tamamen tarayıcıda işlenir. Soru/çözüm görselleri ancak Yayımla ile Firebase'e gider.
+    const hwAutoAccent = value => String(value||"").normalize("NFKD").replace(/\p{M}/gu,"").replace(/[˘˙¨´`]/g,"").replace(/[ıİ]/g,"i").toLowerCase().replace(/\s+/g," ").replace(/\bdo\s*gru\b/g,"dogru").replace(/\bco\s*zum\b/g,"cozum").trim();
+    function hwAutoMarkerType(value){
+      const t=hwAutoAccent(value);let m=t.match(/^cozum\s*[-–—:]?\s*soru\s*(\d{1,3})(?=\s*(?:$|[-–—:(]))/u);
+      if(m)return {kind:"solution",number:Number(m[1])};
+      m=t.match(/^soru\s*(\d{1,3})(?=\s*(?:$|[-–—:(]|(?:19|20)\d{2}\s+(?:lgs|tyt|ayt|yks)\b))/u);
+      if(m)return {kind:"question",number:Number(m[1])};
+      return null;
+    }
+    function hwAutoAnswer(value){const t=hwAutoAccent(value);const m=t.match(/(?:^|\s)(?:dogru\s*cevap|cevap|yanit)\s*[:=–—-]\s*([a-e])(?:\s*\)|\b)/u);return m?m[1].toUpperCase():"";}
+    function hwAutoLines(content,viewport){
+      const items=[];
+      for(const it of content.items){if(!it.str?.trim()||!it.transform)continue;
+        const tr=pdfjsLib.Util.transform(viewport.transform,it.transform);const h=Math.max(1,Math.hypot(tr[2],tr[3]));const w=Math.max(1,Math.abs(it.width||0)*viewport.scale);
+        items.push({text:it.str,x:tr[4],right:tr[4]+w,baseline:tr[5],top:tr[5]-h,bottom:tr[5]+h*.24,h});
+      }
+      items.sort((a,b)=>a.baseline-b.baseline||a.x-b.x);const lines=[];
+      for(const item of items){let row=lines.at(-1);if(!row||Math.abs(row.baseline-item.baseline)>Math.max(2,Math.min(row.h,item.h)*.32)){row={baseline:item.baseline,h:item.h,items:[]};lines.push(row);}row.items.push(item);row.h=Math.max(row.h,item.h);}
+      return lines.map(row=>{row.items.sort((a,b)=>a.x-b.x);const x=Math.min(...row.items.map(a=>a.x));const right=Math.max(...row.items.map(a=>a.right));const top=Math.min(...row.items.map(a=>a.top));const bottom=Math.max(...row.items.map(a=>a.bottom));const text=row.items.map(a=>a.text).join(" ").replace(/\s+/g," ").trim();return {text,x,right,top,bottom,h:row.h,baseline:row.baseline};});
+    }
+    function hwAutoPageInfo(lines,width,height,page){
+      // Tekrarlanan üst bilgi ve sayfa numarası kırpılmış sorulara karışmasın.
+      const header=lines.filter(l=>l.top<height*.15&&/eren\s*unlu|erenunlu\s*-?\s*math\s*\.\s*github\s*\.\s*io/.test(hwAutoAccent(l.text)));
+      const foot=lines.filter(l=>l.top>height*.87&&/^(?:sayfa\s*)?\d+$/i.test(hwAutoAccent(l.text)));
+      const headerBottom=header.length?Math.max(...header.map(l=>l.bottom)):null;
+      const bodyTop=headerBottom===null?height*.025:headerBottom+Math.max(5,Math.min(13,height*.006));
+      const bodyBottom=foot.length?Math.min(...foot.map(l=>l.top))-Math.max(5,height*.004):height*.975;
+      const markers=[];
+      for(const l of lines){const type=hwAutoMarkerType(l.text);if(type&&type.number>0&&l.top>height*.015&&l.bottom<bodyBottom){markers.push({...type,...l,page});}}
+      return {page,width,height,lines,markers,headerBottom,bodyTop,bodyBottom};
+    }
+    function hwAutoPlan(infos){
+      const markers=infos.flatMap(p=>p.markers).sort((a,b)=>a.page-b.page||a.top-b.top);
+      const blocks=markers.map((start,i)=>{
+        const next=markers[i+1]||null;let answer="",answerLine=null;const foundAnswers=new Set();
+        if(start.kind==="solution"){
+          // Yanıt yalnızca çözümün kendi aralığından okunur; sondaki cevap anahtarı hariç.
+          for(let p=start.page;p<=(next?.page||infos.length);p++){
+            for(const l of infos[p-1].lines){if((p===start.page&&l.top<=start.top)||(next&&p===next.page&&l.top>=next.top)||l.top>=infos[p-1].bodyBottom)continue;
+              const a=hwAutoAnswer(l.text);if(a){foundAnswers.add(a);answer=a;answerLine={...l,page:p};}
+            }
+          }
+        }
+        if(foundAnswers.size>1)answer="";const endPage=answerLine?.page??next?.page??infos.length;
+        return {start,next,answer,answerLine,endPage,fragments:[],image:"",firstPage:start.page,lastPage:endPage};
+      });
+      // Aynı numaralı soru ve çözüm, belge sırasına göre eşleşir. Numaraları bölümde
+      // yeniden başlayan PDF'lerde de sonraki çözüm bir önceki eşleşmeyi bozmaz.
+      const pending=new Map(),pairs=[],unmatched=[];
+      for(const block of blocks){const key=block.start.number;
+        if(block.start.kind==="question"){const pair={number:key,question:block,solution:null};pairs.push(pair);if(!pending.has(key))pending.set(key,[]);pending.get(key).push(pair);}
+        else {const list=pending.get(key);if(list?.length){list.shift().solution=block;}else unmatched.push(key);}
+      }
+      return {pairs,unmatched,blocks};
+    }
+    function hwAutoIsInk(data,i){return data[i+3]>100&&(data[i]<232||data[i+1]<232||data[i+2]<232);}
+    function hwAutoIsColor(data,i,kind){const r=data[i],g=data[i+1],b=data[i+2];return data[i+3]>150&&(kind==="solution"?g>r+24&&g>b+9:b>r+26&&b>g+7);}
+    function hwAutoMarkerTop(marker,info,pixels){
+      // Başlıktaki mavi/yeşil tabın ilk boyalı satırını yakalamaya çalış.
+      // Renk değişse bile koordinat tabanlı güvenli geri dönüş kullanılır.
+      const {width:w,height:h}=info;const margin=Math.max(5,marker.h*.75);const from=Math.max(0,Math.floor(marker.top-marker.h*1.55)),to=Math.min(h-1,Math.ceil(marker.top+marker.h*.22));
+      const left=Math.max(0,Math.floor(marker.x-marker.h*1.4)),right=Math.min(w-1,Math.ceil(marker.right+marker.h*1.4));
+      const needed=Math.max(12,Math.round(Math.min(w*.08,(right-left)*.3)));
+      for(let y=from;y<=to;y++){let run=0,longest=0;for(let x=left;x<=right;x++){if(hwAutoIsColor(pixels,(y*w+x)*4,marker.kind)){run++;if(run>longest)longest=run;}else run=0;}if(longest>=needed)return Math.max(0,y-3);}
+      return Math.max(0,Math.floor(marker.top-margin));
+    }
+    function hwAutoTopAfterHeader(info,pixels){
+      let top=Math.max(0,Math.floor(info.bodyTop));if(info.headerBottom===null)return top;
+      const w=info.width,h=info.height;const regionEnd=Math.min(Math.floor(info.headerBottom+h*.022),Math.floor(info.markers[0]?.top||h*.2),h-1);const first=Math.max(0,Math.floor(info.headerBottom));
+      // Yalnız başlığın hemen altındaki uzun, ince renkli çizgiyi kaldır.
+      let last=-1,firstLine=-1;for(let y=first;y<=regionEnd;y++){let count=0;for(let x=Math.floor(w*.04);x<w*.96;x++){const px=(y*w+x)*4;const r=pixels[px],g=pixels[px+1],b=pixels[px+2];if(hwAutoIsColor(pixels,px,"question")||(b>r+20&&g>r+12))count++;}if(count>w*.5){if(firstLine<0)firstLine=y;last=y;}}
+      if(last>=0&&last-firstLine<Math.max(7,h*.007))top=Math.max(top,last+4);return top;
+    }
+    function hwAutoCrop(canvas,pixels,top,bottom){
+      const w=canvas.width,h=canvas.height;top=Math.max(0,Math.floor(top));bottom=Math.min(h,Math.ceil(bottom));if(bottom-top<9)return null;
+      const xmin=Math.floor(w*.015),xmax=Math.ceil(w*.985);let l=w,r=-1,t=h,b=-1;
+      for(let y=top;y<bottom;y++){let rowLeft=w,rowRight=-1,count=0;for(let x=xmin;x<xmax;x++){if(hwAutoIsInk(pixels,(y*w+x)*4)){count++;if(x<rowLeft)rowLeft=x;rowRight=x;}}if(count>=2){t=Math.min(t,y);b=y;l=Math.min(l,rowLeft);r=Math.max(r,rowRight);}}
+      if(r<l||b-t<7)return null;const pad=Math.max(4,Math.round(w*.004));l=Math.max(0,l-pad);r=Math.min(w-1,r+pad);t=Math.max(top,t-pad);b=Math.min(bottom-1,b+pad);
+      const c=document.createElement("canvas");c.width=r-l+1;c.height=b-t+1;const ctx=c.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(canvas,l,t,c.width,c.height,0,0,c.width,c.height);return {canvas:c,x:l,sourceWidth:w};
+    }
+    function hwAutoJoin(fragments){
+      if(!fragments.length)return "";
+      let out=fragments[0].canvas;
+      if(fragments.length>1){
+        const sameWidth=fragments.every(p=>Math.abs(p.sourceWidth-fragments[0].sourceWidth)<5);const minX=sameWidth?Math.min(...fragments.map(p=>p.x)):0;const maxX=sameWidth?Math.max(...fragments.map(p=>p.x+p.canvas.width)):Math.max(...fragments.map(p=>p.canvas.width));
+        const gap=8,totalHeight=fragments.reduce((s,p)=>s+p.canvas.height,0)+(fragments.length-1)*gap;
+        // Canvas boyut limitlerini ve Firestore belge üst sınırını aşma.
+        const scale=Math.min(1,3400/totalHeight,1800/Math.max(1,maxX-minX));out=document.createElement("canvas");out.width=Math.max(1,Math.round((maxX-minX)*scale));out.height=Math.max(1,Math.round(totalHeight*scale));const ctx=out.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,out.width,out.height);let y=0;for(const p of fragments){let dx=sameWidth?p.x-minX:(maxX-p.canvas.width)/2;ctx.drawImage(p.canvas,Math.round(dx*scale),Math.round(y*scale),Math.max(1,Math.round(p.canvas.width*scale)),Math.max(1,Math.round(p.canvas.height*scale)));y+=p.canvas.height+gap;}
+      }
+      try{return hwDataImage(out);}finally{for(const p of fragments){p.canvas.width=1;p.canvas.height=1;}out.width=1;out.height=1;fragments.length=0;}
+    }
+    async function hwAutoExtract(pdf,onProgress,stillValid){
+      const infos=[];for(let n=1;n<=pdf.numPages;n++){
+        if(!stillValid())throw Error("Otomatik aktarım iptal edildi.");onProgress(`PDF taranıyor: ${n}/${pdf.numPages} sayfa`);
+        const page=await pdf.getPage(n),unit=page.getViewport({scale:1}),scale=Math.min(2.8,1800/unit.width,2600/unit.height),vp=page.getViewport({scale});
+        const lines=hwAutoLines(await page.getTextContent(),vp);infos.push({...hwAutoPageInfo(lines,Math.ceil(vp.width),Math.ceil(vp.height),n),scale});
+      }
+      const plan=hwAutoPlan(infos);if(!plan.pairs.length)return {items:[],unmatched:plan.unmatched,missing:0,noMarkers:true};
+      if(plan.pairs.length>100)throw Error("100'den fazla soru bulundu. PDF'yi daha küçük bölümlere ayır veya manuel seçim yap.");
+      // Her sayfayı yalnız bir kez çiz; birden fazla sayfaya yayılan soruların parçalarını birleştir.
+      const useful=new Set(plan.pairs.flatMap(p=>[p.question,p.solution]).filter(Boolean));
+      for(let n=1;n<=pdf.numPages;n++){
+        if(!stillValid())throw Error("Otomatik aktarım iptal edildi.");
+        const info=infos[n-1],blocks=plan.blocks.filter(b=>useful.has(b)&&b.start.page<=n&&b.endPage>=n);if(!blocks.length)continue;
+        onProgress(`Sorular ve çözümler kırpılıyor: ${n}/${pdf.numPages} sayfa`);const page=await pdf.getPage(n),vp=page.getViewport({scale:info.scale});const canvas=document.createElement("canvas");canvas.width=info.width;canvas.height=info.height;const ctx=canvas.getContext("2d",{willReadFrequently:true});await page.render({canvasContext:ctx,viewport:vp,background:"white"}).promise;
+        const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;const markerY=new Map(info.markers.map(m=>[m,hwAutoMarkerTop(m,info,pixels)]));const bodyTop=hwAutoTopAfterHeader(info,pixels);
+        for(const block of blocks){
+          const top=n===block.start.page?(markerY.get(block.start)??Math.max(0,block.start.top-block.start.h*.8)):bodyTop;
+          let bottom=info.bodyBottom;if(block.next&&n===block.next.page)bottom=Math.min(bottom,(markerY.get(block.next)??block.next.top-block.next.h*.8)-1);
+          if(block.answerLine&&n===block.answerLine.page)bottom=Math.min(bottom,block.answerLine.bottom+Math.max(12,block.answerLine.h*1.65));
+          const fragment=hwAutoCrop(canvas,pixels,top,bottom);if(fragment)block.fragments.push(fragment);
+          if(n===block.endPage)block.image=hwAutoJoin(block.fragments);
+        }
+        canvas.width=1;canvas.height=1;await new Promise(resolve=>setTimeout(resolve,0));
+      }
+      const items=[];let missing=0;
+      for(const pair of plan.pairs){const q=pair.question,s=pair.solution;if(!q.image){missing++;continue;}
+        items.push({image:q.image,answer:s?.answer||"",explanation:"",solutionImage:s?.image||"",autoSource:`PDF Soru ${pair.number} · s.${q.firstPage}${q.lastPage>q.firstPage?`–${q.lastPage}`:""}${s?` / çözüm s.${s.firstPage}${s.lastPage>s.firstPage?`–${s.lastPage}`:""}`:""}`,autoNumber:pair.number,autoImported:true});
+      }
+      return {items,unmatched:plan.unmatched,missing,noMarkers:false};
+    }
+    async function hwAutoImport(){
+      if(!isAdminUser(currentUser)||!hwDraft.pdf||hwDraft.pageBusy||hwDraft.publishing||hwDraft.importing)return;
+      if(hwDraft.crop||hwDraft.solutionImage||hw$("hw-solution-text").value.trim()||hwDraft.edit>=0){hwMsg("hw-auto-msg","Önce editördeki açık soruyu kaydet veya temizle.","error");return;}
+      if(hwDraft.questions.length&&!confirm(`Mevcut ${hwDraft.questions.length} soru korunacak. PDF'de bulunan sorular sona eklensin mi?`))return;
+      const pdf=hwDraft.pdf,epoch=hwState.epoch,uid=currentUser.uid;hwDraft.importing=true;hwDraft.pageBusy=true;hw$("hw-auto-import").disabled=true;hw$("hw-pdf-file").disabled=true;hw$("hw-pdf-prev").disabled=true;hw$("hw-pdf-next").disabled=true;hw$("hw-add-question").disabled=true;hw$("hw-reset-editor").disabled=true;hw$("hw-publish").disabled=true;hw$("hw-choice-count").disabled=true;
+      const valid=()=>hwSameSession(epoch,uid)&&hwDraft.pdf===pdf&&hwDraft.importing;
+      try{const result=await hwAutoExtract(pdf,msg=>{if(valid())hwMsg("hw-auto-msg",msg);},valid);if(!valid())return;
+        if(!result.items.length){hwMsg("hw-auto-msg","Bu PDF'de 'Soru 1' biçiminde test başlığı bulunamadı veya kırpılabilir soru yok. Şıksız konu anlatımı/örnekler için manuel sistemi kullan.","error");return;}
+        if(hwDraft.questions.length+result.items.length>100){hwMsg("hw-auto-msg","Mevcut sorularla birlikte 100 soru sınırı aşılır. Daha küçük bir PDF seç.","error");return;}
+        if(!hwDraft.questions.length&&hw$("hw-choice-count").value==="4"&&result.items.some(q=>q.answer==="E")&&confirm("PDF'de E şıkkı doğru cevap olarak bulundu. Ödevi 5 şıklı yapalım mı?")){hw$("hw-choice-count").value="5";hwSetAnswers();}
+        const letters=hwLetters(Number(hw$("hw-choice-count").value));let needsReview=0;for(const q of result.items){if(!letters.includes(q.answer))q.answer="";if(!q.answer||!q.solutionImage)needsReview++;}
+        hwDraft.questions.push(...result.items);hwEditorReset();hwRenderDraft();const extra=[needsReview?`${needsReview} soruda cevap veya çözüm eksik; düzenleyerek tamamla.`:"",result.missing?`${result.missing} soru kırpılamadı; manuel ekle.`:"",result.unmatched.length?`${result.unmatched.length} çözüme eşleşen soru bulunamadı.`:""].filter(Boolean).join(" ");
+        hwMsg("hw-auto-msg",`${result.items.length} soru, ${result.items.filter(q=>q.solutionImage).length} çözüm ve ${result.items.filter(q=>q.answer).length} doğru cevap otomatik aktarıldı. ${extra||"Yayımlamadan önce ön izlemeleri kontrol et."}`,extra?"error":"ok");hw$("hw-draft-list").scrollIntoView({behavior:"smooth",block:"start"});
+      }catch(err){if(valid())hwMsg("hw-auto-msg","Otomatik aktarım tamamlanamadı: "+hwError(err)+" Manuel sistem çalışmaya devam eder.","error");}
+      finally{if(hwDraft.pdf===pdf){hwDraft.importing=false;hwDraft.pageBusy=false;hw$("hw-auto-import").disabled=false;hw$("hw-pdf-file").disabled=false;hw$("hw-add-question").disabled=false;hw$("hw-reset-editor").disabled=false;hw$("hw-pdf-prev").disabled=hwDraft.page<=1;hw$("hw-pdf-next").disabled=hwDraft.page>=pdf.numPages;hwRenderDraft();}}
+    }
+    hw$("hw-auto-import").onclick=hwAutoImport;
+    hw$("hw-expand-previews").onclick=()=>{const all=[...hw$("hw-draft-list").querySelectorAll("details.hw-auto-preview")];const open=all.some(d=>!d.open);all.forEach(d=>d.open=open);hw$("hw-expand-previews").textContent=open?"Tüm Önizlemeleri Kapat":"Tüm Önizlemeleri Aç";};
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
