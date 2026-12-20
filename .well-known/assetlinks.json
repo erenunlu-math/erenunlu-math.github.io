@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.erenunlu_math.twa",
+        "sha256_cert_fingerprints": ["84:23:C6:6F:51:5C:4D:F2:2C:36:0F:AC:13:2C:7F:42:38:46:5F:4F:65:F9:24:E7:50:AA:29:57:59:47:D8:F0"]
+      }
+    }]
