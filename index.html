@@ -186,6 +186,27 @@
       justify-self: end;
     }
 
+    .mobile-download-wrap{max-width:1100px;margin:0 auto 42px;padding:0 20px;display:grid;gap:18px}
+    .mobile-download-hero{display:flex;align-items:center;gap:30px;padding:36px;background:linear-gradient(120deg,#003175,#004aad 64%,#077abb);color:#fff;border-radius:24px;box-shadow:0 14px 40px rgba(0,49,117,.17)}
+    .mobile-download-icon{width:132px;height:132px;object-fit:contain;border-radius:26px;flex-shrink:0;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+    .mobile-download-intro{min-width:0;flex:1}
+    .mobile-download-intro h2{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.04em;margin:0 0 8px;color:#fff;line-height:1.15}
+    .mobile-download-intro p{font-size:15px;color:#eaf4ff;margin:0 0 22px;line-height:1.55}
+    .mobile-download-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .mobile-download-primary,.mobile-download-secondary{padding:13px 19px;border-radius:12px;font-size:14px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;line-height:1.3}
+    .mobile-download-primary{color:#003175;background:#fff;box-shadow:0 7px 16px rgba(0,0,0,.12)}
+    .mobile-download-primary:hover{background:#e9f2ff;color:#003175}
+    .mobile-download-secondary{color:#fff;border:1px solid #b9d9ff;background:rgba(255,255,255,.08)}
+    .mobile-download-secondary:hover{background:rgba(255,255,255,.16);color:#fff}
+    .mobile-download-meta{display:block;color:#dceaff;font-size:12px;margin-top:12px}
+    .mobile-download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .mobile-download-card{padding:24px;display:flex;flex-direction:column;gap:16px}
+    .mobile-platform{display:flex;align-items:center;gap:12px}.mobile-platform h3{font-size:19px;margin:0}
+    .mobile-platform-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8f2ff;color:#004aad;font-size:23px;font-weight:700}
+    .mobile-install-steps{padding-left:22px;line-height:1.65;margin:0;color:var(--text);font-size:14px;display:grid;gap:9px}
+    .mobile-install-steps a{color:var(--mavi);font-weight:700}.mobile-download-note{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);line-height:1.5}
+    @media(max-width:680px){.mobile-download-wrap{padding:0 14px}.mobile-download-hero{padding:24px;align-items:flex-start;flex-direction:column;gap:20px;border-radius:20px}.mobile-download-icon{width:86px;height:86px;border-radius:18px}.mobile-download-actions{align-items:stretch;flex-direction:column}.mobile-download-primary,.mobile-download-secondary{width:100%}.mobile-download-grid{grid-template-columns:1fr}.mobile-download-card{padding:18px}}
+
     .subnav-wrap {
       max-width: 1480px;
       margin: 0 auto 28px;
@@ -1433,15 +1454,12 @@
       <button type="button" class="nav-tab" data-target="page-homework" onclick="handleHomeworkTabClick()">
         Dijital Ödev Merkezi
       </button>
-      <button type="button" class="nav-tab" onclick="location.href='./app/'">Mobil Uygulama</button>
+      <button type="button" class="nav-tab" data-target="page-mobile" onclick="switchPage('page-mobile', this)">Mobil Uygulama</button>
       <button type="button" class="nav-tab" data-target="page-challenge" onclick="switchPage('page-challenge', this)">
         Challenge Salonu
       </button>
       <button type="button" class="nav-tab" data-target="page-calc" onclick="switchPage('page-calc', this)">
         Net Hesaplayıcı
-      </button>
-      <button type="button" class="nav-tab" data-target="page-academic" onclick="switchPage('page-academic', this)">
-        Akademik Matematik
       </button>
       <button type="button" class="nav-tab" data-target="page-tracker" onclick="switchPage('page-tracker', this)">
         Konu Takibi
@@ -1757,63 +1775,41 @@
       </aside>
     </div>
   </div>
-<div id="page-academic" class="page-section">
-    <div class="academic-wrap">
-      <main class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Akademik Matematik • Araştırma &amp; İnceleme Eksenleri</h2>
-          <span class="pill purple">İleri Okuma</span>
+  <div id="page-mobile" class="page-section">
+    <main class="mobile-download-wrap">
+      <section class="mobile-download-hero">
+        <img class="mobile-download-icon" src="./app/icon-512.png" alt="Eren Ünlü Matematik uygulama simgesi" width="132" height="132">
+        <div class="mobile-download-intro">
+          <h2>Eren Ünlü | Matematik</h2>
+          <p>Ders notların, dijital ödevlerin ve gelişim raporların artık cebinde.</p>
+          <div class="mobile-download-actions">
+            <a class="mobile-download-primary" href="./app/Eren_Unlu_Matematik.apk" download="Eren_Unlu_Matematik.apk">↓ Android uygulamasını indir</a>
+            <a class="mobile-download-secondary" href="./app/">Web uygulamasını aç →</a>
+          </div>
+          <span class="mobile-download-meta">Android APK · v1.0 · 3,1 MB · Ücretsiz</span>
         </div>
-        <p class="helper-note" style="margin-bottom: 12px;">
-          Ders notlarındaki PDF arşivinden ayrı olarak; yapısal merak, tekrarlı ilişkiler ve cebirsel çerçeveler üzerine derlenen temel araştırma notları.
-        </p>
-        <div class="research-grid">
-          <article class="research-card">
-            <span class="pill">Sayılar Teorisi</span>
-            <h3>Homojen Olmayan Tekrarlı Diziler</h3>
-            <p class="helper-note">
-              Sabit terim kaymalı lineer tekrarlı dizilerde karakteristik polinom kökleri ile kanonik temsil ve tekillik/benzersizlik koşullarının incelenmesi.
-            </p>
-          </article>
-          <article class="research-card">
-            <span class="pill green">Cebirsel Yapılar</span>
-            <h3>Kuaterniyon Cebiri ve Diziler</h3>
-            <p class="helper-note">
-              Hamilton kuaterniyonları üzerinde tanımlanan skaler-vektör ayrışımı, norm özdeşlikleri ve özel tamsayı dizilerine bağlı cebirsel bağıntılar.
-            </p>
-          </article>
-          <article class="research-card">
-            <span class="pill purple">Kombinatorik</span>
-            <h3>Kafes Yolları ve Çokbiçimli Sayılar</h3>
-            <p class="helper-note">
-              Izgara yürüyüşleri, çift periyodiklik özellikleri ve üreteç fonksiyonlar üzerinden kapalı form ile asimptotik büyüme analizleri.
-            </p>
-          </article>
-        </div>
-      </main>
-
-      <aside class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Teorem &amp; Gözlem Notları</h2>
-          <span class="pill">Özlü Notlar</span>
-        </div>
-        <div class="theorem-box">
-          <div class="theorem-title">Gözlem • Üreteç Fonksiyon ve Tekrar</div>
-          <p class="helper-note">
-            $a_n = c_1 a_{n-1} + c_2 a_{n-2} + k$ biçimindeki ilişkilerde sabit $k$ terimi, üreteç fonksiyonun paydasına $(1-x)$ çarpanı ekleyerek homojen mertebeyi bir artırır.
-          </p>
-        </div>
-        <div class="theorem-box">
-          <div class="theorem-title">Gözlem • Kuaterniyon Norm Çarpımsallığı</div>
-          <p class="helper-note">
-            Gerçel kuaterniyon cebirinde $N(q_1 q_2) = N(q_1)N(q_2)$ eşitliği, çarpımın norm altında korunmasını sağlayarak modüler ve cebirsel kimliklerde sadeleştirme imkânı verir.
-          </p>
-        </div>
-        <button type="button" class="secondary-btn" onclick="handleNotesTabClick()">
-          PDF Fasikül Arşivine Git →
-        </button>
-      </aside>
-    </div>
+      </section>
+      <div class="mobile-download-grid">
+        <section class="panel mobile-download-card">
+          <div class="mobile-platform"><span class="mobile-platform-icon" aria-hidden="true">↧</span><h3>Android</h3></div>
+          <ol class="mobile-install-steps">
+            <li>Yukarıdaki Android uygulamasını indir butonuna dokun.</li>
+            <li>İnen APK dosyasını aç. Telefonun isterse yalnızca bu yükleme kaynağına kurulum izni ver.</li>
+            <li>Uygulamayı açıp mevcut hesabınla giriş yap. Ödev bildirimlerini etkinleştir.</li>
+          </ol>
+          <p class="helper-note mobile-download-note">APK'yı yalnızca bu resmî siteden indir. Güvenlik uyarılarını dikkate al; Play Protect'i kapatma.</p>
+        </section>
+        <section class="panel mobile-download-card">
+          <div class="mobile-platform"><span class="mobile-platform-icon" aria-hidden="true">+</span><h3>iPhone ve iPad</h3></div>
+          <ol class="mobile-install-steps">
+            <li><a href="./app/">Mobil uygulamayı Safari'de aç.</a></li>
+            <li>Paylaş menüsünde <strong>Ana Ekrana Ekle</strong> seçeneğini seç.</li>
+            <li>Ana ekrandaki simgeden başlat ve hesabınla giriş yap.</li>
+          </ol>
+          <p class="helper-note mobile-download-note">Android APK dosyası iPhone'a kurulmaz. iPhone'da web uygulaması kullanılır.</p>
+        </section>
+      </div>
+    </main>
   </div>
 
   <div id="page-tracker" class="page-section">
@@ -2483,6 +2479,8 @@
         if (matchTab) matchTab.classList.add("active");
       }
       applySessionState();
+      if(pageId==="page-mobile"&&location.hash!=="#mobil")history.replaceState(null,"",location.pathname+location.search+"#mobil");
+      else if(pageId!=="page-mobile"&&location.hash==="#mobil")history.replaceState(null,"",location.pathname+location.search);
       if (pageId === "page-challenge" && !currentTenQuestions.length) {
         window.startTenQuestionChallenge();
       }
@@ -3641,6 +3639,7 @@
     });
 
     initFeed();
+    if(location.hash==="#mobil")window.switchPage("page-mobile");
     renderTracker();
     document.querySelectorAll(".column").forEach(loadFolder);
   </script>
