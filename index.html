@@ -1340,6 +1340,8 @@
     #page-homework .hw-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     #page-homework .hw-msg{min-height:20px;color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
     #page-homework .hw-msg.is-error{color:#dc2626}
+    #page-homework .hw-danger{color:#dc2626;border-color:#dc2626}
+    #page-homework .hw-archive-label{background:#e6e9ef;color:#46546a}
     #page-homework .hw-msg.is-ok{color:var(--yesil)}
     #page-homework button:disabled{opacity:.5;cursor:not-allowed;transform:none}
     #page-homework .hw-editor{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:16px;align-items:start;margin-top:16px}
@@ -1570,7 +1572,7 @@
       <main class="panel" id="hw-list-view" hidden>
         <div class="hw-head"><div><h2>Dijital Ödev Merkezi</h2><p>Sana uygun ödevi seçerek başlayabilirsin.</p></div><div class="hw-actions"><button class="secondary-btn" id="hw-refresh" type="button">Yenile</button><button class="primary-btn" id="hw-admin-open" type="button" hidden>Ödev Oluştur</button></div></div>
         <p id="hw-list-msg" class="hw-msg" role="status"></p>
-        <div id="hw-list" class="hw-list"></div>
+        <div id="hw-list" class="hw-list"></div><section id="hw-archive-section" hidden style="margin-top:20px"><div class="hw-head"><div><h3>Yayından kaldırılan ödevler</h3><p>Öğrenciler bu ödevleri göremez. Sonuçlar saklanır.</p></div></div><p id="hw-archive-msg" class="hw-msg" role="status"></p><div id="hw-archive-list" class="hw-list"></div></section>
       </main>
       <main class="panel" id="hw-profile-view" hidden>
         <div class="hw-head"><div><h2 id="hw-profile-title"></h2><p>Başlamadan önce öğrenci bilgilerini doldur.</p></div><button type="button" class="secondary-btn hw-back">Ödevlere Dön</button></div>
@@ -1605,8 +1607,8 @@
         <div class="hw-subpanel" style="margin-top:16px"><div class="hw-head" style="margin:0"><h3>Eklenen Sorular</h3><div class="hw-actions"><span class="pill" id="hw-draft-count">0 soru</span><button type="button" id="hw-expand-previews" class="secondary-btn" hidden>Tüm Önizlemeleri Aç</button></div></div><div id="hw-draft-list" class="hw-list"></div><div class="hw-actions"><button class="primary-btn" type="button" id="hw-publish">Ödevi Yayımla</button></div><p class="hw-msg" id="hw-publish-msg" role="status"></p></div>
       </main>
       <main class="panel" id="hw-report-view" hidden>
-        <div class="hw-head"><div><h2 id="hw-report-title"></h2><p>Öğrenci bazlı oturum sonuçları ve soru analizleri</p></div><div class="hw-actions"><button class="secondary-btn" type="button" id="hw-report-refresh">Yenile</button><button type="button" class="secondary-btn" id="hw-edit-deadline">Teslim Tarihini Düzenle</button><button type="button" class="secondary-btn" id="hw-send-notification">Bildirim Gönder</button><button class="primary-btn" type="button" id="hw-export">Excel CSV İndir</button><button class="secondary-btn hw-back" type="button">Ödevlere Dön</button></div></div>
-        <div id="hw-deadline-editor" class="hw-subpanel" hidden><label>Son teslim tarihi (Türkiye saati)<input type="datetime-local" id="hw-report-deadline" class="input-field"></label><p class="hw-muted">Süresiz yapmak için boş bırak.</p><div class="hw-actions"><button type="button" class="primary-btn" id="hw-deadline-save">Kaydet</button><button type="button" class="secondary-btn" id="hw-deadline-cancel">Vazgeç</button></div></div><p id="hw-report-msg" class="hw-msg" role="status"></p><div id="hw-report-stats" class="hw-stats"></div><div class="hw-table-scroll"><table class="hw-table"><thead><tr><th>Ad Soyad</th><th>Sınıf</th><th>Şube</th><th>Durum</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Süre</th><th>Detay</th></tr></thead><tbody id="hw-report-body"></tbody></table></div><div id="hw-report-detail" class="hw-subpanel" hidden style="margin-top:14px"></div>
+        <div class="hw-head"><div><h2 id="hw-report-title"></h2><p>Öğrenci bazlı oturum sonuçları ve soru analizleri</p></div><div class="hw-actions"><button class="secondary-btn" type="button" id="hw-report-refresh">Yenile</button><button type="button" class="secondary-btn" id="hw-edit-deadline">Ödevi Düzenle</button><button type="button" class="secondary-btn" id="hw-archive-action">Yayından Kaldır</button><button type="button" class="secondary-btn hw-danger" id="hw-delete-action">Ödevi Sil</button><button type="button" class="secondary-btn" id="hw-send-notification">Bildirim Gönder</button><button class="primary-btn" type="button" id="hw-export">Excel CSV İndir</button><button class="secondary-btn hw-back" type="button">Ödevlere Dön</button></div></div>
+        <div id="hw-deadline-editor" class="hw-subpanel" hidden><h3>Ödevi düzenle</h3><div class="hw-grid"><label>Ödev başlığı<input type="text" id="hw-report-edit-title" class="input-field" maxlength="160" required></label><label>Kategori<select id="hw-report-edit-category" class="select-field"><option>LGS</option><option>TYT</option><option>AYT</option><option>Ortaokul</option><option>Lise</option><option>Diğer</option></select></label></div><label style="margin-top:12px">Son teslim tarihi (Türkiye saati)<input type="datetime-local" id="hw-report-deadline" class="input-field"></label><p class="hw-muted">Süresiz yapmak için boş bırak. Soru ve cevap anahtarı, mevcut öğrenci sonuçlarını korumak için değiştirilmez.</p><div class="hw-actions"><button type="button" class="primary-btn" id="hw-deadline-save">Kaydet</button><button type="button" class="secondary-btn" id="hw-deadline-cancel">Vazgeç</button></div></div><p id="hw-report-msg" class="hw-msg" role="status"></p><div id="hw-report-stats" class="hw-stats"></div><div class="hw-table-scroll"><table class="hw-table"><thead><tr><th>Ad Soyad</th><th>Sınıf</th><th>Şube</th><th>Durum</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Süre</th><th>Detay</th></tr></thead><tbody id="hw-report-body"></tbody></table></div><div id="hw-report-detail" class="hw-subpanel" hidden style="margin-top:14px"></div>
       </main>
     </div>
   </div>
@@ -3281,7 +3283,7 @@
     const hwAttempt = (id,uid) => doc(hwDb,"homeworkAssignments",id,"attempts",uid);
     const hwChildren = (id,sub) => collection(hwDb,"homeworkAssignments",id,sub);
     const hwQuestionDoc = (id,sub,n) => doc(hwChildren(id,sub),String(n));
-    const hwState = { view:"", uid:null, epoch:0, assignment:null, attempt:null, questions:[], solutions:[], pos:0, busy:false, starting:false, timer:null, reportRows:[] };
+    const hwState = { view:"", uid:null, epoch:0, assignment:null, attempt:null, questions:[], solutions:[], pos:0, busy:false, starting:false, timer:null, reportRows:[], managing:false };
     const hwDraft = {questions:[], crop:"", solutionImage:"", edit:-1, pdf:null, page:1, pageBusy:false, publishing:false, importing:false, drag:null, pendingId:null};
     function hwShow(view){ hwViews.forEach(id=>hw$(id).hidden=id!==view); hwState.view=view; }
     function hwMsg(id,message="",kind=""){ const el=hw$(id);el.textContent=message;el.classList.toggle("is-error",kind==="error");el.classList.toggle("is-ok",kind==="ok"); }
@@ -3315,17 +3317,18 @@
     function hwSameSession(epoch,uid){ return epoch===hwState.epoch&&uid===currentUser?.uid; }
     function hwSessionChanged(){
       const uid=currentUser?.uid||null;
-      if(uid!==hwState.uid){hwState.epoch++;hwState.uid=uid;hwClearAttempt();hwResetDraft(true);hwState.view="";hwViews.forEach(id=>hw$(id).hidden=true);["hw-list","hw-report-body","hw-report-detail","hw-result-stats","hw-review-info"].forEach(id=>hw$(id).replaceChildren());["hw-question-image","hw-review-question","hw-review-solution"].forEach(id=>hw$(id).removeAttribute("src"));}
+      if(uid!==hwState.uid){hwState.epoch++;hwState.uid=uid;hwClearAttempt();hwResetDraft(true);hwState.view="";hwViews.forEach(id=>hw$(id).hidden=true);["hw-list","hw-archive-list","hw-report-body","hw-report-detail","hw-result-stats","hw-review-info"].forEach(id=>hw$(id).replaceChildren());["hw-question-image","hw-review-question","hw-review-solution"].forEach(id=>hw$(id).removeAttribute("src"));}
       if(!document.getElementById("page-homework").classList.contains("active"))return;
       if(!uid){hwShow("hw-gate");return;}
       if(!hwState.view||hwState.view==="hw-gate")void hwLoadList();
     }
-    function hwGuardLeave(){ if(hwDraft.importing){alert("PDF otomatik aktarılıyor. İşlemin bitmesini bekle.");return false;}if(hwActive()||hwState.starting){alert("Ödev devam ediyor. Önce ödevini bitirip kaydetmelisin.");return false;}if(hwDraft.publishing){alert("Ödev yayımlanıyor. İşlemin bitmesini bekle.");return false;}return true; }
+    function hwGuardLeave(){ if(hwState.managing){alert("Ödev yönetim işlemi tamamlanana kadar bekle.");return false;}if(hwDraft.importing){alert("PDF otomatik aktarılıyor. İşlemin bitmesini bekle.");return false;}if(hwActive()||hwState.starting){alert("Ödev devam ediyor. Önce ödevini bitirip kaydetmelisin.");return false;}if(hwDraft.publishing){alert("Ödev yayımlanıyor. İşlemin bitmesini bekle.");return false;}return true; }
     window.addEventListener("beforeunload",e=>{if(hwActive()||hwState.starting||hwDraft.publishing||hwDraft.importing||hwDraft.questions.length||hwDraft.crop){e.preventDefault();e.returnValue="";}});
     async function hwLoadList(){
+      if(hwState.managing)return;
       if(!currentUser){hwShow("hw-gate");return;}
       if(hwActive()){hwShow("hw-quiz-view");return;}
-      hwClearAttempt();hwShow("hw-list-view");hw$("hw-admin-open").hidden=!isAdminUser(currentUser);hw$("hw-list").replaceChildren();hwMsg("hw-list-msg","Ödevler yükleniyor…");
+      hwClearAttempt();hwShow("hw-list-view");hw$("hw-admin-open").hidden=!isAdminUser(currentUser);hw$("hw-list").replaceChildren();hw$("hw-archive-section").hidden=true;hw$("hw-archive-list").replaceChildren();hwMsg("hw-archive-msg");hwMsg("hw-list-msg","Ödevler yükleniyor…");
       const uid=currentUser.uid,epoch=++hwState.epoch;
       try{
         const snap=await getDocsFromServer(query(hwRoot,where("status","==","published")));
@@ -3334,8 +3337,43 @@
         if(!hwSameSession(epoch,uid)||hwState.view!=="hw-list-view")return;
         const unfinished=items.find(([,attempt])=>attempt?.status==="active");if(unfinished){hwMsg("hw-list-msg","Devam eden ödev açılıyor…");await hwOpenAssignment(unfinished[0]);return;}
         hwMsg("hw-list-msg",list.length?"":"Henüz yayımlanmış ödev bulunmuyor.");
-        for(const [a,attempt] of items){const row=hwEl("article",undefined,"hw-row");const left=hwEl("div");left.append(hwEl("span",a.category,"pill"),hwEl("strong",hwTitle(a)),hwEl("p",`${a.questionCount} soru · ${attempt?.status==="submitted"?"Teslim edildi":attempt?.status==="active"?"Devam ediyor":"Çözülmedi"}`,"hw-muted"));left.append(hwEl("p",hwDueLabel(a),"hw-muted"));const actions=hwEl("div",undefined,"hw-actions");const start=hwButton(attempt?.status==="submitted"?"Sonucu Gör":attempt?.status==="active"?"Devam Et":hwExpired(a)?"Süre Doldu":"Ödeve Başla",()=>hwOpenAssignment(a),"primary-btn");start.disabled=!attempt&&hwExpired(a);actions.append(start);if(isAdminUser(currentUser))actions.append(hwButton("Sonuçlar",()=>hwLoadReport(a)));row.append(left,actions);hw$("hw-list").append(row);}
+        for(const [a,attempt] of items){const row=hwEl("article",undefined,"hw-row");const left=hwEl("div");left.append(hwEl("span",a.category,"pill"),hwEl("strong",hwTitle(a)),hwEl("p",`${a.questionCount} soru · ${attempt?.status==="submitted"?"Teslim edildi":attempt?.status==="active"?"Devam ediyor":"Çözülmedi"}`,"hw-muted"));left.append(hwEl("p",hwDueLabel(a),"hw-muted"));const actions=hwEl("div",undefined,"hw-actions");const start=hwButton(attempt?.status==="submitted"?"Sonucu Gör":attempt?.status==="active"?"Devam Et":hwExpired(a)?"Süre Doldu":"Ödeve Başla",()=>hwOpenAssignment(a),"primary-btn");start.disabled=!attempt&&hwExpired(a);actions.append(start);if(isAdminUser(currentUser))actions.append(hwButton("Sonuçlar",()=>hwLoadReport(a)),hwButton("Düzenle",()=>hwLoadReport(a,true)),hwButton("Yayından Kaldır",()=>hwChangeStatus(a,"archived")),hwButton("Ödevi Sil",()=>hwDeleteAssignment(a),"secondary-btn hw-danger"));row.append(left,actions);hw$("hw-list").append(row);}
+        if(isAdminUser(currentUser))await hwLoadArchive(epoch,uid);
       }catch(err){if(hwSameSession(epoch,uid))hwMsg("hw-list-msg",hwError(err),"error");}
+    }
+    async function hwLoadArchive(epoch,uid){
+      if(!isAdminUser(currentUser)||!hwSameSession(epoch,uid))return;
+      try{
+        const snap=await getDocsFromServer(query(hwRoot,where("status","==","archived")));
+        if(!hwSameSession(epoch,uid)||hwState.view!=="hw-list-view")return;
+        const archived=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis()||0)-(a.createdAt?.toMillis()||0));
+        hw$("hw-archive-section").hidden=!archived.length;
+        for(const a of archived){const row=hwEl("article",undefined,"hw-row"),left=hwEl("div"),actions=hwEl("div",undefined,"hw-actions");left.append(hwEl("span","Yayından kaldırıldı","pill hw-archive-label"),hwEl("strong",hwTitle(a)),hwEl("p",`${a.questionCount} soru · ${hwDueLabel(a)}`,"hw-muted"));actions.append(hwButton("Sonuçlar",()=>hwLoadReport(a)),hwButton("Düzenle",()=>hwLoadReport(a,true)),hwButton("Geri Yayımla",()=>hwChangeStatus(a,"published")),hwButton("Kalıcı Sil",()=>hwDeleteAssignment(a),"secondary-btn hw-danger"));row.append(left,actions);hw$("hw-archive-list").append(row);}
+      }catch(err){if(hwSameSession(epoch,uid)){hw$("hw-archive-section").hidden=false;hwMsg("hw-archive-msg","Yayından kaldırılan ödevler yüklenemedi. "+hwError(err),"error");}}
+    }
+    function hwManagementMessage(){return hwState.view==="hw-report-view"?"hw-report-msg":"hw-list-msg";}
+    async function hwChangeStatus(a,target){
+      if(!isAdminUser(currentUser)||hwState.managing)return;
+      if(!confirm(target==="archived"?`“${a.title}” yayından kaldırılsın mı? Öğrenciler artık ödevi açamayacak; mevcut cevaplar ve sonuçlar saklanacak.`:`“${a.title}” tekrar yayımlansın mı? Bu işlem otomatik bildirim göndermeyecek.`))return;
+      const uid=currentUser.uid,epoch=hwState.epoch,whereMsg=hwManagementMessage();hwState.managing=true;hwMsg(whereMsg,"Ödev güncelleniyor…");let success=false;
+      try{const ref=hwAssignment(a.id);await runTransaction(hwDb,async tx=>{const parent=await tx.get(ref);if(!parent.exists())throw Error("Ödev bulunamadı.");const status=parent.data().status;if(status===(target==="archived"?"published":"archived"))tx.update(ref,{status:target});else if(status!==target)throw Error("Ödev durumu değişti. Listeyi yenile.");});success=true;}
+      catch(err){if(hwSameSession(epoch,uid))hwMsg(whereMsg,hwError(err),"error");}finally{hwState.managing=false;}
+      if(success&&hwSameSession(epoch,uid)){await hwLoadList();hwMsg("hw-list-msg",target==="archived"?"Ödev yayından kaldırıldı. Sonuçlar korunuyor.":"Ödev yeniden yayımlandı.","ok");}
+    }
+    async function hwDeleteAssignment(a){
+      if(!isAdminUser(currentUser)||hwState.managing)return;
+      if(!confirm(`“${a.title}” kalıcı olarak silinsin mi? Yalnızca hiçbir öğrenci oturumu olmayan ödevler silinebilir. Bu işlem geri alınamaz.`))return;
+      const uid=currentUser.uid,epoch=hwState.epoch,whereMsg=hwManagementMessage(),ref=hwAssignment(a.id);hwState.managing=true;hwMsg(whereMsg,"Öğrenci kayıtları kontrol ediliyor…");let success=false,archivedByUs=false;
+      try{
+        const before=await getDocsFromServer(hwChildren(a.id,"attempts"));if(!before.empty)throw Error("Bu ödevde öğrenci kaydı var. Sonuçları kaybetmemek için kalıcı silinemez; Sonuçlar ekranından Yayından Kaldır seçeneğini kullan.");
+        // Close access first. Student start transactions verify this parent status.
+        archivedByUs=await runTransaction(hwDb,async tx=>{const p=await tx.get(ref);if(!p.exists())throw Error("Ödev bulunamadı.");if(p.data().status==="published"){tx.update(ref,{status:"archived"});return true;}if(p.data().status!=="archived")throw Error("Ödev durumu değişti. Listeyi yenile.");return false;});
+        const [attempts,questions,solutions]=await Promise.all([getDocsFromServer(hwChildren(a.id,"attempts")),getDocsFromServer(hwChildren(a.id,"questions")),getDocsFromServer(hwChildren(a.id,"solutions"))]);
+        if(!attempts.empty)throw Error("Silme sırasında öğrenci oturumu bulundu. Kayıtları korumak için silme durduruldu.");
+        const children=[...questions.docs,...solutions.docs];if(children.length>450)throw Error("Ödev çok büyük; kalıcı silme durduruldu.");
+        await runTransaction(hwDb,async tx=>{const p=await tx.get(ref);if(!p.exists()||p.data().status!=="archived")throw Error("Ödev durumu değişti. Silme durduruldu.");for(const child of children)tx.delete(child.ref);tx.delete(ref);});success=true;
+      }catch(err){if(hwSameSession(epoch,uid))hwMsg(whereMsg,hwError(err)+(archivedByUs?" Ödev yayından kaldırılmış durumda kalabilir; listeden kontrol et.":""),"error");}finally{hwState.managing=false;}
+      if(success&&hwSameSession(epoch,uid)){await hwLoadList();hwMsg("hw-list-msg","Ödev ve soru/çözüm kayıtları kalıcı olarak silindi.","ok");}
     }
     async function hwLoadQuestions(a,sub){
       const snap=await getDocsFromServer(hwChildren(a.id,sub));const rows=snap.docs.map(d=>({n:Number(d.id),...d.data()})).sort((x,y)=>x.n-y.n);
@@ -3422,7 +3460,7 @@
       }catch(err){if(hwSameSession(epoch,uid))hwMsg("hw-publish-msg",hwError(err)+" Yayımlanmayan taslak öğrencilerden gizlidir. Aynı ödevi tekrar yayımlamayı dene.","error");}finally{hwDraft.publishing=false;hwRenderDraft();}
     }
     // Öğretmen raporu: doğru/yanlışlar değiştirilemez öğrenci cevaplarından hesaplanır.
-    async function hwLoadReport(a){if(!isAdminUser(currentUser))return;const uid=currentUser.uid,epoch=++hwState.epoch;hwState.assignment=a;hwShow("hw-report-view");hw$("hw-report-title").textContent=hwTitle(a)+" · "+hwDueLabel(a);hw$("hw-deadline-editor").hidden=true;hw$("hw-report-body").replaceChildren();hw$("hw-report-detail").hidden=true;hw$("hw-report-detail").replaceChildren();hw$("hw-report-stats").replaceChildren();hw$("hw-export").disabled=true;hwMsg("hw-report-msg","Sonuçlar yükleniyor…");
+    async function hwLoadReport(a,edit=false){if(!isAdminUser(currentUser)||hwState.managing)return;const uid=currentUser.uid,epoch=++hwState.epoch;hwState.assignment=a;hwShow("hw-report-view");hw$("hw-report-title").textContent=hwTitle(a)+" · "+hwDueLabel(a)+(a.status==="archived"?" · Yayından kaldırıldı":"");hw$("hw-deadline-editor").hidden=true;hw$("hw-archive-action").textContent=a.status==="archived"?"Geri Yayımla":"Yayından Kaldır";hw$("hw-send-notification").hidden=a.status!=="published";if(edit)hwOpenMetadataEditor(a);hw$("hw-report-body").replaceChildren();hw$("hw-report-detail").hidden=true;hw$("hw-report-detail").replaceChildren();hw$("hw-report-stats").replaceChildren();hw$("hw-export").disabled=true;hwMsg("hw-report-msg","Sonuçlar yükleniyor…");
       try{const [snap,solutions]=await Promise.all([getDocsFromServer(hwChildren(a.id,"attempts")),hwLoadQuestions(a,"solutions")]);if(!hwSameSession(epoch,uid))return;hwState.solutions=solutions;const rows=snap.docs.map(d=>{const at=d.data();return {uid:d.id,...at,g:at.status==="submitted"?hwGrade(at,solutions):null};}).sort((a,b)=>`${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`,"tr"));hwState.reportRows=rows;const submitted=rows.filter(r=>r.g);const avg=submitted.length?(submitted.reduce((sum,r)=>sum+r.g.correct,0)/submitted.length).toFixed(1):"—";hwStats("hw-report-stats",[["Başlayan",rows.length],["Teslim Eden",submitted.length],["Devam Eden",rows.length-submitted.length],["Ort. Doğru",avg]]);for(const row of rows){const tr=hwEl("tr");[`${row.firstName} ${row.lastName}`,row.grade,row.section,row.status==="submitted"?"Teslim edildi":"Devam ediyor",row.g?.correct??"—",row.g?.wrong??"—",row.g?.blank??"—",hwDuration(row)].forEach(value=>tr.append(hwEl("td",String(value))));const detail=hwEl("td");detail.append(hwButton("Görüntüle",()=>hwReportDetail(row)));tr.append(detail);hw$("hw-report-body").append(tr);}hw$("hw-export").disabled=!rows.length;hwMsg("hw-report-msg",rows.length?"":"Henüz öğrenci oturumu yok.");}catch(err){if(hwSameSession(epoch,uid))hwMsg("hw-report-msg",hwError(err),"error");}
     }
     function hwReportDetail(row){const box=hw$("hw-report-detail");box.replaceChildren(hwEl("h3",`${row.firstName} ${row.lastName} · ${row.grade} / ${row.section}`));box.hidden=false;box.append(hwEl("p",`Oturum durumu: ${row.status==="submitted"?"Teslim edildi":"Devam ediyor"} · Süre: ${hwDuration(row)}`,"hw-muted"));const wrap=hwEl("div",undefined,"hw-list");hwState.solutions.forEach((s,i)=>{const answer=row.answers[i]||"Boş";wrap.append(hwEl("div",`Soru ${i+1}: ${answer} · Doğru cevap: ${s.answer} · ${answer==="Boş"?"Boş":answer===s.answer?"Doğru":"Yanlış"}`,"hw-row"));});box.append(wrap);box.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -3440,10 +3478,20 @@
     hw$("hw-pdf-next").onclick=()=>{if(hwDraft.pdf&&hwDraft.page<hwDraft.pdf.numPages&&!hwDraft.pageBusy){hwDraft.page++;void hwRenderPdf();}};
     hw$("hw-choice-count").onchange=hwSetAnswers;hw$("hw-add-question").onclick=hwSaveDraftQuestion;hw$("hw-reset-editor").onclick=hwEditorReset;hw$("hw-publish").onclick=hwPublish;
     hw$("hw-report-refresh").onclick=()=>{if(hwState.assignment)void hwLoadReport(hwState.assignment);};
-    hw$("hw-edit-deadline").onclick=()=>{if(!isAdminUser(currentUser)||!hwState.assignment)return;hw$("hw-report-deadline").value=hwDeadlineInput(hwState.assignment);hw$("hw-deadline-editor").hidden=false;};
+    function hwOpenMetadataEditor(a){hw$("hw-report-edit-title").value=a.title||"";hw$("hw-report-edit-category").value=a.category||"Diğer";if(!hw$("hw-report-edit-category").value)hw$("hw-report-edit-category").value="Diğer";hw$("hw-report-deadline").value=hwDeadlineInput(a);hw$("hw-deadline-editor").hidden=false;}
+    hw$("hw-edit-deadline").onclick=()=>{if(!isAdminUser(currentUser)||!hwState.assignment||hwState.managing)return;hwOpenMetadataEditor(hwState.assignment);};
+    hw$("hw-archive-action").onclick=()=>{const a=hwState.assignment;if(a)void hwChangeStatus(a,a.status==="archived"?"published":"archived");};
+    hw$("hw-delete-action").onclick=()=>{if(hwState.assignment)void hwDeleteAssignment(hwState.assignment);};
     hw$("hw-deadline-cancel").onclick=()=>hw$("hw-deadline-editor").hidden=true;
-    hw$("hw-deadline-save").onclick=async()=>{if(!isAdminUser(currentUser)||!hwState.assignment)return;const a=hwState.assignment,b=hw$("hw-deadline-save");b.disabled=true;try{const dueAt=hwParseDeadline(hw$("hw-report-deadline").value);await updateDoc(hwAssignment(a.id),{dueAt});await hwLoadReport({...a,dueAt});hwMsg("hw-report-msg","Son teslim tarihi güncellendi. "+hwDueLabel({...a,dueAt}),"ok");}catch(err){hwMsg("hw-report-msg",hwError(err),"error");}finally{b.disabled=false;}};
-    hw$("hw-send-notification").onclick=async()=>{if(!isAdminUser(currentUser)||!hwState.assignment||!confirm("Bu ödev için kayıtlı cihazlara bildirim gönderilsin mi?"))return;const b=hw$("hw-send-notification");b.disabled=true;try{hwMsg("hw-report-msg",await hwSendPush(hwState.assignment.id),"ok");}catch(err){hwMsg("hw-report-msg",hwError(err),"error");}finally{b.disabled=false;}};hw$("hw-export").onclick=hwExport;
+    hw$("hw-deadline-save").onclick=async()=>{
+      if(!isAdminUser(currentUser)||!hwState.assignment||hwState.managing)return;const a=hwState.assignment,b=hw$("hw-deadline-save"),uid=currentUser.uid,epoch=hwState.epoch;
+      const title=hw$("hw-report-edit-title").value.trim(),category=hw$("hw-report-edit-category").value,input=hw$("hw-report-deadline").value;
+      if(!title||title.length>160||!category){hwMsg("hw-report-msg","Geçerli başlık ve kategori gir.","error");return;}
+      let dueAt;try{dueAt=input===hwDeadlineInput(a)?a.dueAt??null:hwParseDeadline(input);}catch(err){hwMsg("hw-report-msg",hwError(err),"error");return;}
+      b.disabled=true;hwState.managing=true;let success=false;try{await updateDoc(hwAssignment(a.id),{title,category,dueAt});success=true;}catch(err){if(hwSameSession(epoch,uid))hwMsg("hw-report-msg",hwError(err),"error");}finally{hwState.managing=false;b.disabled=false;}
+      if(success&&hwSameSession(epoch,uid)){await hwLoadReport({...a,title,category,dueAt});hwMsg("hw-report-msg","Ödev bilgileri güncellendi. Öğrenci kayıtları korundu.","ok");}
+    };
+    hw$("hw-send-notification").onclick=async()=>{if(!isAdminUser(currentUser)||!hwState.assignment||hwState.assignment.status!=="published"||hwState.managing||!confirm("Bu ödev için kayıtlı cihazlara bildirim gönderilsin mi?"))return;const b=hw$("hw-send-notification");b.disabled=true;try{hwMsg("hw-report-msg",await hwSendPush(hwState.assignment.id),"ok");}catch(err){hwMsg("hw-report-msg",hwError(err),"error");}finally{b.disabled=false;}};hw$("hw-export").onclick=hwExport;
     window.handleHomeworkTabClick=()=>{window.switchPage("page-homework");if(!currentUser)window.openAuthModal("login");};
 
     // Otomatik PDF aktarımı: metin etiketleri + PDF sayfa koordinatları + görsel kırpma.
