@@ -1,0 +1,12 @@
+/* Only static application files; never cache account data or Firestore responses. */
+const CACHE='eu-mobile-shell-v1';
+const STATIC=['./','./index.html','./app.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('eu-mobile-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.method!=='GET'||u.origin!==location.origin)return;const scope=new URL(self.registration.scope);if(!u.pathname.startsWith(scope.pathname))return;const rel='./'+u.pathname.slice(scope.pathname.length);if(event.request.mode==='navigate'){event.respondWith(fetch(event.request).catch(()=>caches.match('./index.html')));return;}if(!STATIC.includes(rel))return;event.respondWith(fetch(event.request).then(r=>{if(r.ok){const clone=r.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(event.request,clone)));}return r;}).catch(()=>caches.match(event.request)));});
+self.addEventListener('notificationclick',event=>{event.notification.close();const target=new URL('./',self.registration.scope);if(event.notification.data?.assignmentId)target.searchParams.set('assignment',event.notification.data.assignmentId);event.waitUntil((async()=>{const matches=await clients.matchAll({type:'window',includeUncontrolled:true});const app=matches.find(c=>c.url.startsWith(self.registration.scope));if(app){await app.navigate(target.href);return app.focus();}return clients.openWindow(target.href);})());});
+try{
+ importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+ firebase.initializeApp({apiKey:"AIzaSyAj1lala3khwgERZvB0aB_eKtLh2UoVU7w",authDomain:"eren-site.firebaseapp.com",projectId:"eren-site",messagingSenderId:"281252559745",appId:"1:281252559745:web:be8015f72a640f55f48680"});
+ firebase.messaging().onBackgroundMessage(payload=>{const d=payload.data||{};return self.registration.showNotification(d.title||'Yeni ödev yayımlandı!',{body:d.body||'Yeni ödevini incele.',icon:'./icon-192.png',badge:'./icon-192.png',tag:d.assignmentId||'eu-odev',data:{assignmentId:d.assignmentId||''}});});
+}catch(e){console.warn('FCM not available',e);}
