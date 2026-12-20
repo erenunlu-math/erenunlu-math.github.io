@@ -1,6 +1,6 @@
 /* Only static application files; never cache account data or Firestore responses. */
-const CACHE='eu-mobile-shell-v2-logo';
-const STATIC=['./','./index.html','./app.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='eu-mobile-shell-v3';
+const STATIC=['./','./index.html','./app.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand-logo.png','./matematikciler.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('eu-mobile-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.method!=='GET'||u.origin!==location.origin)return;const scope=new URL(self.registration.scope);if(!u.pathname.startsWith(scope.pathname))return;const rel='./'+u.pathname.slice(scope.pathname.length);if(event.request.mode==='navigate'){event.respondWith(fetch(event.request).catch(()=>caches.match('./index.html')));return;}if(!STATIC.includes(rel))return;event.respondWith(fetch(event.request).then(r=>{if(r.ok){const clone=r.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(event.request,clone)));}return r;}).catch(()=>caches.match(event.request)));});
