@@ -30,6 +30,16 @@
       "shortLabel": "LGS",
       "color": "purple",
       "archived": false
+    },
+    {
+      "id": "not-4f10de063c0342d6ae",
+      "folder": "DersNotlari/not-4f10de063c0342d6ae",
+      "title": "Deneme",
+      "description": "Deneme",
+      "badge": "11. SINIF DERS",
+      "shortLabel": "Deneme",
+      "color": "pink",
+      "archived": false
     }
   ],
   "pdfs": [
