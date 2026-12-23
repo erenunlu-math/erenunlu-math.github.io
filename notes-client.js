@@ -20,10 +20,44 @@ async function readBase64(f){return new Promise((resolve,reject)=>{const r=new F
 async function api(user,body){const token=await user.getIdToken();const r=await fetch(WORKER+'/manage',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||'Not yönetimi sunucusuna ulaşılamadı ('+r.status+').');if(typeof data.revision!=='string')throw Error('Not yönetimi sunucusu geçersiz yanıt verdi.');checkCatalog(data.catalog);return data}
 async function uploadBlob(user,f){const magic=new TextDecoder().decode(await f.slice(0,1024).arrayBuffer());if(!magic.includes('%PDF-'))throw Error('PDF biçimi geçersiz: '+f.name);const base64=await readBase64(f);const r=await fetch(WORKER+'/blob',{method:'POST',headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({content:base64,encoding:'base64'})});const data=await r.json().catch(()=>({}));if(!r.ok||!data.sha)throw Error(data.error||'PDF gönderilemedi: '+f.name);return {name:f.name,sha:data.sha,size:f.size}}
 function menu(labelText,actions){const details=h('details','nm-menu');const s=h('summary','nm-menu-toggle',labelText);s.setAttribute('aria-label','Yönetim seçenekleri');const items=h('div','nm-menu-items');for(const [title,fn,danger,disabled] of actions){const b=button(title,()=>{details.open=false;void fn()},danger?'nm-danger':'nm-action');b.disabled=!!disabled;items.append(b)}details.append(s,items);return details}
+function installNotesCarouselStyles(){
+ if(document.getElementById('nm-carousel-style'))return;
+ const style=h('style');style.id='nm-carousel-style';style.textContent=`
+ #page-notes .nm-carousel-nav[hidden]{display:none!important}
+ #page-notes .nm-carousel-nav{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:-2px 0 12px;min-height:38px}
+ #page-notes .nm-carousel-nav .nm-carousel-count{color:var(--muted);font-size:12.5px;font-weight:650;padding-right:5px;font-variant-numeric:tabular-nums}
+ #page-notes .nm-carousel-nav button{height:36px;width:38px;display:grid;place-items:center;border-radius:10px;font-size:20px;padding:0;background:var(--card);color:var(--text);border:1px solid var(--border);cursor:pointer;transition:background .15s,color .15s}
+ #page-notes .nm-carousel-nav button:not(:disabled):hover{background:var(--mavi);color:#fff;border-color:var(--mavi)}
+ #page-notes .nm-carousel-nav button:disabled{opacity:.35;cursor:default}
+ /* Exactly the same width as the original three-column grid; extra cards form one horizontal row. */
+ #page-notes .grid.nm-carousel{grid-template-columns:none;grid-template-rows:auto;grid-auto-flow:column;grid-auto-columns:minmax(0,calc((100% - 48px) / 3));width:100%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#94a3b8 transparent;padding-bottom:12px;overscroll-behavior-x:contain}
+ #page-notes .grid.nm-carousel>.column{min-width:0;scroll-snap-align:start;align-self:start}
+ #page-notes .grid.nm-carousel::-webkit-scrollbar{height:7px}
+ #page-notes .grid.nm-carousel::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:10px}
+ @media(max-width:1150px){#page-notes .grid.nm-carousel{grid-auto-columns:minmax(0,100%)}#page-notes .nm-carousel-nav{max-width:820px;margin-left:auto;margin-right:auto}}
+ @media(prefers-reduced-motion:reduce){#page-notes .grid.nm-carousel{scroll-behavior:auto}}
+ `;document.head.append(style);
+}
 export function mountWebNotes({root,getUser,isAdmin,fallback}){
  const grid=root.querySelector('.notes-stage > .grid');if(!grid)throw Error('Ders notu alanı bulunamadı.');
+ installNotesCarouselStyles();
  const tools=h('section','nm-toolbar');tools.hidden=true;grid.before(tools);
- let catalog=null,revision=null,busy=false,owner=null,epoch=0,loaded=false,needsSync=false,status='',statusKind='';
+ const railNav=h('div','nm-carousel-nav');railNav.hidden=true;railNav.setAttribute('role','group');railNav.setAttribute('aria-label','Ders notu sütunlarında gezin');
+ const countLabel=h('span','nm-carousel-count');countLabel.setAttribute('aria-live','polite');
+ const prev=button('‹',()=>slide(-1));prev.setAttribute('aria-label','Önceki sütunu göster');prev.title='Önceki sütun';
+ const next=button('›',()=>slide(1));next.setAttribute('aria-label','Sonraki sütunu göster');next.title='Sonraki sütun';
+ railNav.append(countLabel,prev,next);grid.before(railNav);
+ let catalog=null,revision=null,busy=false,owner=null,epoch=0,loaded=false,needsSync=false,status='',statusKind='',revealLast=false;
+ const capacity=()=>matchMedia('(max-width: 1150px)').matches?1:3;
+ const columnsNow=()=>[...grid.children].filter(n=>n.classList.contains('column'));
+ function step(){const a=columnsNow();return a.length?a[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(grid).columnGap)||24):0}
+ function updateNav(){const n=columnsNow().length,cap=capacity(),stride=step();const active=!!getUser()&&n>cap&&stride>0;railNav.hidden=!active;if(!active)return;
+  const left=Math.max(0,grid.scrollLeft),limit=Math.max(0,grid.scrollWidth-grid.clientWidth);const first=limit-left<3?Math.max(0,n-cap):Math.min(Math.max(0,n-cap),Math.max(0,Math.round(left/stride)));countLabel.textContent=`${first+1}–${Math.min(n,first+cap)} / ${n}`;prev.disabled=left<3;next.disabled=limit-left<3;
+ }
+ function slide(dir){const stride=step();if(!stride)return;const goal=Math.max(0,Math.min(grid.scrollWidth-grid.clientWidth,(Math.round(grid.scrollLeft/stride)+dir)*stride));grid.scrollTo({left:goal,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ function layoutRail(preserve=grid.scrollLeft){const n=columnsNow().length;const active=n>capacity();grid.classList.toggle('nm-carousel',active);if(active){grid.tabIndex=0;grid.setAttribute('aria-label','Yatay kaydırılabilir ders notu sütunları');if(revealLast&&grid.clientWidth>0){grid.scrollLeft=grid.scrollWidth-grid.clientWidth;revealLast=false;}else grid.scrollLeft=Math.max(0,Math.min(preserve,grid.scrollWidth-grid.clientWidth));}else{grid.removeAttribute('tabindex');grid.removeAttribute('aria-label');grid.scrollLeft=0;revealLast=false;}updateNav();}
+ grid.addEventListener('scroll',updateNav,{passive:true});window.addEventListener('resize',()=>{if(root.classList.contains('active'))layoutRail()},{passive:true});
+
  const admin=()=>isAdmin(getUser()),ready=()=>admin()&&!!revision&&!busy;
  function setStatus(msg,kind=''){status=msg;statusKind=kind;const p=tools.querySelector('.nm-status');if(p){p.textContent=msg;p.dataset.kind=kind}}
  function toolbar(){tools.hidden=!admin();tools.replaceChildren();if(!admin())return;
@@ -36,7 +70,7 @@ export function mountWebNotes({root,getUser,isAdmin,fallback}){
   if(needsSync&&revision)tools.append(caption('GitHub’da katalog dışı değişiklik bulundu. Öğrencilere yansıtmak için GitHub ile eşitle.'));
   if(catalog&&revision){const archived=catalog.categories.filter(c=>c.archived);if(archived.length){const d=h('details','nm-archived');d.append(h('summary','',`Kaldırılan sütunlar (${archived.length})`));for(const c of archived){const b=button('Geri getir',()=>change({op:'restore-category',id:c.id}));b.disabled=busy;d.append(line(h('span','',c.title),b))}tools.append(d)}}
  }
- function render(){toolbar();if(!catalog){if(!loaded){loaded=true;fallback?.()}return}loaded=true;const columns=catalog.categories.filter(c=>!c.archived);grid.replaceChildren();if(!columns.length){grid.append(h('p','status','Henüz ders notu sütunu bulunmuyor.'));return}
+ function render(){const scroll=grid.scrollLeft;toolbar();if(!catalog){if(!loaded){loaded=true;fallback?.()}layoutRail(scroll);return}loaded=true;const columns=catalog.categories.filter(c=>!c.archived);grid.replaceChildren();if(!columns.length){grid.append(h('p','status','Henüz ders notu sütunu bulunmuyor.'));layoutRail(scroll);return}
   columns.forEach((c,ci)=>{const col=h('section','column '+COLORS[c.color][0]);col.dataset.folder=c.folder||'';const top=h('div','nm-column-head');if(c.badge)top.append(h('span','badge',c.badge));else top.append(h('span'));
    if(admin()&&revision){top.append(menu('⋯',[
     ['Sütunu düzenle',async()=>{if(!ready())return;const uid=getUser()?.uid;const v=await categoryForm(c);if(v&&uid===getUser()?.uid)await change({op:'edit-category',id:c.id,...v})}],
@@ -52,6 +86,7 @@ export function mountWebNotes({root,getUser,isAdmin,fallback}){
     ]));item.append(left,actions);list.append(item)});if(!list.children.length)list.append(h('p','status',q?'Aramana uygun PDF bulunamadı.':'Bu sütunda henüz PDF bulunmuyor.'))}
    search.oninput=draw;draw();col.append(search,list);grid.append(col);
   });
+  layoutRail(scroll);
  }
  async function refresh(){const nowUser=getUser();const uid=nowUser?.uid||null;const seq=++epoch;if(owner!==uid){owner=uid;revision=null;needsSync=false;status='';statusKind='';catalog=null;grid.querySelectorAll('.nm-drop,.nm-menu').forEach(n=>n.remove());}
   if(busy){toolbar();return}if(!admin()){revision=null;needsSync=false;toolbar()}
@@ -59,8 +94,8 @@ export function mountWebNotes({root,getUser,isAdmin,fallback}){
   if(!admin()||!nowUser||seq!==epoch)return;
   setStatus('Yönetim bağlantısı kontrol ediliyor…');try{const data=await api(nowUser);if(seq!==epoch||!admin()||uid!==getUser()?.uid)return;catalog=data.catalog;revision=data.revision;needsSync=!!data.needsSync;status=needsSync?'GitHub’da eşitlenmemiş değişiklik var.':'Yönetim hazır.';statusKind='ok';render()}catch(e){if(seq!==epoch||uid!==getUser()?.uid)return;revision=null;status=e.message==='Failed to fetch'?'Not yönetimi bağlantısı henüz açılmadı veya erişilemiyor. Worker kurulumunu kontrol et.':String(e.message||e);statusKind='error';render()}
  }
- async function change(payload,prepare){if(!ready())return;const user=getUser(),rev=revision;busy=true;status='İşlem hazırlanıyor…';statusKind='';render();try{const data=prepare?await prepare(payload):payload;if(!admin()||getUser()?.uid!==user.uid)throw Error('Yönetici oturumu değişti.');setStatus('GitHub’a kaydediliyor…');const r=await api(user,{...data,revision:rev});if(admin()&&getUser()?.uid===user.uid){catalog=r.catalog;revision=r.revision;needsSync=false;status=r.message+' Öğrenci ekranına yansıması GitHub yayını tamamlanınca gerçekleşir.';statusKind='ok'}}catch(e){if(admin()&&getUser()?.uid===user.uid){status=String(e.message||e)+' Gerekirse Yenile ile son durumu kontrol et.';statusKind='error'}}finally{busy=false;if(getUser()?.uid===user.uid&&admin())render();else void refresh()}}
+ async function change(payload,prepare){if(!ready())return;const user=getUser(),rev=revision;busy=true;status='İşlem hazırlanıyor…';statusKind='';render();try{const data=prepare?await prepare(payload):payload;if(!admin()||getUser()?.uid!==user.uid)throw Error('Yönetici oturumu değişti.');setStatus('GitHub’a kaydediliyor…');const r=await api(user,{...data,revision:rev});if(admin()&&getUser()?.uid===user.uid){catalog=r.catalog;revision=r.revision;needsSync=false;if(payload.op==='create-category')revealLast=true;status=r.message+' Öğrenci ekranına yansıması GitHub yayını tamamlanınca gerçekleşir.';statusKind='ok'}}catch(e){if(admin()&&getUser()?.uid===user.uid){status=String(e.message||e)+' Gerekirse Yenile ile son durumu kontrol et.';statusKind='error'}}finally{busy=false;if(getUser()?.uid===user.uid&&admin())render();else void refresh()}}
  async function upload(c,files){if(!ready()||!files.length)return;const total=files.reduce((n,f)=>n+f.size,0);if(files.length>12||files.some(f=>!/\.pdf$/i.test(f.name)||!f.size||f.size>MAX_FILE)||total>MAX_BATCH){setStatus('Yalnızca PDF: dosya başına 8 MB, bir yüklemede 12 dosya ve toplam 12 MB sınırı var.','error');return}if(!confirm(files.length+' PDF, “'+c.title+'” sütununa yüklensin mi? ('+(total/1024/1024).toFixed(1)+' MB)'))return;const user=getUser();return change({op:'upload',id:c.id},async p=>{const encoded=[];for(let i=0;i<files.length;i++){setStatus(`${i+1}/${files.length} PDF GitHub’a aktarılıyor…`);if(!admin()||getUser()?.uid!==user.uid)throw Error('Yönetici oturumu değişti.');encoded.push(await uploadBlob(user,files[i]))}return{...p,files:encoded}})}
- function sessionChanged(){if(!admin()){revision=null;needsSync=false;tools.hidden=true;grid.querySelectorAll('.nm-drop,.nm-menu').forEach(n=>n.remove());}if(root.classList.contains('active'))void refresh()}
+ function sessionChanged(){if(!admin()){revision=null;needsSync=false;tools.hidden=true;grid.querySelectorAll('.nm-drop,.nm-menu').forEach(n=>n.remove());}if(root.classList.contains('active')){layoutRail();void refresh()}}
  return{refresh,sessionChanged};
 }
