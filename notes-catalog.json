@@ -39,7 +39,7 @@
       "badge": "11. SINIF DERS",
       "shortLabel": "Deneme",
       "color": "pink",
-      "archived": false
+      "archived": true
     }
   ],
   "pdfs": [
