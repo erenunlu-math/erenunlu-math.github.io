@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "categories": [
+    {
+      "id": "yuksek",
+      "folder": "ErenUnluMatematikSeckileri",
+      "title": "Eren ÜNLÜ • Yüksek Matematik Derlemeleri",
+      "description": "Aksiyomatik temellerden ispatlara uzanan fasiküller.",
+      "badge": "Lisans & Meraklılar İçin",
+      "shortLabel": "Yüksek Matematik",
+      "color": "blue",
+      "archived": false
+    },
+    {
+      "id": "yks",
+      "folder": "YKSDersNotlarim",
+      "title": "YKS Ders Notları",
+      "description": "Konu anlatım föyleri ve soru çözüm modülleri.",
+      "badge": "Öğrencilerim İçin",
+      "shortLabel": "YKS",
+      "color": "green",
+      "archived": false
+    },
+    {
+      "id": "lgs",
+      "folder": "LGSDersNotlarim",
+      "title": "LGS Ders Notları",
+      "description": "Konu anlatım fasikülleri ve LGS çıkmış soru çalışma kağıtları.",
+      "badge": "LGS Hazırlık",
+      "shortLabel": "LGS",
+      "color": "purple",
+      "archived": false
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "ErenUnluMatematikSeckileri/01 Matematiksel Tümevarım ve İyi Sıralama İlkesi.pdf",
+      "categoryId": "yuksek",
+      "title": "01 Matematiksel Tümevarım ve İyi Sıralama İlkesi"
+    },
+    {
+      "path": "ErenUnluMatematikSeckileri/02 Supremum İnfimum ve Reel Sayıların Tamlığı.pdf",
+      "categoryId": "yuksek",
+      "title": "02 Supremum İnfimum ve Reel Sayıların Tamlığı"
+    },
+    {
+      "path": "ErenUnluMatematikSeckileri/03 Reel Sayı Dizileri, Limit Cebiri ve Sandviç Teoremi.pdf",
+      "categoryId": "yuksek",
+      "title": "03 Reel Sayı Dizileri, Limit Cebiri ve Sandviç Teoremi"
+    },
+    {
+      "path": "ErenUnluMatematikSeckileri/04 Monoton Diziler, Monoton Yakınsaklık Teoremi ve e Sayısı.pdf",
+      "categoryId": "yuksek",
+      "title": "04 Monoton Diziler, Monoton Yakınsaklık Teoremi ve e Sayısı"
+    },
+    {
+      "path": "ErenUnluMatematikSeckileri/05 Alt Diziler, Bolzano-Weierstrass, Cauchy.pdf",
+      "categoryId": "yuksek",
+      "title": "05 Alt Diziler, Bolzano-Weierstrass, Cauchy"
+    },
+    {
+      "path": "ErenUnluMatematikSeckileri/06 Sonlu Toplam ve Çarpım Sembolleri Cebir, İndis ve Özdeşlikler.pdf",
+      "categoryId": "yuksek",
+      "title": "06 Sonlu Toplam ve Çarpım Sembolleri Cebir, İndis ve Özdeşlikler"
+    },
+    {
+      "path": "ErenUnluMatematikSeckileri/07 Rekürans Bağıntıları İndirgeme Denklemleri ve Kapalı Formüller.pdf",
+      "categoryId": "yuksek",
+      "title": "07 Rekürans Bağıntıları İndirgeme Denklemleri ve Kapalı Formüller"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS01 Sayılar.pdf",
+      "categoryId": "yks",
+      "title": "YKS01 Sayılar"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS02 Temel Cebir.pdf",
+      "categoryId": "yks",
+      "title": "YKS02 Temel Cebir"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS03 Problemler.pdf",
+      "categoryId": "yks",
+      "title": "YKS03 Problemler"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS04 Mantık.pdf",
+      "categoryId": "yks",
+      "title": "YKS04 Mantık"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS05 Kümeler.pdf",
+      "categoryId": "yks",
+      "title": "YKS05 Kümeler"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS06 Fonksiyonlar.pdf",
+      "categoryId": "yks",
+      "title": "YKS06 Fonksiyonlar"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS07 İkinci Derece Denklemler & Eşitsizlikler & Karmaşık Sayılar.pdf",
+      "categoryId": "yks",
+      "title": "YKS07 İkinci Derece Denklemler & Eşitsizlikler & Karmaşık Sayılar"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS08 Parabol.pdf",
+      "categoryId": "yks",
+      "title": "YKS08 Parabol"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS09 Polinomlar.pdf",
+      "categoryId": "yks",
+      "title": "YKS09 Polinomlar"
+    },
+    {
+      "path": "YKSDersNotlarim/YKS10 Logaritma.pdf",
+      "categoryId": "yks",
+      "title": "YKS10 Logaritma"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS00 Ön Bilgiler.pdf",
+      "categoryId": "lgs",
+      "title": "LGS00 Ön Bilgiler"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS01 Çarpanlar ve Katlar.pdf",
+      "categoryId": "lgs",
+      "title": "LGS01 Çarpanlar ve Katlar"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS02 Çarpanlar ve Katlar - Çalışma Kağıdı.pdf",
+      "categoryId": "lgs",
+      "title": "LGS02 Çarpanlar ve Katlar - Çalışma Kağıdı"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS03 Üslü İfadeler.pdf",
+      "categoryId": "lgs",
+      "title": "LGS03 Üslü İfadeler"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS04 Üslü İfadeler - Çalışma Kağıdı.pdf",
+      "categoryId": "lgs",
+      "title": "LGS04 Üslü İfadeler - Çalışma Kağıdı"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS05 Kareköklü İfadeler.pdf",
+      "categoryId": "lgs",
+      "title": "LGS05 Kareköklü İfadeler"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS06 Kareköklü İfadeler - Çalışma Kağıdı.pdf",
+      "categoryId": "lgs",
+      "title": "LGS06 Kareköklü İfadeler - Çalışma Kağıdı"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS07 Veri Analizi.pdf",
+      "categoryId": "lgs",
+      "title": "LGS07 Veri Analizi"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS08 Basit Olayların Olma Olasılığı.pdf",
+      "categoryId": "lgs",
+      "title": "LGS08 Basit Olayların Olma Olasılığı"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS09 Veri Analizi & Basit Olayların Olma Olasılığı - Çalışma Kağıdı.pdf",
+      "categoryId": "lgs",
+      "title": "LGS09 Veri Analizi & Basit Olayların Olma Olasılığı - Çalışma Kağıdı"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS10 Cebirsel İfadeler ve Özdeşlikler.pdf",
+      "categoryId": "lgs",
+      "title": "LGS10 Cebirsel İfadeler ve Özdeşlikler"
+    },
+    {
+      "path": "LGSDersNotlarim/LGS11 Cebirsel İfadeler ve Özdeşlikler - Çalışma Kağıdı.pdf",
+      "categoryId": "lgs",
+      "title": "LGS11 Cebirsel İfadeler ve Özdeşlikler - Çalışma Kağıdı"
+    }
+  ]
+}
