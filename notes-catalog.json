@@ -40,6 +40,16 @@
       "shortLabel": "Deneme",
       "color": "pink",
       "archived": true
+    },
+    {
+      "id": "not-9496ca4024ac429eb6",
+      "folder": "DersNotlari/not-9496ca4024ac429eb6",
+      "title": "11. SINIF |TEK DERS",
+      "description": "25.12.2026 Ders Notu",
+      "badge": "",
+      "shortLabel": "11. SINIF |TEK DERS",
+      "color": "pink",
+      "archived": false
     }
   ],
   "pdfs": [
